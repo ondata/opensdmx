@@ -2490,9 +2490,64 @@ df_id,df_description,dimension_id,max_level,levels,n_territories,checked_at
 60_41_DF_DCIS_BIBLIOT_3,Personale impiegato,REF_AREA,regione,nazionale|ripartizione|regione,20,2026-07-23
 60_50,I Cittadini e il tempo libero - Persone,REF_AREA,regione,nazionale|ripartizione|regione,36,2026-11-15
 60_50_DF_DCCV_CTL_PERSONE_1,Persone di 3 anni e più per pratica sportiva - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-15
+60_50_DF_DCCV_CTL_PERSONE_10,"Persone di 3 anni e più che hanno guardato programmi televisivi per dispositivo utilizzato per guardare programmi televisivi - ripartizione geografica, regione e tipo di comune",REF_AREA,regione,nazionale|ripartizione|regione,36,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_11,Persone di 15 anni e più che hanno guardato programmi televisivi per dispositivo utilizzato per guardare programmi televisivi - sesso e condizione professionale,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_12,Persone di 25 anni e più che hanno guardato programmi televisivi per dispositivo utilizzato per guardare programmi televisivi - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_13,Persone di 3 anni e più per tipo di piattaforma utilizzata per guardare programmi o contenuti televisivi - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_14,"Persone di 3 anni e più per tipo di piattaforma utilizzata per guardare programmi o contenuti televisivi - ripartizione geografica, regione e tipo di comune",REF_AREA,regione,nazionale|ripartizione|regione,36,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_15,Persone di 15 anni e più per tipo di piattaforma utilizzata per guardare programmi o contenuti televisivi - sesso e condizione professionale,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_16,Persone di 25 anni e più per tipo di piattaforma utilizzata per guardare programmi o contenuti televisivi - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_17,Persone di 3 anni e più che hanno ascoltato la radio per dispositivo utilizzato per l'ascolto della radio - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_18,"Persone di 3 anni e più che hanno ascoltato la radio per dispositivo utilizzato per l'ascolto della radio - ripartizione geografica, regione e tipo di comune",REF_AREA,regione,nazionale|ripartizione|regione,36,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_19,Persone di 15 anni e più che hanno ascoltato la radio per dispositivo utilizzato per l'ascolto della radio - sesso e condizione professionale,REF_AREA,nazionale,nazionale,1,2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_2,Persone di 15 anni e più per pratica sportiva - sesso e condizione professionale,REF_AREA,nazionale,nazionale,1,2026-11-15
+60_50_DF_DCCV_CTL_PERSONE_20,Persone di 25 anni e più che hanno ascoltato la radio per dispositivo utilizzato per l'ascolto della radio - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_21,Lettori di quotidiani di 11 anni e più per tipo di supporto - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_22,Lettori di quotidiani di 11 anni e più per tipo di supporto - ripartizione geografica,REF_AREA,regione,nazionale|ripartizione|regione,8,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_23,Lettori di quotidiani di 15 anni e più per tipo di supporto - sesso e condizione professionale,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_24,Lettori di quotidiani di 25 anni e più per tipo di supporto - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_25,Lettori di quotidiani di 11 anni e più per frequenza settimanale di lettura - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_26,Lettori di quotidiani di 11 anni e più per frequenza settimanale di lettura - ripartizione geografica,REF_AREA,regione,nazionale|ripartizione|regione,8,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_27,Lettori di quotidiani di 15 anni e più per frequenza settimanale di lettura - sesso e condizione professionale,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_28,Lettori di quotidiani di 25 anni e più per frequenza settimanale di lettura - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_29,Lettori di quotidiani di 11 anni e più per tempo dedicato alla lettura - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_3,"Persone di 25 anni e più per pratica sportiva - sesso, età e titolo di studio",REF_AREA,nazionale,nazionale,1,2026-11-15
+60_50_DF_DCCV_CTL_PERSONE_30,Lettori di quotidiani di 11 anni e più per tempo dedicato alla lettura - ripartizione geografica,REF_AREA,regione,nazionale|ripartizione|regione,8,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_31,Lettori di quotidiani di 15 anni e più per tempo dedicato alla lettura - sesso e condizione professionale,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_32,Lettori di quotidiani di 25 anni e più per tempo dedicato alla lettura - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_33,Lettori di quotidiani di 11 anni e più per luogo abituale di lettura - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_34,Lettori di quotidiani di 11 anni e più per luogo abituale di lettura - ripartizione geografica,REF_AREA,regione,nazionale|ripartizione|regione,8,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_35,Lettori di quotidiani di 15 anni e più per luogo abituale di lettura - sesso e condizione professionale,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_36,Lettori di quotidiani di 25 anni e più per luogo abituale di lettura - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_37,Non lettori di quotidiani di 11 anni e più per motivi della mancata lettura - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_38,Non lettori di quotidiani di 11 anni e più per motivi della mancata lettura - ripartizione geografica,REF_AREA,regione,nazionale|ripartizione|regione,8,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_39,Non lettori di quotidiani di 15 anni e più per motivi della mancata lettura - sesso e condizione professionale,REF_AREA,nazionale,nazionale,1,2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_4,"Persone di 3 anni e più per pratica sportiva - regione, ripartizione geografica e tipo di comune",REF_AREA,regione,nazionale|ripartizione|regione,36,2026-11-15
+60_50_DF_DCCV_CTL_PERSONE_40,Non lettori di quotidiani di 25 anni e più per motivi della mancata lettura - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_41,Lettori di riviste settimanali di 11 anni e più per tipo di supporto - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_42,Lettori di riviste settimanali di 11 anni e più per tipo di supporto - ripartizione geografica,REF_AREA,regione,nazionale|ripartizione|regione,8,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_43,Lettori di riviste settimanali di 15 anni e più per tipo di supporto - sesso e condizione professionale,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_44,Lettori di riviste settimanali di 25 anni e più per tipo di supporto - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_45,Non lettori di riviste settimanali di 11 anni e più per motivi della mancata lettura - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_46,Non lettori di riviste settimanali di 11 anni e più per motivi della mancata lettura - ripartizione geografica,REF_AREA,regione,nazionale|ripartizione|regione,8,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_47,Non lettori di riviste settimanali di 15 anni e più per motivi della mancata lettura - sesso e condizione professionale,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_48,Non lettori di riviste settimanali di 25 anni e più per motivi della mancata lettura - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_49,Lettori di periodici non settimanali di 11 anni e più per tipo di supporto - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_5,Persone di 3 anni e più per modalità di fruizione di programmi e contenuti televisivi - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_50,Lettori di periodici non settimanali di 11 anni e più per tipo di supporto - ripartizione geografica,REF_AREA,regione,nazionale|ripartizione|regione,8,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_51,Lettori di periodici non settimanali di 15 anni e più per tipo di supporto - sesso e condizione professionale,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_52,Lettori di periodici non settimanali di 25 anni e più per tipo di supporto - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_53,Non lettori di periodici non settimanali di 11 anni e più per motivi della mancata lettura - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_54,Non lettori di periodici non settimanali di 11 anni e più per motivi della mancata lettura - ripartizione geografica,REF_AREA,regione,nazionale|ripartizione|regione,8,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_55,Non lettori di periodici non settimanali di 15 anni e più per motivi della mancata lettura - sesso e condizione professionale,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_56,Non lettori di periodici non settimanali di 25 anni e più per motivi della mancata lettura - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_57,Persone di 14 anni e più per fonti utilizzate per tenersi aggiornati - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_58,Persone di 14 anni e più per fonti utilizzate per tenersi aggiornati - ripartizione geografica,REF_AREA,regione,nazionale|ripartizione|regione,8,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_59,Persone di 25 anni e più per fonti utilizzate per tenersi aggiornati - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_6,"Persone di 3 anni e più per modalità di fruizione di programmi e contenuti televisivi - ripartizione geografica, regione e tipo di comune",REF_AREA,regione,nazionale|ripartizione|regione,36,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_7,Persone di 15 anni e più per modalità di fruizione di programmi e contenuti televisivi - sesso e condizione professionale,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_8,Persone di 25 anni e più per modalità di fruizione di programmi e contenuti televisivi - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_9,Persone di 3 anni e più che hanno guardato programmi televisivi per dispositivo utilizzato per guardare programmi televisivi - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-30
 610_119_DF_DCCV_TRASPRIV_1,Trasporto privato,REF_AREA,comune,nazionale|ripartizione|regione|provincia|comune,253,2026-07-23
 612_933,Laureati - caratteristiche socio-demografiche e curriculum,REF_AREA,nazionale,nazionale,1,2026-07-23
 612_933_DF_DCCV_LAU_DEM_FORM_1,Tipo di diploma,REF_AREA,nazionale,nazionale,1,2026-07-23
@@ -3651,6 +3706,12 @@ df_id,df_description,dimension_id,max_level,levels,n_territories,checked_at
 78_1205_DF_DCCV_1522UTENTI4_8,Orientamento sessuale (%) - chiamate valide,REF_AREA,nazionale,nazionale,1,2026-07-28
 78_1205_DF_DCCV_1522UTENTI4_9,"Modalità di conoscenza del 1522 - nazionalità , regione (chiamate valide)",REF_AREA,regione,nazionale|ripartizione|regione,27,2026-07-28
 78_1260,Centri  antiviolenza,REF_AREA,regione,nazionale|ripartizione|regione,27,2026-07-28
+78_1260_DF_DCCV_CAV1_1,Distribuzione territoriale dei centri antiviolenza rispondenti alla rilevazione,REF_AREA,regione,nazionale|ripartizione|regione,27,2026-11-30
+78_1260_DF_DCCV_CAV1_2,Centri antiviolenza per territorio di competenza - regioni,REF_AREA,regione,nazionale|ripartizione|regione,27,2026-11-30
+78_1260_DF_DCCV_CAV1_3,"Centri antiviolenza per adesione al 1522, reperebilità H24, presenza di segreteria telefonica, numero verde, carta dei servizi  - regioni",REF_AREA,regione,nazionale|ripartizione|regione,27,2026-11-30
+78_1260_DF_DCCV_CAV1_4,Centri antiviolenza per servizi erogati e soggetto erogatore - ripartizioni geografiche,REF_AREA,ripartizione,nazionale|ripartizione,6,2026-11-30
+78_1260_DF_DCCV_CAV1_5,Centri antiviolenza per applicazione di una metodologia di valutazione del rischio e metodologia applicata,REF_AREA,regione,nazionale|ripartizione|regione,27,2026-11-30
+78_1260_DF_DCCV_CAV1_8,Personale dei centri antiviolenza,REF_AREA,regione,nazionale|ripartizione|regione,27,2026-11-30
 7_1027_DF_DCCN_PEFA_B19_1,Risorse e impieghi: schema di sintesi - edizioni dicembre 2019 - dicembre 2023,REF_AREA,nazionale,nazionale,1,2026-07-28
 7_1027_DF_DCCN_PEFA_B19_2,Risorse per attività e tipo di flusso - edizioni dicembre 2019 - dicembre 2023,REF_AREA,nazionale,nazionale,1,2026-07-28
 7_1027_DF_DCCN_PEFA_B19_3,Impieghi per attività e tipo di flusso - edizioni dicembre 2019 - dicembre 2023,REF_AREA,nazionale,nazionale,1,2026-08-12
