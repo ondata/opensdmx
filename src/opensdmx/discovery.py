@@ -37,6 +37,7 @@ class _DataflowRecord(TypedDict):
     version: str | None
     df_description: str | None
     df_structure_id: str | None
+    df_structure_agency: str | None
     df_keywords: str | None
     df_last_update: str | None
     df_notes: str | None
@@ -61,6 +62,7 @@ from .base import (
 )
 from .utils import get_description_by_lang, get_name_by_lang, xml_attr_safe, xml_parse
 
+from .auth import AuthError
 from .cache_config import DATAFLOWS_CACHE_TTL
 
 # Failures a best-effort fallback exists for: the provider or the network
@@ -129,6 +131,7 @@ def _dataflow_cache_path() -> Path:
 # consumer sees a stable schema regardless of provider or cache age.
 _OPTIONAL_CATALOG_COLUMNS: dict[str, Any] = {
     "has_constraint": pl.Boolean,
+    "df_structure_agency": pl.Utf8,
     "df_keywords": pl.Utf8,
     "df_last_update": pl.Utf8,
     "df_notes": pl.Utf8,
@@ -148,13 +151,21 @@ def _ensure_catalog_columns(df: pl.DataFrame) -> pl.DataFrame:
     return df.with_columns(missing) if missing else df
 
 
-def _load_cached_dataflows() -> pl.DataFrame | None:
-    """Return cached dataflow list if it exists and is within the configured TTL."""
+def _load_cached_dataflows(allow_legacy: bool = False) -> pl.DataFrame | None:
+    """Return cached dataflow list if it exists and is within the configured TTL.
+
+    `allow_legacy` also accepts a catalog written before `df_structure_agency`."""
     path = _dataflow_cache_path()
     if path.exists():
         age = time.time() - path.stat().st_mtime
         if age < DATAFLOWS_CACHE_TTL:
-            return _ensure_catalog_columns(pl.read_parquet(path))
+            df = pl.read_parquet(path)
+            # A catalog written before df_structure_agency existed cannot tell
+            # same-named DSDs apart (wrong data keys): rebuild it once instead
+            # of backfilling null. Every catalog written now carries the column.
+            if "df_structure_agency" not in df.columns and not allow_legacy:
+                return None
+            return _ensure_catalog_columns(df)
     return None
 
 
@@ -251,7 +262,25 @@ def all_available(*, _include_hidden: bool = False) -> pl.DataFrame:
     if cached is not None:
         _explain_cached_catalog()
         return _catalog_view(cached, _include_hidden)
+    try:
+        return _fetch_catalog(_include_hidden)
+    except _CATALOG_REFRESH_ERRORS as e:
+        # A catalog cached before df_structure_agency existed is still better
+        # than nothing when the rebuild fails (offline, IP blocked, token
+        # endpoint down).
+        legacy = _load_cached_dataflows(allow_legacy=True)
+        if legacy is None:
+            raise
+        logger.warning("Could not refresh the dataflow catalog (%s); using the cached one", e)
+        return _catalog_view(legacy, _include_hidden)
 
+
+# Failures of a catalog rebuild that may fall back to a legacy cached catalog.
+_CATALOG_REFRESH_ERRORS: tuple[type[Exception], ...] = (*RECOVERABLE_ERRORS, AuthError)
+
+
+def _fetch_catalog(_include_hidden: bool) -> pl.DataFrame:
+    """Download, parse and cache the dataflow catalog (body of `all_available`)."""
     provider = get_provider()
 
     # Hub-only providers (INPS) serve the catalog over the StatKit Data Browser
@@ -299,6 +328,7 @@ def all_available(*, _include_hidden: bool = False) -> pl.DataFrame:
         struct_ns = ns.get("structure", "")
         struct_ref = df.find(f".//{{{struct_ns}}}Structure/Ref") if struct_ns else None
         df_structure_id = struct_ref.get("id") if struct_ref is not None else None
+        df_structure_agency = struct_ref.get("agencyID") if struct_ref is not None else None
 
         # Optional dataflow annotations, resolved by the provider's config, at
         # zero network cost. One annotation pass per dataflow, reused for all keys.
@@ -309,6 +339,7 @@ def all_available(*, _include_hidden: bool = False) -> pl.DataFrame:
             "version": version,
             "df_description": df_description,
             "df_structure_id": df_structure_id,
+            "df_structure_agency": df_structure_agency,
             "df_keywords": _annotation_value(anns, ann_config, "keywords"),
             "df_last_update": _annotation_value(anns, ann_config, "last_update"),
             "df_notes": _annotation_value(anns, ann_config, "notes"),
@@ -357,6 +388,7 @@ def all_available(*, _include_hidden: bool = False) -> pl.DataFrame:
         "version": pl.Utf8,
         "df_description": pl.Utf8,
         "df_structure_id": pl.Utf8,
+        "df_structure_agency": pl.Utf8,
         "df_keywords": pl.Utf8,
         "df_last_update": pl.Utf8,
         "df_notes": pl.Utf8,
@@ -573,10 +605,17 @@ def _explain_cached_structure(structure_id: str) -> None:
     explain_cached("GET", _struct_path(f"datastructure/{agency}/{structure_id}"))
 
 
-def _get_dimensions(structure_id: str) -> dict[str, Any]:
-    """Fetch dimension metadata for a data structure definition."""
+def _get_dimensions(structure_id: str, agency: str | None = None) -> dict[str, Any]:
+    """Fetch dimension metadata for a data structure definition.
+
+    `agency` is the DSD's maintainer as the dataflow references it.
+    `datastructure/ALL/<id>` can return same-named DSDs of several agencies
+    (OECD `DSD_LFS`: OECD.ELS.SAE and OECD.SDD.TPS); merging their dimensions
+    builds a data key of the wrong length. Only the referenced one is read.
+    """
     from .db_cache import get_cached_dims, save_dims
-    cached = get_cached_dims(structure_id)
+    cache_key = f"{agency}/{structure_id}" if agency else structure_id
+    cached = get_cached_dims(cache_key)
     if cached is not None:
         _explain_cached_structure(structure_id)
         return cached
@@ -585,7 +624,7 @@ def _get_dimensions(structure_id: str) -> dict[str, Any]:
         from . import inps
         result = inps.get_dimensions(structure_id)
         try:
-            save_dims(structure_id, result)
+            save_dims(cache_key, result)
         except Exception as e:
             logger.warning("Could not cache dimension metadata: %s", e)
         return result
@@ -597,9 +636,15 @@ def _get_dimensions(structure_id: str) -> dict[str, Any]:
 
     struct_ns = ns.get("structure", "")
     tag = f"{{{struct_ns}}}Dimension" if struct_ns else "Dimension"
+    dsd_tag = f"{{{struct_ns}}}DataStructure" if struct_ns else "DataStructure"
+    dsd_nodes = list(root.iter(dsd_tag))
+    if agency:
+        matching = [n for n in dsd_nodes if n.get("agencyID") == agency]
+        dsd_nodes = matching or dsd_nodes
+    scopes = dsd_nodes or [root]
 
     dims = {}
-    for dim_node in root.iter(tag):
+    for dim_node in (d for scope in scopes for d in scope.iter(tag)):
         dim_id = xml_attr_safe(dim_node, "id")
         position = xml_attr_safe(dim_node, "position")
 
@@ -636,7 +681,7 @@ def _get_dimensions(structure_id: str) -> dict[str, Any]:
         key=lambda item: cast(int, item[1]["position"])
     ))
     try:
-        save_dims(structure_id, result)
+        save_dims(cache_key, result)
     except Exception as e:
         logger.warning("Could not cache dimension metadata: %s", e)
     return result
@@ -753,7 +798,7 @@ def load_dataset(dataflow_identifier: str) -> dict[str, Any]:
     match_row = resolve_dataflow(dataflow_identifier)
 
     structure_id = match_row["df_structure_id"] or match_row["df_id"]
-    dimensions = _get_dimensions(structure_id)
+    dimensions = _get_dimensions(structure_id, match_row.get("df_structure_agency"))
     filters = {dim_id: "." for dim_id in dimensions}
 
     return {
