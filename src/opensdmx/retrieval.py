@@ -108,7 +108,8 @@ def get_data(
             Internal; only `get` sets it.
 
     Returns:
-        Polars DataFrame sorted by TIME_PERIOD ascending
+        Polars DataFrame sorted chronologically, with TIME_PERIOD as returned
+        by the provider (`2025`, `2024-03`, `2024-Q1`)
     """
     provider = get_provider()
     hub_only = provider.get("hub_only", False)
@@ -167,20 +168,26 @@ def get_data(
             data = data.filter(pl.col("TIME_PERIOD").str.slice(0, 4) <= str(end_period)[:4])
 
     if "TIME_PERIOD" in data.columns:
+        # TIME_PERIOD stays as the provider wrote it (`2025`, `2024-Q1`); the
+        # parsed date is only a sort and cutoff key, dropped before returning.
         data = data.with_columns(
-            parse_time_period(data["TIME_PERIOD"]).alias("TIME_PERIOD")
-        ).sort("TIME_PERIOD")
+            parse_time_period(data["TIME_PERIOD"]).alias(_PERIOD_KEY)
+        ).sort(_PERIOD_KEY)
         # Some endpoints return one period past endPeriod (ISTAT: endPeriod=2020
         # also returns 2021). Drop periods starting after the requested end.
         last_day = _period_last_day(str(end_period)) if end_period else None
         if last_day is not None:
             data = data.filter(
-                pl.col("TIME_PERIOD").is_null() | (pl.col("TIME_PERIOD") <= last_day)
+                pl.col(_PERIOD_KEY).is_null() | (pl.col(_PERIOD_KEY) <= last_day)
             )
             if last_n_observations is not None and not hub_only:
                 data = _last_n_per_series(data, dataset, last_n_observations)
+        data = data.drop(_PERIOD_KEY)
 
     return data
+
+
+_PERIOD_KEY = "__period_start"
 
 
 def _last_n_per_series(data: pl.DataFrame, dataset: dict[str, Any], n: int) -> pl.DataFrame:
@@ -197,7 +204,7 @@ def _last_n_per_series(data: pl.DataFrame, dataset: dict[str, Any], n: int) -> p
     ]
     if not keys:
         return data
-    return data.group_by(keys, maintain_order=True).tail(n).select(data.columns).sort("TIME_PERIOD")
+    return data.group_by(keys, maintain_order=True).tail(n).select(data.columns).sort(_PERIOD_KEY)
 
 
 @_bound_to_dataset

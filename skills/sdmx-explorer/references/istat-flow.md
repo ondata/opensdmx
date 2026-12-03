@@ -202,7 +202,7 @@ istat`) to identify which codes are aggregates (labels like "total", "all",
 **`endPeriod` off-by-one bug**: ISTAT returns one extra period beyond the
 requested `endPeriod` for any frequency (monthly, quarterly, annual). For
 example, `endPeriod=2024-03` returns data through `2024-04`, and
-`endPeriod=2024` returns data through `2025-01-01`. `opensdmx get` and
+`endPeriod=2024` returns data through `2025`. `opensdmx get` and
 `run` drop the extra period, so `--end-period N` returns data through N: do
 not request N-1. With a raw URL (curl, download link), filter on
 `TIME_PERIOD` after download to enforce the exact cutoff date.

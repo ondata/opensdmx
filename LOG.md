@@ -1,5 +1,10 @@
 # LOG
 
+## 2026-12-03 - Periodi e valori come li scrive il provider; descrizioni dello YAML scaricate se mancano (#122, #123)
+
+- **Cambio di comportamento** (#122): `get_data`, `get`, `run` restituiscono `TIME_PERIOD` com'è nella fonte (`2025`, `2024-Q1`, `2024-03`), non più come data (`2025-01-01`). La data di inizio periodo resta solo chiave interna per ordinamento, taglio di `--end-period` e `--last-n`. Nel CSV (stdout e `--out .csv`) i numeri interi escono senza `.0` (`2676`); JSON e Parquet tengono il numero. `plot` converte ancora i periodi in date per l'asse. Skill e `docs/specs.md` aggiornati (esempi DuckDB senza `strftime`/`year()` su `TIME_PERIOD`).
+- `--query-file` (#123): se la codelist di un filtro non è in cache, la scarica per scrivere la descrizione; se il download fallisce la descrizione resta vuota. Una chiamata per filtro mancante (ISTAT: con il suo limite di frequenza).
+
 ## 2026-12-03 - `-o json` per i dati; periodi oltre `--end-period` scartati (#121, #124)
 
 - `get` e `run` senza `--out` scrivono i dati in JSON (array di righe) sullo standard output con `-o json`; prima uscivano sempre in CSV. Vale anche con `OPENSDMX_OUTPUT=json`. `--out` resta deciso dall'estensione (#121).

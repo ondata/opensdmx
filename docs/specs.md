@@ -4,31 +4,19 @@ This document covers non-obvious behaviors of opensdmx that are not immediately 
 
 ---
 
-## TIME_PERIOD conversion
+## TIME_PERIOD and OBS_VALUE as the provider writes them
 
-When a dataset contains a `TIME_PERIOD` column, `get_data()` and `fetch()` automatically convert the raw SDMX time strings to Python `datetime.date` objects using `parse_time_period()`.
+`get_data()` and `fetch()` return `TIME_PERIOD` exactly as the provider returns it (`2015`, `2015-Q1`, `2015-12`, `2015-W03`, `2015-07-15`), so a figure can be checked against the provider's own CSV. Internally, `parse_time_period()` turns each period into the date it starts on, and that date is used only to:
 
-### Why it is done
+- sort the result chronologically (`2019-Q4` before `2020-Q1`);
+- drop periods that start after the last day of `--end-period` (some endpoints, such as ISTAT, return one period more);
+- keep the last N observations per series when `--last-n` comes with `--end-period`.
 
-SDMX providers return time periods in various textual formats (`2015`, `2015-Q1`, `2015-12`, etc.). These are strings, not dates. Converting them to `date` objects enables:
+The helper column is dropped before the frame is returned.
 
-- Correct chronological sorting (the result is always sorted by `TIME_PERIOD` ascending).
-- Compatibility with plotnine's `scale_x_date` for time-series charts.
-- Standard comparisons in Polars without type coercion.
+`parse_time_period()` is still public. It maps `2015` → `2015-01-01`, `2015-07` → `2015-07-01`, `2015-Q2` → `2015-04-01`, `2015-S2` → `2015-07-01`, `2015-W03` → Monday of ISO week 3, and passes full dates through; anything else becomes `null`. `plot` uses it to put periods on a date axis.
 
-### Formats handled
-
-| Raw SDMX string | Converted to |
-|---|---|
-| `2015` | `2015-01-01` |
-| `2015-07` | `2015-07-01` |
-| `2015-Q2` | `2015-04-01` |
-| `2015-S1` | `2015-01-01` |
-| `2015-S2` | `2015-07-01` |
-| `2015-W03` | First day of that ISO week |
-| `2015-07-15` | `2015-07-15` (pass-through) |
-
-Strings that do not match any pattern are returned as `null`. Conversion uses `polars.Series.str.to_date` with `strict=False`.
+`OBS_VALUE` is read as a float. When data is written as CSV (stdout or `--out file.csv`), whole numbers are written without a decimal part (`2676`, not `2676.0`); JSON and Parquet keep the number.
 
 ---
 

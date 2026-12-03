@@ -25,7 +25,7 @@ opensdmx works as a standalone CLI and as an importable Python library, but desi
 |---|---|
 | `base.py` | Provider registry, HTTP client, rate limiting, retry logic |
 | `discovery.py` | Dataset listing, structure parsing, filter management |
-| `retrieval.py` | Data fetching, TIME_PERIOD conversion |
+| `retrieval.py` | Data fetching, period ordering and `--end-period` cutoff |
 | `utils.py` | XML parsing helpers, SDMX URL key builder |
 | `db_cache.py` | SQLite cache for dimensions, codelists, constraints, blacklist |
 | `embed.py` | Ollama embeddings for semantic search |
@@ -54,7 +54,7 @@ cli.py  get()
   5. get_data(ds, ...)                  → retrieval.py (size probe when applicable, then download)
        └─ make_url_key(filters)         → utils.py
        └─ sdmx_request_csv(path)        → base.py  (HTTP, rate limit, retry)
-       └─ parse_time_period(series)     → retrieval.py
+       └─ parse_time_period(series)     → retrieval.py (sort/cutoff key only)
   6. _write_output(df, out)             → CSV to stdout, or file by extension + confirmation on stderr
 ```
 

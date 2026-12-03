@@ -114,7 +114,7 @@ They have different scales — the smaller unit gets crushed to a flat line.
 # Extract only rate per million
 duckdb -c "
 COPY (
-  SELECT geo, strftime(TIME_PERIOD, '%Y') as year, OBS_VALUE
+  SELECT geo, TIME_PERIOD as year, OBS_VALUE
   FROM '/tmp/data.csv'
   WHERE unit = 'P_MHAB'
   ORDER BY geo, TIME_PERIOD
@@ -134,7 +134,7 @@ More than 6-8 color groups makes a chart unreadable. Select the most relevant:
 # Top 6 countries by total deaths
 duckdb -c "
 COPY (
-  SELECT geo, strftime(TIME_PERIOD, '%Y') as year, OBS_VALUE
+  SELECT geo, TIME_PERIOD as year, OBS_VALUE
   FROM '/tmp/data.csv'
   WHERE unit = 'NR'
     AND geo IN (
@@ -161,14 +161,14 @@ individual unit.
 
 ### Rule 4: Use year strings for annual data
 
-plotnine sometimes misparses SDMX date columns (`2023-01-01`) for annual data,
-producing disconnected points instead of connected lines. Extract the year as a
-string to avoid this:
+`TIME_PERIOD` is the period as the provider writes it: for annual data it is
+already the year (`2023`). Keep it as a string, so plotnine draws connected
+lines instead of misreading it as a date or a number:
 
 ```bash
 duckdb -c "
 COPY (
-  SELECT geo, strftime(TIME_PERIOD, '%Y') as year, OBS_VALUE
+  SELECT geo, TIME_PERIOD as year, OBS_VALUE
   FROM '/tmp/data.csv'
   ORDER BY geo, TIME_PERIOD
 ) TO '/tmp/data_clean.csv' (HEADER, DELIMITER ',');
@@ -211,7 +211,7 @@ duckdb -c "
 COPY (
   SELECT
     g.name AS country,   -- human-readable name instead of 'geo' code
-    strftime(d.TIME_PERIOD, '%Y') AS year,
+    d.TIME_PERIOD AS year,
     d.OBS_VALUE
   FROM read_csv('/tmp/data.csv') d
   JOIN read_csv('/tmp/geo_labels.csv') g ON d.geo = g.id
@@ -259,7 +259,7 @@ Common problems and fixes:
 
 | Problem                   | Diagnosis                        | Fix                                                      |
 |---------------------------|----------------------------------|-----------------------------------------------------------|
-| Lines not connected       | Date parsing issue               | Use year strings (`strftime(TIME_PERIOD, '%Y')`)          |
+| Lines not connected       | Date parsing issue               | Use `TIME_PERIOD` as a string (annual data: `2023`)       |
 | One series crushes others | Mixed units or aggregate present | Separate units; remove EU27/OECD totals                   |
 | Unreadable legend         | Too many series                  | Filter to top N; split into multiple charts               |
 | Flat lines at bottom      | Scale mismatch                   | Separate charts per unit                                  |
