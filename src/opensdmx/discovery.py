@@ -263,13 +263,13 @@ def all_available(*, _include_hidden: bool = False) -> pl.DataFrame:
         return _catalog_view(cached, _include_hidden)
     try:
         return _fetch_catalog(_include_hidden)
-    except Exception:
+    except RECOVERABLE_ERRORS as e:
         # A catalog cached before df_structure_agency existed is still better
         # than nothing when the rebuild fails (offline, IP blocked).
         legacy = _load_cached_dataflows(allow_legacy=True)
         if legacy is None:
             raise
-        logger.warning("Could not refresh the dataflow catalog; using the cached one")
+        logger.warning("Could not refresh the dataflow catalog (%s); using the cached one", e)
         return _catalog_view(legacy, _include_hidden)
 
 
