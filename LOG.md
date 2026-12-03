@@ -1,5 +1,13 @@
 # LOG
 
+## 2026-12-03 - v0.33.2 - release: DSDs of the referenced agency, cross-provider filter rule
+
+Patch release. Ships what landed on `main` after v0.33.1 (entry below):
+
+- **DSDs** (#120): `datastructure/ALL/<id>` can return same-named DSDs of several agencies (OECD `DSD_LFS`: OECD.ELS.SAE with 6 dimensions, OECD.SDD.TPS with 9) and their dimensions were merged: `OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M` got an extra dimension, a 10-position data key and HTTP 404 on every filtered `get`. Only the DSD of the agency the dataflow references is read now.
+- **Cache note**: the dataflow catalog stores the structure agency (`df_structure_agency`); a catalog cached by an older version is rebuilt once, and kept if the rebuild fails (offline, IP blocked, token endpoint down). Dimensions are cached per agency, so each DSD is fetched again once.
+- **Skill** (#120): new key principle for moving filters to another dataflow or provider: map meanings against the target's `constraints`, not its codelist; keep open classes ("15 years or over" is not "15 to 74") out; list codes with no counterpart.
+
 ## 2026-12-03 - DSD omonime di più enti; regola della skill sul passaggio tra provider
 
 - `datastructure/ALL/<id>` su OECD restituisce DSD omonime di più enti (`DSD_LFS`: OECD.ELS.SAE con 6 dimensioni, OECD.SDD.TPS con 9) e opensdmx ne fondeva le dimensioni: `DSD_LFS@DF_IALFS_UNE_M` riceveva `LABOUR_FORCE_STATUS`, la chiave aveva 10 posizioni invece di 9 e ogni `get` filtrato rispondeva 404. Ora il catalogo conserva l'ente della DSD (`df_structure_agency`, dal `Structure/Ref` del dataflow) e si legge solo la DSD di quell'ente; chiave di cache delle dimensioni con l'ente. Un catalogo in cache scritto senza la colonna viene riscaricato una volta; se il download fallisce (offline, IP bloccato) si usa quello vecchio. Dopo l'aggiornamento ogni provider riscarica catalogo e DSD una volta. Verificato dal vivo: 9 dimensioni, `get` con filtri 200.
