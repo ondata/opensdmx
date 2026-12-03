@@ -115,3 +115,21 @@ def test_unexpected_errors_are_not_hidden_by_the_legacy_catalog(tmp_path, monkey
     monkeypatch.setattr(discovery, "_fetch_catalog", bug)
     with pytest.raises(KeyError):
         discovery.all_available()
+
+
+def test_legacy_catalog_is_used_when_the_token_endpoint_fails(tmp_path, monkeypatch):
+    import polars as pl
+
+    import opensdmx.discovery as discovery
+    from opensdmx.auth import AuthError
+
+    path = tmp_path / "dataflows.parquet"
+    monkeypatch.setattr(discovery, "_dataflow_cache_path", lambda: path)
+    pl.DataFrame({"df_id": ["DF"], "version": ["1.0"], "df_description": ["x"],
+                  "df_structure_id": ["DSD"]}).write_parquet(path)
+
+    def token_down(_include_hidden):
+        raise AuthError("token endpoint unreachable")
+
+    monkeypatch.setattr(discovery, "_fetch_catalog", token_down)
+    assert discovery.all_available()["df_id"].to_list() == ["DF"]
