@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
+from datetime import date, timedelta
 from typing import Any
 
 import polars as pl
@@ -61,6 +62,27 @@ def parse_time_period(series: pl.Series) -> pl.Series:
 
     parsed = series.map_elements(_parse_one, return_dtype=pl.Utf8)
     return parsed.str.to_date(format="%Y-%m-%d", strict=False)
+
+
+def _period_last_day(period: str) -> date | None:
+    """Last calendar day of an SDMX period (`2020` -> 2020-12-31), or None."""
+    start: date | None = parse_time_period(pl.Series([period]))[0]
+    if start is None:
+        return None
+    tp = period.strip()
+    if re.fullmatch(r"\d{4}", tp):
+        return date(start.year, 12, 31)
+    months = 1
+    if re.fullmatch(r"\d{4}-Q[1-4]", tp):
+        months = 3
+    elif re.fullmatch(r"\d{4}-S[1-2]", tp):
+        months = 6
+    elif re.fullmatch(r"\d{4}-W\d{2}", tp):
+        return start + timedelta(days=6)
+    elif re.fullmatch(r"\d{4}-\d{2}-\d{2}", tp):
+        return start
+    year, month = divmod(start.month - 1 + months, 12)
+    return date(start.year + year, month + 1, 1) - timedelta(days=1)
 
 
 @_bound_to_dataset
@@ -144,6 +166,13 @@ def get_data(
         data = data.with_columns(
             parse_time_period(data["TIME_PERIOD"]).alias("TIME_PERIOD")
         ).sort("TIME_PERIOD")
+        # Some endpoints return one period past endPeriod (ISTAT: endPeriod=2020
+        # also returns 2021). Drop periods starting after the requested end.
+        last_day = _period_last_day(str(end_period)) if end_period else None
+        if last_day is not None:
+            data = data.filter(
+                pl.col("TIME_PERIOD").is_null() | (pl.col("TIME_PERIOD") <= last_day)
+            )
 
     return data
 
