@@ -1,5 +1,14 @@
 # LOG
 
+## 2026-12-03 - v0.33.1 - release: OECD constraints, codelists of the DSD's agency, EGM audit fixes
+
+Patch release. Ships what landed on `main` after v0.33.0 (entries below):
+
+- **OECD** (#119): `constraints_supported` is now `true`; `constraints` answers on OECD dataflows. The skill points to `constraints` for OECD filter codes (ISO alpha-3, `ITA`).
+- **Codelists** (#119): `codelist/ALL/<id>` can return same-named codelists of several agencies (OECD `CL_AREA`: IAEG-SDGs, IMF, OECD, OECD.DAF) and they were merged: duplicate codes in `constraints` on a cold cache, foreign codes in `values` (`IT`, `380`), labels and descriptions of another agency. Only the codelist of the agency the DSD references is read now; when it is unknown, every code is kept once.
+- **Cache note**: `structure_dims` gains a `codelist_agency` column and its rows are dropped on first run; codelist cache keys include the agency. Expect a one-off refetch of DSDs and codelists per provider.
+- **EGM audit fixes** (#118): no network request at CLI startup; repeated filters with different case are merged (`--geo IT --GEO DE` → `IT+DE`); `get --out` rejects unsupported extensions before any request; HTTP headers merged case-insensitively; the size probe honours `--start-period`/`--end-period`; names and labels fall back to English, then to the first non-empty name.
+
 ## 2026-12-03 - OECD: `constraints` dichiarato supportato
 
 - `portals.json`: `constraints_supported` di OECD da `false` a `true`. Con cache vuota `constraints` risponde su tre dataflow (`DSD_DUR@DF_DUR_D`, `DSD_NAMAIN10@DF_TABLE1_EXPENDITURE_GROWTH`, `DSD_LFS@DF_IALFS_UNE_M`). Il flag risaliva al probe del 2026-04-07.
