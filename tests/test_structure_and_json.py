@@ -79,7 +79,7 @@ def test_dsd_dimensions_parsed_and_ordered_by_position():
 
     # Sorted by position; no id → skipped; no position → dropped.
     assert list(dims) == ["FREQ", "GEO"]
-    assert dims["GEO"] == {"id": "GEO", "position": 2, "codelist_id": "CL_GEO"}
+    assert dims["GEO"] == {"id": "GEO", "position": 2, "codelist_id": "CL_GEO", "codelist_agency": "ESTAT"}
     # FREQ has no LocalRepresentation: the codelist comes from the concept scheme.
     assert dims["FREQ"]["codelist_id"] == "CL_FREQ"
     concept.assert_called_once_with("CS_TEST", "ESTAT", "FREQ")

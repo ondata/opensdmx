@@ -37,7 +37,12 @@ def guide_session(ds: dict[str, Any], objective: str, failed_context: str = "") 
         get_cached_codelist_values,
         is_codelist_info_cached,
     )
-    from .discovery import _get_dimension_description, get_available_values
+    from .discovery import (
+        _get_dimension_description,
+        codelist_cache_key,
+        codelist_info_key,
+        get_available_values,
+    )
 
     console = Console()
     dims = ds["dimensions"]
@@ -66,9 +71,10 @@ def guide_session(ds: dict[str, Any], objective: str, failed_context: str = "") 
 
     for dim_id, dim_meta in dims.items():
         codelist_id = dim_meta.get("codelist_id")
-        if codelist_id and not is_codelist_info_cached(codelist_id):
+        agency = dim_meta.get("codelist_agency")
+        if codelist_id and not is_codelist_info_cached(codelist_info_key(codelist_id, agency)):
             set_rate_limit_context(f"Downloading info for dimension {dim_id}")
-        description = _get_dimension_description(codelist_id) or dim_id
+        description = _get_dimension_description(codelist_id, agency) or dim_id
         set_rate_limit_context("")
 
         codes = sorted(str(v) for v in _avail.get(dim_id, []) if v is not None)
@@ -77,9 +83,8 @@ def guide_session(ds: dict[str, Any], objective: str, failed_context: str = "") 
 
         labels: dict[str, str] = {}
         if codelist_id:
-            # Cached under "{codelist_id}:{lang}" — the bare id never matches.
             cached_vals = get_cached_codelist_values(
-                f"{codelist_id}:{get_provider()['language']}"
+                codelist_cache_key(codelist_id, agency, get_provider()["language"])
             )
             if cached_vals:
                 labels = {r["id"]: r["name"] for r in cached_vals}

@@ -145,7 +145,7 @@ def compose_title(description: str | None, category: str | None = None) -> str:
     return f"{context}{TITLE_SEPARATOR}{title}"
 
 
-def _get_code_label(codelist_id: str | None, code_value: str) -> str:
+def _get_code_label(codelist_id: str | None, code_value: str, agency: str | None = None) -> str:
     """Return human-readable label for a single code from cache, or '' if not found."""
     if not codelist_id:
         return ""
@@ -154,9 +154,10 @@ def _get_code_label(codelist_id: str | None, code_value: str) -> str:
         return ""
     from .base import get_provider
     from .db_cache import get_cached_codelist_values
-    # Values are cached under "{codelist_id}:{lang}" (see discovery._load_codelist_records);
-    # reading with the bare id never matches.
-    cached = get_cached_codelist_values(f"{codelist_id}:{get_provider()['language']}")
+    from .discovery import codelist_cache_key
+    cached = get_cached_codelist_values(
+        codelist_cache_key(codelist_id, agency, get_provider()["language"])
+    )
     if not cached:
         return ""
     for entry in cached:
@@ -196,8 +197,8 @@ def build_query_dict(
     for dim_id, value in filters.items():
         if value in ("", "."):
             continue
-        codelist_id = (ds.get("dimensions") or {}).get(dim_id, {}).get("codelist_id")
-        label = _get_code_label(codelist_id, value)
+        dim_info = (ds.get("dimensions") or {}).get(dim_id, {})
+        label = _get_code_label(dim_info.get("codelist_id"), value, dim_info.get("codelist_agency"))
         filters_section[dim_id] = {"value": value, "description": label}
 
     return {
