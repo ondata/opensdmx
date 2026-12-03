@@ -1,5 +1,15 @@
 # LOG
 
+## 2026-12-03 - v0.34.0 - release: TIME_PERIOD as the provider writes it, `-o json` for data, `--end-period` cutoff
+
+Minor release. Ships what landed on `main` after v0.33.2 (entries below):
+
+- **Breaking — TIME_PERIOD** (#122, #126): `get_data`, `get` and `run` return `TIME_PERIOD` as the provider writes it (`2025`, `2024-Q1`, `2024-03`) instead of a date (`2025-01-01`). The period start is only an internal key for sorting and for the `--end-period` / `--last-n` cutoffs. Scripts that read `TIME_PERIOD` as a date (DuckDB `year()`/`strftime`, Polars `.dt`) need updating; `parse_time_period()` is still public. `plot` is unchanged.
+- **CSV values** (#122, #126): whole numbers are written without `.0` (`2676`, not `2676.0`), on stdout and in `--out file.csv`; JSON and Parquet keep the number.
+- **`-o json` for data** (#121, #125): `get` and `run` without `--out` print a JSON array of rows under `-o json` / `OPENSDMX_OUTPUT=json`; before, stdout was always CSV.
+- **`--end-period` cutoff** (#124, #125): periods starting after the last day of `--end-period` are dropped (ISTAT returns one period more). With `--last-n N` and `--end-period`, N+1 observations are requested and the last N per series within the range are kept. Weeks follow ISO 8601.
+- **`--query-file` labels** (#123, #126): a filter whose codelist is not cached gets its description by downloading the codelist; filters match dimensions case-insensitively.
+
 ## 2026-12-03 - Periodi e valori come li scrive il provider; descrizioni dello YAML scaricate se mancano (#122, #123)
 
 - **Cambio di comportamento** (#122): `get_data`, `get`, `run` restituiscono `TIME_PERIOD` com'è nella fonte (`2025`, `2024-Q1`, `2024-03`), non più come data (`2025-01-01`). La data di inizio periodo resta solo chiave interna per ordinamento, taglio di `--end-period` e `--last-n`. Nel CSV (stdout e `--out .csv`) i numeri interi escono senza `.0` (`2676`); JSON e Parquet tengono il numero. `plot` converte ancora i periodi in date per l'asse. Skill e `docs/specs.md` aggiornati (esempi DuckDB senza `strftime`/`year()` su `TIME_PERIOD`).
