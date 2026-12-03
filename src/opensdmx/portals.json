@@ -117,7 +117,7 @@
     "catalog_agency": "all",
     "constraint_params": {},
     "data_rate_limit": 60,
-    "constraints_supported": false,
+    "constraints_supported": true,
     "last_n_supported": true,
     "categories_supported": true
   },

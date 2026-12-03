@@ -1,5 +1,11 @@
 # LOG
 
+## 2026-12-03 - OECD: `constraints` dichiarato supportato
+
+- `portals.json`: `constraints_supported` di OECD da `false` a `true`. Con cache vuota `constraints` risponde su tre dataflow (`DSD_DUR@DF_DUR_D`, `DSD_NAMAIN10@DF_TABLE1_EXPENDITURE_GROWTH`, `DSD_LFS@DF_IALFS_UNE_M`). Il flag risaliva al probe del 2026-04-07.
+- Skill (`references/providers.md`): per OECD usare `constraints` per i codici dei filtri (ISO alpha-3, `ITA`). Prova alla cieca da filtri Eurostat superata.
+- Codelist omonime di più enti: `codelist/ALL/<id>` su OECD restituisce per esempio `CL_AREA` di IAEG-SDGs, IMF, OECD e OECD.DAF, e opensdmx le fondeva. Effetti: codici duplicati a cache vuota in `constraints`, `values` OECD con `IT` e `380` accanto a `ITA`, etichette e descrizioni di un altro ente. Ora la DSD fornisce l'ente (`codelist_agency`, nuova colonna di `structure_dims`; le righe vecchie si svuotano alla migrazione) e si legge solo la sua codelist; se l'ente manca o non corrisponde, tutti i codici una volta sola. Chiave di cache delle codelist con l'ente. Verificato su OECD con cache vuota, due run: `SEX` 3 righe, `values REF_AREA` solo `ITA`/`ESP`.
+
 ## 2026-11-27 - Allineata la documentazione dopo l'audit EGM
 
 - Aggiornati percorsi e schema della cache, fonti e fallback di `constraints` e conferma di `get --out` su stderr. Tutte le specifiche OpenSpec sono valide; nessun cambio al codice.

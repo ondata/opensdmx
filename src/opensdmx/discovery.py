@@ -96,6 +96,29 @@ def _codelist_path(codelist_id: str) -> str:
     return _struct_path(f"codelist/{agency}/{codelist_id}")
 
 
+def codelist_cache_key(codelist_id: str, agency: str | None, lang: str) -> str:
+    """Cache key of a codelist's values: the agency is part of it when known,
+    because `codelist/ALL/<id>` can return same-named codelists of other agencies."""
+    return f"{agency}/{codelist_id}:{lang}" if agency else f"{codelist_id}:{lang}"
+
+
+def _codelist_nodes(root: Any, ns: dict[str, str], agency: str | None) -> list[Any]:
+    """`Codelist` elements of a response, narrowed to `agency` when it matches any.
+
+    `codelist/ALL/<id>` returns every agency's codelist with that id (OECD:
+    `CL_AREA` of IAEG-SDGs, IMF, OECD, OECD.DAF). The DSD names the one it uses.
+    """
+    struct_ns = ns.get("structure", "")
+    tag = f"{{{struct_ns}}}Codelist" if struct_ns else "Codelist"
+    nodes = list(root.iter(tag))
+    if agency:
+        matching = [n for n in nodes if n.get("agencyID") == agency]
+        if matching:
+            return matching
+    # Responses without a Codelist wrapper: read the codes from the root.
+    return nodes or [root]
+
+
 def _dataflow_cache_path() -> Path:
     path: Path = get_cache_dir() / "dataflows.parquet"
     return path
@@ -587,6 +610,7 @@ def _get_dimensions(structure_id: str) -> dict[str, Any]:
         # then fall back to ConceptIdentity → ConceptScheme (used by IMF SDMX 2.1).
         local_rep = dim_node.find(f".//{{{struct_ns}}}LocalRepresentation//Ref") if struct_ns else None
         codelist_id = local_rep.get("id") if local_rep is not None else None
+        codelist_agency = local_rep.get("agencyID") if local_rep is not None else None
 
         if codelist_id is None and struct_ns:
             concept_ref = dim_node.find(f".//{{{struct_ns}}}ConceptIdentity//Ref")
@@ -601,6 +625,9 @@ def _get_dimensions(structure_id: str) -> dict[str, Any]:
             "id": dim_id,
             "position": int(position) if position else None,
             "codelist_id": codelist_id,
+            # Agency of the codelist the DSD references; not the provider's
+            # `codelist_agency` setting, which only changes the request path.
+            "codelist_agency": codelist_agency,
         }
 
     # Sort by position
@@ -615,8 +642,13 @@ def _get_dimensions(structure_id: str) -> dict[str, Any]:
     return result
 
 
-def _get_dimension_description(codelist_id: str | None) -> str | None:
-    """Fetch the description of a codelist."""
+def codelist_info_key(codelist_id: str, agency: str | None) -> str:
+    """Cache key of a codelist's description; see `codelist_cache_key`."""
+    return f"{agency}/{codelist_id}" if agency else codelist_id
+
+
+def _get_dimension_description(codelist_id: str | None, agency: str | None = None) -> str | None:
+    """Fetch the description of a codelist, of `agency` when given."""
     if not codelist_id:
         return None
     # Hub-only providers (INPS) have no SDMX-REST codelist endpoint (WAF-blocked);
@@ -625,21 +657,23 @@ def _get_dimension_description(codelist_id: str | None) -> str | None:
     if get_provider().get("hub_only"):
         return None
     from .db_cache import get_cached_codelist_info, is_codelist_info_cached, save_codelist_info
-    if is_codelist_info_cached(codelist_id):
+    info_key = codelist_info_key(codelist_id, agency)
+    if is_codelist_info_cached(info_key):
         explain_cached("GET", _codelist_path(codelist_id))
-        return get_cached_codelist_info(codelist_id)
+        return get_cached_codelist_info(info_key)
     try:
         path = _codelist_path(codelist_id)
         content = sdmx_request_xml(path)
         root, ns = xml_parse(content)
         struct_ns = ns.get("structure", "")
         tag = f"{{{struct_ns}}}Codelist" if struct_ns else "Codelist"
-        codelist_node = root.find(f".//{tag}")
+        nodes = [n for n in _codelist_nodes(root, ns, agency) if n.tag == tag]
+        codelist_node = nodes[0] if nodes else None
         description = get_name_by_lang(codelist_node, "en", ns) if codelist_node is not None else None
     except (httpx.HTTPError, OSError):
         description = None
     try:
-        save_codelist_info(codelist_id, description)
+        save_codelist_info(info_key, description)
     except Exception as e:
         logger.warning("Could not cache codelist info: %s", e)
     return description
@@ -822,7 +856,10 @@ def dimensions_info(dataset: dict[str, Any], include_descriptions: bool = True) 
         # description resolved over SDMX-REST for the other providers.
         descriptions = [
             dataset["dimensions"][row["dimension_id"]].get("description")
-            or _get_dimension_description(row["codelist_id"])
+            or _get_dimension_description(
+                row["codelist_id"],
+                dataset["dimensions"][row["dimension_id"]].get("codelist_agency"),
+            )
             for row in df.iter_rows(named=True)
         ]
         df = df.with_columns(pl.Series("description", descriptions, dtype=pl.Utf8))
@@ -996,9 +1033,10 @@ def _load_codelist_records(dataset: dict[str, Any], dimension_id: str) -> list[d
     if not codelist_id:
         logger.warning("No codelist found for dimension: %s", dimension_id)
         return None
+    agency = dataset["dimensions"][dimension_id].get("codelist_agency")
 
     lang = get_provider()["language"]
-    cache_key = f"{codelist_id}:{lang}"
+    cache_key = codelist_cache_key(codelist_id, agency, lang)
 
     from .db_cache import get_cached_codelist_values, save_codelist_values
     cached = get_cached_codelist_values(cache_key)
@@ -1014,13 +1052,21 @@ def _load_codelist_records(dataset: dict[str, Any], dimension_id: str) -> list[d
     tag = f"{{{struct_ns}}}Code" if struct_ns else "Code"
 
     records = []
-    for code_node in root.iter(tag):
-        records.append({
-            "id": xml_attr_safe(code_node, "id"),
-            "name": get_name_by_lang(code_node, lang, ns),
-            "parent": _code_parent(code_node),
-            "order": _code_order(code_node),
-        })
+    seen: set[str | None] = set()
+    for codelist_node in _codelist_nodes(root, ns, agency):
+        for code_node in codelist_node.iter(tag):
+            code_id = xml_attr_safe(code_node, "id")
+            # Several codelists may remain (agency unknown or unmatched): the
+            # first one wins, so every code appears once, as the cache stores it.
+            if code_id in seen:
+                continue
+            seen.add(code_id)
+            records.append({
+                "id": code_id,
+                "name": get_name_by_lang(code_node, lang, ns),
+                "parent": _code_parent(code_node),
+                "order": _code_order(code_node),
+            })
 
     try:
         save_codelist_values(cache_key, records)

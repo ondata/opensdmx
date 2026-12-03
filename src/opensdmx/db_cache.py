@@ -40,6 +40,7 @@ def _db_conn() -> Iterator[sqlite3.Connection]:
                     position     INTEGER,
                     codelist_id  TEXT,
                     cached_at    REAL NOT NULL,
+                    codelist_agency TEXT,
                     PRIMARY KEY (structure_id, dimension_id)
                 );
                 CREATE TABLE IF NOT EXISTS codelist_info (
@@ -85,6 +86,18 @@ def _db_conn() -> Iterator[sqlite3.Connection]:
                     conn.execute(
                         f"ALTER TABLE codelist_values ADD COLUMN {col} {decl}"
                     )
+            # structure_dims gained codelist_agency: rows cached without it
+            # resolve codelists agency-blind, so drop them and refetch the DSD.
+            dims_cols = {
+                row["name"]
+                for row in conn.execute("PRAGMA table_info(structure_dims)")
+            }
+            if "codelist_agency" not in dims_cols:
+                conn.execute("ALTER TABLE structure_dims ADD COLUMN codelist_agency TEXT")
+                conn.execute("DELETE FROM structure_dims")
+                # Commit now: the ALTER is already durable, and a later
+                # rollback must not bring the agency-less rows back.
+                conn.commit()
             _INITIALIZED_DBS.add(db_key)
         yield conn
         conn.commit()
@@ -115,6 +128,7 @@ def get_cached_dims(structure_id: str) -> dict[str, Any] | None:
             "id": row["dimension_id"],
             "position": row["position"],
             "codelist_id": row["codelist_id"],
+            "codelist_agency": row["codelist_agency"],
         }
         for row in rows
     }
@@ -124,8 +138,13 @@ def save_dims(structure_id: str, dims: dict[str, Any]) -> None:
     now = time.time()
     with _db_conn() as conn:
         conn.executemany(
-            "INSERT OR REPLACE INTO structure_dims VALUES (?, ?, ?, ?, ?)",
-            [(structure_id, d["id"], d["position"], d["codelist_id"], now) for d in dims.values()],
+            "INSERT OR REPLACE INTO structure_dims "
+            "(structure_id, dimension_id, position, codelist_id, cached_at, codelist_agency) "
+            "VALUES (?, ?, ?, ?, ?, ?)",
+            [
+                (structure_id, d["id"], d["position"], d["codelist_id"], now, d.get("codelist_agency"))
+                for d in dims.values()
+            ],
         )
 
 
