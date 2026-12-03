@@ -1,5 +1,11 @@
 # LOG
 
+## 2026-12-03 - OECD: `constraints` dichiarato supportato
+
+- `portals.json`: `constraints_supported` di OECD da `false` a `true`. Con cache vuota `constraints` risponde su tre dataflow (`DSD_DUR@DF_DUR_D`, `DSD_NAMAIN10@DF_TABLE1_EXPENDITURE_GROWTH`, `DSD_LFS@DF_IALFS_UNE_M`). Il flag risaliva al probe del 2026-04-07.
+- Skill (`references/providers.md`): per OECD usare `constraints`, non `values`, per i codici dei filtri: la codelist elenca `IT`, `ITA` e `380`, il dataflow contiene `ITA`. Prova alla cieca da filtri Eurostat superata.
+- Aperto: a cache vuota `constraints <df> <DIM>` su OECD duplica i codici; vedi `tasks/todo.md`.
+
 ## 2026-11-27 - Allineata la documentazione dopo l'audit EGM
 
 - Aggiornati percorsi e schema della cache, fonti e fallback di `constraints` e conferma di `get --out` su stderr. Tutte le specifiche OpenSpec sono valide; nessun cambio al codice.
