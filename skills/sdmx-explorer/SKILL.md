@@ -740,7 +740,7 @@ Parse the output and extract:
 >
 > ```bash
 > opensdmx get 22_315_DF_DCIS_POPORESBIL1_24 --provider istat \
->   --FREQ A --REF_AREA IT --DATA_TYPE BEG --SEX 9 --first-n 1   # → 2019-01-01
+>   --FREQ A --REF_AREA IT --DATA_TYPE BEG --SEX 9 --first-n 1   # → 2019
 > ```
 
 ---

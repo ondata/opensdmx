@@ -166,6 +166,23 @@ def _get_code_label(codelist_id: str | None, code_value: str, agency: str | None
     return ""
 
 
+def _fetch_code_label(ds: dict[str, Any], dim_id: str, code_value: str) -> str:
+    """Label of one code, downloading (and caching) its codelist when needed.
+
+    Used when the codelist is not cached yet, so a saved query does not get
+    an empty description. A failed download leaves the description empty.
+    """
+    from .discovery import RECOVERABLE_ERRORS, get_dimension_values
+    try:
+        values = get_dimension_values(ds, dim_id)
+    except RECOVERABLE_ERRORS:
+        return ""
+    except ValueError:  # dimension not in the dataset
+        return ""
+    match = values.filter(values["id"] == code_value)
+    return str(match["name"][0] or "") if match.height else ""
+
+
 @_bound_to_dataset
 def build_query_dict(
     ds: dict[str, Any],
@@ -193,12 +210,19 @@ def build_query_dict(
     provider_url = get_base_url()
     agency_id = get_agency_id()
 
+    dimensions = ds.get("dimensions") or {}
+    dim_by_upper = {d.upper(): d for d in dimensions}
     filters_section: dict[str, Any] = {}
     for dim_id, value in filters.items():
         if value in ("", "."):
             continue
-        dim_info = (ds.get("dimensions") or {}).get(dim_id, {})
+        # Filters keep the user's spelling (`--result`); match the dimension
+        # case-insensitively, as set_filters does.
+        actual_dim = dim_by_upper.get(dim_id.upper(), dim_id)
+        dim_info = dimensions.get(actual_dim, {})
         label = _get_code_label(dim_info.get("codelist_id"), value, dim_info.get("codelist_agency"))
+        if not label and dim_info.get("codelist_id") and "+" not in str(value):
+            label = _fetch_code_label(ds, actual_dim, str(value))
         filters_section[dim_id] = {"value": value, "description": label}
 
     return {

@@ -71,7 +71,7 @@ duckdb -c "
 COPY (
   SELECT geo, sex, OBS_VALUE AS pct
   FROM 'data.csv'
-  WHERE TIME_PERIOD = '2023-01-01'
+  WHERE TIME_PERIOD = '2023'
     AND sex IN ('M', 'F')
     AND geo NOT IN ('EU27_2020', 'EA20', 'EU')
 ) TO 'data_chart.csv' (HEADER, DELIMITER ',');

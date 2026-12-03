@@ -218,6 +218,25 @@ def _validate_output_suffix(out: Path) -> str:
     return suffix
 
 
+def _csv_text(df: pl.DataFrame) -> pl.DataFrame:
+    """Float columns as text for CSV: whole numbers without `.0` (`2676`, not `2676.0`).
+
+    SDMX values are read as Float64, so an integer count would come out as
+    `2676.0` and no longer match the provider's CSV.
+    """
+    import polars as pl
+
+    floats = [c for c, t in df.schema.items() if t in (pl.Float32, pl.Float64)]
+    return df.with_columns(
+        # Up to 2**53 a whole float is exact and fits Int64; larger ones stay as written.
+        pl.when(pl.col(c).is_finite() & (pl.col(c) == pl.col(c).floor()) & (pl.col(c).abs() <= 2**53))
+        .then(pl.col(c).cast(pl.Int64, strict=False).cast(pl.Utf8))
+        .otherwise(pl.col(c).cast(pl.Utf8))
+        .alias(c)
+        for c in floats
+    )
+
+
 def _write_output(df: pl.DataFrame, out: Path | None) -> None:
     """Write a frame to stdout (CSV, or JSON under `-o json`), or to a file chosen by its suffix."""
     if is_explain():
@@ -225,7 +244,7 @@ def _write_output(df: pl.DataFrame, out: Path | None) -> None:
         return
     if out is None:
         # Data goes to stdout as CSV, or as a JSON array of rows under `-o json`.
-        sys.stdout.write(df.write_json() + "\n" if _output_mode == "json" else df.write_csv())
+        sys.stdout.write(df.write_json() + "\n" if _output_mode == "json" else _csv_text(df).write_csv())
         return
     suffix = _validate_output_suffix(out)
     if suffix == ".parquet":
@@ -233,7 +252,7 @@ def _write_output(df: pl.DataFrame, out: Path | None) -> None:
     elif suffix == ".json":
         df.write_ndjson(out)
     else:
-        df.write_csv(out)
+        _csv_text(df).write_csv(out)
     err_console.print(f"[green]Saved:[/green] {out}")
 
 

@@ -35,17 +35,17 @@ def _get(rows: dict, end_period: str) -> pl.DataFrame:
 
 def test_annual_period_after_end_is_dropped():
     out = _get({"TIME_PERIOD": ["2018", "2019", "2020", "2021"], "OBS_VALUE": [1, 2, 3, 4]}, "2020")
-    assert out["TIME_PERIOD"].dt.year().to_list() == [2018, 2019, 2020]
+    assert out["TIME_PERIOD"].to_list() == ["2018", "2019", "2020"]
 
 
 def test_end_as_full_date_keeps_its_year():
     out = _get({"TIME_PERIOD": ["2020", "2021"], "OBS_VALUE": [3, 4]}, "2020-12-31")
-    assert out["TIME_PERIOD"].dt.year().to_list() == [2020]
+    assert out["TIME_PERIOD"].to_list() == ["2020"]
 
 
 def test_monthly_periods_within_an_annual_end_are_kept():
     out = _get({"TIME_PERIOD": ["2020-06", "2020-12", "2021-01"], "OBS_VALUE": [1, 2, 3]}, "2020")
-    assert out["TIME_PERIOD"].to_list() == [date(2020, 6, 1), date(2020, 12, 1)]
+    assert out["TIME_PERIOD"].to_list() == ["2020-06", "2020-12"]
 
 
 def test_write_output_json_to_stdout(capsys):
@@ -77,12 +77,12 @@ def test_write_output_file_unchanged_by_json_mode(tmp_path: Path):
 
 def test_daily_days_of_the_last_iso_week_are_kept():
     out = _get({"TIME_PERIOD": ["2021-01-08", "2021-01-10", "2021-01-11"], "OBS_VALUE": [1, 2, 3]}, "2021-W01")
-    assert out["TIME_PERIOD"].to_list() == [date(2021, 1, 8), date(2021, 1, 10)]
+    assert out["TIME_PERIOD"].to_list() == ["2021-01-08", "2021-01-10"]
 
 
 def test_weekly_period_after_the_end_week_is_dropped():
     out = _get({"TIME_PERIOD": ["2021-W01", "2021-W02"], "OBS_VALUE": [1, 2]}, "2021-W01")
-    assert out["TIME_PERIOD"].to_list() == [date(2021, 1, 4)]
+    assert out["TIME_PERIOD"].to_list() == ["2021-W01"]
 
 
 def test_last_n_with_end_period_skips_the_extra_period():

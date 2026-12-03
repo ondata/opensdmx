@@ -39,12 +39,12 @@ opensdmx get tgs00010 --sex T --isced11 TOTAL --last-n 1 --labels --out data.csv
 `--last-n 1` returns the last observation **of each series**, and series end in different years: in the example above, 289 regions have 2025 and 41 stop at 2019. Never map that mix. Use this download only as a preview, to choose the year: check when the series end and pick the year with most regions (usually the latest):
 
 ```bash
-duckdb -c "select year(TIME_PERIOD) y, count(*) n
-           from read_csv('data.csv', all_varchar=true, types={'OBS_VALUE':'DOUBLE','TIME_PERIOD':'DATE'})
+duckdb -c "select TIME_PERIOD y, count(*) n
+           from read_csv('data.csv', all_varchar=true, types={'OBS_VALUE':'DOUBLE'})
            group by 1 order by 1"
 ```
 
-Read the CSV with `all_varchar=true`: DuckDB otherwise sniffs `sex=T` as a BOOLEAN and codes like `EL`, `NO` can be mangled. Cast only `OBS_VALUE` and `TIME_PERIOD`.
+Read the CSV with `all_varchar=true`: DuckDB otherwise sniffs `sex=T` as a BOOLEAN and codes like `EL`, `NO` can be mangled. Cast only `OBS_VALUE`; `TIME_PERIOD` is the period as the provider writes it (`2025` for annual data).
 
 These counts say when each series **ends**, not how many regions have a value in a given year: a region whose series ends in 2025 is missing from the 2024 count even when it has a 2024 value. So fetch the chosen year itself before building the map data:
 
@@ -59,8 +59,8 @@ duckdb -json -c "
 select json_group_object(geo, json_object(
          'value', case when OBS_VALUE = 0 then 1e-9 else OBS_VALUE end,   -- see below
          'status', coalesce(OBS_FLAG, ''))) d
-from read_csv('data.csv', all_varchar=true, types={'OBS_VALUE':'DOUBLE','TIME_PERIOD':'DATE'})
-where year(TIME_PERIOD) = 2025
+from read_csv('data.csv', all_varchar=true, types={'OBS_VALUE':'DOUBLE'})
+where TIME_PERIOD = '2025'
   and OBS_VALUE is not null
   and length(geo) = 4                  -- one NUTS level only, see Step 2
 " | jq -c '.[0].d' > data.json
