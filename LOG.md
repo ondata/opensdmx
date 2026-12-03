@@ -1,5 +1,10 @@
 # LOG
 
+## 2026-12-03 - `-o json` per i dati; periodi oltre `--end-period` scartati (#121, #124)
+
+- `get` e `run` senza `--out` scrivono i dati in JSON (array di righe) sullo standard output con `-o json`; prima uscivano sempre in CSV. Vale anche con `OPENSDMX_OUTPUT=json`. `--out` resta deciso dall'estensione (#121).
+- `get_data` scarta le osservazioni il cui periodo inizia dopo l'ultimo giorno di `--end-period` (`2020` → fino al 2020-12-31, `2024-03` → fino al 2024-03-31). ISTAT restituisce un periodo in più rispetto a `endPeriod`; il filtro vale per tutti i provider perché applica il contratto della richiesta. Le righe con periodo non interpretabile restano (#124). Con `--last-n N` insieme a `--end-period` si chiedono N+1 osservazioni e si tengono le ultime N per serie entro il periodo, così il periodo in più di ISTAT non svuota il risultato né il controllo dimensioni. Le settimane (`YYYY-Wnn`) seguono ora la ISO 8601 (lunedì della settimana 1 con il primo giovedì), sia per `TIME_PERIOD` sia per il limite di `--end-period`.
+
 ## 2026-12-03 - v0.33.2 - release: DSDs of the referenced agency, cross-provider filter rule
 
 Patch release. Ships what landed on `main` after v0.33.1 (entry below):

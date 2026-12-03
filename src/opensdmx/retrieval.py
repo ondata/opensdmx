@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
+from datetime import date, timedelta
 from typing import Any
 
 import polars as pl
@@ -48,10 +49,11 @@ def parse_time_period(series: pl.Series) -> pl.Series:
         # Weekly: YYYY-W01..W53
         m = re.fullmatch(r"(\d{4})-W(\d{2})", tp)
         if m:
-            year, week = int(m.group(1)), int(m.group(2))
-            from datetime import date, timedelta
-            d = date(year, 1, 1) + timedelta(weeks=week - 1)
-            return d.isoformat()
+            # ISO 8601 week: starts on Monday, week 1 holds the first Thursday.
+            try:
+                return date.fromisocalendar(int(m.group(1)), int(m.group(2)), 1).isoformat()
+            except ValueError:
+                return None
 
         # Daily: YYYY-MM-DD (pass through)
         if re.fullmatch(r"\d{4}-\d{2}-\d{2}", tp):
@@ -61,6 +63,27 @@ def parse_time_period(series: pl.Series) -> pl.Series:
 
     parsed = series.map_elements(_parse_one, return_dtype=pl.Utf8)
     return parsed.str.to_date(format="%Y-%m-%d", strict=False)
+
+
+def _period_last_day(period: str) -> date | None:
+    """Last calendar day of an SDMX period (`2020` -> 2020-12-31), or None."""
+    start: date | None = parse_time_period(pl.Series([period]))[0]
+    if start is None:
+        return None
+    tp = period.strip()
+    if re.fullmatch(r"\d{4}", tp):
+        return date(start.year, 12, 31)
+    months = 1
+    if re.fullmatch(r"\d{4}-Q[1-4]", tp):
+        months = 3
+    elif re.fullmatch(r"\d{4}-S[1-2]", tp):
+        months = 6
+    elif re.fullmatch(r"\d{4}-W\d{2}", tp):
+        return start + timedelta(days=6)  # Sunday of the ISO week
+    elif re.fullmatch(r"\d{4}-\d{2}-\d{2}", tp):
+        return start
+    year, month = divmod(start.month - 1 + months, 12)
+    return date(start.year + year, month + 1, 1) - timedelta(days=1)
 
 
 @_bound_to_dataset
@@ -114,7 +137,10 @@ def get_data(
         if end_period:
             params["endPeriod"] = end_period
         if last_n_observations is not None:
-            params["lastNObservations"] = last_n_observations
+            # With an end period, ask for one more: an endpoint that returns a
+            # period past endPeriod (ISTAT) counts it among the last N, and the
+            # cutoff below would leave a series short or empty.
+            params["lastNObservations"] = last_n_observations + (1 if end_period else 0)
         if first_n_observations is not None:
             params["firstNObservations"] = first_n_observations
 
@@ -144,8 +170,34 @@ def get_data(
         data = data.with_columns(
             parse_time_period(data["TIME_PERIOD"]).alias("TIME_PERIOD")
         ).sort("TIME_PERIOD")
+        # Some endpoints return one period past endPeriod (ISTAT: endPeriod=2020
+        # also returns 2021). Drop periods starting after the requested end.
+        last_day = _period_last_day(str(end_period)) if end_period else None
+        if last_day is not None:
+            data = data.filter(
+                pl.col("TIME_PERIOD").is_null() | (pl.col("TIME_PERIOD") <= last_day)
+            )
+            if last_n_observations is not None and not hub_only:
+                data = _last_n_per_series(data, dataset, last_n_observations)
 
     return data
+
+
+def _last_n_per_series(data: pl.DataFrame, dataset: dict[str, Any], n: int) -> pl.DataFrame:
+    """Keep the last `n` observations of each series (data sorted by TIME_PERIOD).
+
+    Series are identified by the dataset's dimension columns; without any of
+    them in the frame the data is returned unchanged.
+    """
+    by_upper = {c.upper(): c for c in data.columns}
+    keys = [
+        by_upper[d.upper()]
+        for d in (dataset.get("dimensions") or {})
+        if d.upper() in by_upper and d.upper() != "TIME_PERIOD"
+    ]
+    if not keys:
+        return data
+    return data.group_by(keys, maintain_order=True).tail(n).select(data.columns).sort("TIME_PERIOD")
 
 
 @_bound_to_dataset

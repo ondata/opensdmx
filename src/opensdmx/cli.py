@@ -219,12 +219,13 @@ def _validate_output_suffix(out: Path) -> str:
 
 
 def _write_output(df: pl.DataFrame, out: Path | None) -> None:
-    """Write a frame to stdout as CSV, or to a file chosen by its suffix."""
+    """Write a frame to stdout (CSV, or JSON under `-o json`), or to a file chosen by its suffix."""
     if is_explain():
         # The plan is the output under --explain: no data, no file.
         return
     if out is None:
-        sys.stdout.write(df.write_csv())
+        # Data goes to stdout as CSV, or as a JSON array of rows under `-o json`.
+        sys.stdout.write(df.write_json() + "\n" if _output_mode == "json" else df.write_csv())
         return
     suffix = _validate_output_suffix(out)
     if suffix == ".parquet":
