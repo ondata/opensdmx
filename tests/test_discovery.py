@@ -838,6 +838,8 @@ def test_cached_dataflows_backfills_df_keywords(tmp_path):
             "df_description": ["Legacy dataset"],
             "df_structure_id": ["DSD"],
             "has_constraint": [True],
+            # Without it the catalog is rebuilt, not backfilled.
+            "df_structure_agency": pl.Series([None], dtype=pl.Utf8),
         }
     )
     cache_file = tmp_path / "dataflows.parquet"

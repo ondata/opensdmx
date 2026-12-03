@@ -1140,6 +1140,18 @@ explicit label explaining that they are groupings, not individual units.
 If an aggregate is useful as a reference (e.g. a total or average alongside individual
 values), propose it explicitly and let the user decide whether to include it.
 
+**Moving filters to another dataflow or provider: map meanings, not codes**
+When the user asks to repeat a query on another dataflow ("the same on OECD"),
+never copy the codes: Eurostat `IT`, `Y15-24` become OECD `ITA`, `Y15T24`. Map
+each source code by its label against the target's `opensdmx constraints`, not
+against its codelist: a code can exist in the codelist and be absent from the
+dataflow (`values` shows it as `in_dataflow = false`), and then the query returns
+nothing. Report three groups: clear matches; near matches that change the meaning,
+kept out (an open class such as "15 years or over" is not "15 to 74"); codes with
+no counterpart. Also say when the measure itself differs (a count is not a rate).
+Example, Eurostat `UNE_RT_A` → OECD `DSD_LFS@DF_IALFS_UNE_M`, age: one clear match
+out of seven, although the OECD codelist has all seven intervals.
+
 **Explain dimensions in plain language**
 Translate SDMX dimension IDs into human concepts:
 - `CITIZENSHIP_MOTHER` → "mother's citizenship"

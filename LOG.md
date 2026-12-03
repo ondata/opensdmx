@@ -1,5 +1,10 @@
 # LOG
 
+## 2026-12-03 - DSD omonime di più enti; regola della skill sul passaggio tra provider
+
+- `datastructure/ALL/<id>` su OECD restituisce DSD omonime di più enti (`DSD_LFS`: OECD.ELS.SAE con 6 dimensioni, OECD.SDD.TPS con 9) e opensdmx ne fondeva le dimensioni: `DSD_LFS@DF_IALFS_UNE_M` riceveva `LABOUR_FORCE_STATUS`, la chiave aveva 10 posizioni invece di 9 e ogni `get` filtrato rispondeva 404. Ora il catalogo conserva l'ente della DSD (`df_structure_agency`, dal `Structure/Ref` del dataflow) e si legge solo la DSD di quell'ente; chiave di cache delle dimensioni con l'ente. Un catalogo in cache scritto senza la colonna viene riscaricato una volta; se il download fallisce (offline, IP bloccato) si usa quello vecchio. Dopo l'aggiornamento ogni provider riscarica catalogo e DSD una volta. Verificato dal vivo: 9 dimensioni, `get` con filtri 200.
+- Skill (`SKILL.md`, Key principles): nuova regola sul passaggio di filtri tra dataflow o provider: abbinare i significati sulle `constraints` della destinazione, escludere le classi aperte, elencare i codici senza corrispondenza. Esempio Eurostat `UNE_RT_A` → OECD `DSD_LFS@DF_IALFS_UNE_M`: 1 età su 7. Prova alla cieca superata.
+
 ## 2026-12-03 - v0.33.1 - release: OECD constraints, codelists of the DSD's agency, EGM audit fixes
 
 Patch release. Ships what landed on `main` after v0.33.0 (entries below):

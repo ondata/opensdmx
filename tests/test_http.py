@@ -437,6 +437,8 @@ class TestAllAvailable:
             "version": ["1.0"],
             "df_description": ["Old dataset"],
             "df_structure_id": ["DSD_OLD"],
+            # Without it the catalog is rebuilt, not backfilled.
+            "df_structure_agency": pl.Series([None], dtype=pl.Utf8),
         })
         cache_path = tmp_path / "dataflows.parquet"
         old_df.write_parquet(cache_path)
