@@ -210,14 +210,19 @@ def build_query_dict(
     provider_url = get_base_url()
     agency_id = get_agency_id()
 
+    dimensions = ds.get("dimensions") or {}
+    dim_by_upper = {d.upper(): d for d in dimensions}
     filters_section: dict[str, Any] = {}
     for dim_id, value in filters.items():
         if value in ("", "."):
             continue
-        dim_info = (ds.get("dimensions") or {}).get(dim_id, {})
+        # Filters keep the user's spelling (`--result`); match the dimension
+        # case-insensitively, as set_filters does.
+        actual_dim = dim_by_upper.get(dim_id.upper(), dim_id)
+        dim_info = dimensions.get(actual_dim, {})
         label = _get_code_label(dim_info.get("codelist_id"), value, dim_info.get("codelist_agency"))
         if not label and dim_info.get("codelist_id") and "+" not in str(value):
-            label = _fetch_code_label(ds, dim_id, str(value))
+            label = _fetch_code_label(ds, actual_dim, str(value))
         filters_section[dim_id] = {"value": value, "description": label}
 
     return {

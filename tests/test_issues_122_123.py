@@ -68,3 +68,24 @@ def test_saved_query_keeps_an_empty_label_when_the_download_fails():
          patch("opensdmx.discovery.get_dimension_values", side_effect=httpx.ConnectError("offline")):
         q = build_query_dict(_ds(), {"RESULT": "F"}, provider="istat")
     assert q["filters"]["RESULT"]["description"] == ""
+
+
+def test_csv_keeps_whole_numbers_beyond_int64_range(capsys):
+    import opensdmx.cli as cli
+
+    df = pl.DataFrame({"OBS_VALUE": [1e19, 2676.0]})
+    with patch.object(cli, "_output_mode", "table"):
+        cli._write_output(df, None)
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[1] not in ("", '""')
+    assert float(lines[1]) == 1e19
+    assert lines[2] == "2676"
+
+
+def test_saved_query_matches_the_dimension_case_insensitively():
+    labels = pl.DataFrame({"id": ["F"], "name": ["ferito"]})
+    with patch("opensdmx.db_cache.get_cached_codelist_values", return_value=None), \
+         patch("opensdmx.discovery.get_dimension_values", return_value=labels) as fetch:
+        q = build_query_dict(_ds(), {"result": "F"}, provider="istat")
+    assert q["filters"]["result"]["description"] == "ferito"
+    assert fetch.call_args.args[1] == "RESULT"

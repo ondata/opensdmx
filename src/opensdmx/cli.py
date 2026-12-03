@@ -228,7 +228,8 @@ def _csv_text(df: pl.DataFrame) -> pl.DataFrame:
 
     floats = [c for c, t in df.schema.items() if t in (pl.Float32, pl.Float64)]
     return df.with_columns(
-        pl.when(pl.col(c).is_finite() & (pl.col(c) == pl.col(c).floor()))
+        # Up to 2**53 a whole float is exact and fits Int64; larger ones stay as written.
+        pl.when(pl.col(c).is_finite() & (pl.col(c) == pl.col(c).floor()) & (pl.col(c).abs() <= 2**53))
         .then(pl.col(c).cast(pl.Int64, strict=False).cast(pl.Utf8))
         .otherwise(pl.col(c).cast(pl.Utf8))
         .alias(c)
