@@ -909,7 +909,8 @@ curl -s \
   "https://esploradati.istat.it/SDMXWS/rest/data/{dataflow_id}/{dim1.dim2...}?startPeriod={start}&endPeriod={end}"
 ```
 Without the `Accept` header ISTAT returns XML. `endPeriod` has an off-by-one
-bug: request N-1 to receive data through N. Dataflows with an `EDITION`
+bug: the raw URL also returns the period after N, so filter `TIME_PERIOD` after
+download (`opensdmx get --end-period N` already stops at N). Dataflows with an `EDITION`
 dimension return every edition stacked when it is left empty: pin it, and never
 pick the latest by sorting the codes as text; parse the release date from the code instead (`2026M9G1` sorts after
 `2026M10G1`). See [references/istat-flow.md](references/istat-flow.md) for details.
