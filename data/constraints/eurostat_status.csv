@@ -1433,6 +1433,7 @@ EF_FSI_ECSZ,"Average economic size of farms by standard output, farm type and ag
 EF_FSI_FARMS,Farms by utilised agricultural area,ok,sdmx,5,57,0,"",2026-07-20
 EF_FSI_GRDS,Grazing livestock density,ok,sdmx,6,49,0,"",2026-07-20
 EF_FSI_IRRI,Irrigable and irrigated area,ok,sdmx,5,48,0,"",2026-07-20
+EF_FSI_LEG,Legal form of agricultural holdings by age and sex of farm manager,ok,sdmx,9,86,0,"",2026-12-04
 EF_FSI_LEGUM,Farms with leguminous crops by size of arable land,ok,sdmx,6,59,0,"",2026-07-20
 EF_FSI_LF,Average farm labour force by work status and sex of farm manager,ok,sdmx,6,58,0,"",2026-07-20
 EF_FSI_LFSEX,Farm labour force by work status and sex of worker,ok,sdmx,6,55,0,"",2026-07-20
@@ -8554,20 +8555,26 @@ For more information check: https://developer.moz",2026-08-26
 TUS_20AGE$DV_3381,Time spent in the main activity by sex and age group,error,"",0,0,5,"HTTPStatusError: Client error '404 Not Found' for url 'https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/datastructure/ESTAT/TUS_20AGE$DV_3381'
 For more information check: https://developer.moz",2026-08-26
 TUS_20AGE2,Time spent in the secondary activity by sex and age group,ok,sdmx,7,48,0,"",2026-08-10
+TUS_20CBIRTH,Time spent on main activities by sex and country of birth,ok,sdmx,7,32,0,"",2026-12-04
+TUS_20CCITIZEN,Time spent on main activities by sex and country of citizenship,ok,sdmx,7,27,0,"",2026-12-04
 TUS_20CHDCARE,Time spent by parents or siblings providing childcare (as main activity) by sex and age group,ok,sdmx,6,23,0,"",2026-08-10
 TUS_20CHDCARE2,Time spent by parents or siblings providing childcare (as secondary activity) by sex and age group,ok,sdmx,6,23,0,"",2026-08-10
+TUS_20DEGURB,Time spent on main activities by sex and degree of urbanisation,ok,sdmx,7,34,0,"",2026-12-04
 TUS_20EDUC,Time spent in the main activity by sex and educational attainment level,ok,sdmx,7,74,0,"",2026-08-10
 TUS_20EDUC$DV_3345,Time spent in the main activity by sex and educational attainment level,error,"",0,0,5,"HTTPStatusError: Client error '404 Not Found' for url 'https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/datastructure/ESTAT/TUS_20EDUC$DV_3345'
 For more information check: https://developer.mo",2026-08-26
 TUS_20EDUC$DV_3383,Time spent in the main activity by sex and educational attainment level,error,"",0,0,5,"HTTPStatusError: Client error '404 Not Found' for url 'https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/datastructure/ESTAT/TUS_20EDUC$DV_3383'
 For more information check: https://developer.mo",2026-08-26
 TUS_20EDUC2,Time spent in the secondary activity by sex and educational attainment level,ok,sdmx,7,40,0,"",2026-08-10
+TUS_20GALI,Time spent on main activities by sex and level of disability (activity limitation),ok,sdmx,7,36,0,"",2026-12-04
 TUS_20HHSTATUS,Time spent in the main activity by sex and household composition,ok,sdmx,7,74,0,"",2026-08-10
 TUS_20HHSTATUS$DV_3344,Time spent in the main activity by sex and household composition,error,"",0,0,5,"HTTPStatusError: Client error '404 Not Found' for url 'https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/datastructure/ESTAT/TUS_20HHSTATUS$DV_3344'
 For more information check: https://develope",2026-08-26
 TUS_20HHSTATUS$DV_3382,Time spent in the main activity by sex and household composition,error,"",0,0,5,"HTTPStatusError: Client error '404 Not Found' for url 'https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/datastructure/ESTAT/TUS_20HHSTATUS$DV_3382'
 For more information check: https://develope",2026-08-26
 TUS_20HHSTATUS2,Time spent in the secondary activity by sex and household composition,ok,sdmx,7,40,0,"",2026-08-10
+TUS_20HLTSTATUS,Time spent on main activities by sex and self-perceived health status,ok,sdmx,7,34,0,"",2026-12-04
+TUS_20LHLTHPROB,Time spent on main activities by sex and presence of longstanding health problem,ok,sdmx,7,33,0,"",2026-12-04
 TUS_20LOC,Time spent on main activities by sex and location,ok,sdmx,7,37,0,"",2026-08-10
 TUS_20MEAL,Time spent eating at home by sex and age group,ok,sdmx,6,35,0,"",2026-08-10
 TUS_20NPAYCAREW,Time spent providing unpaid care work by sex and age group,ok,sdmx,6,24,0,"",2026-08-10
