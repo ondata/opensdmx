@@ -327,8 +327,13 @@ ISTAT's `annotations` block also produces these nullable catalog columns, stored
 | `df_keywords` | `LAYOUT_DATAFLOW_KEYWORDS` | keyword text, folded into embeddings |
 | `df_last_update` | `LAST_UPDATE` | per-dataflow freshness; **raw string**, either ISO 8601 (`2026-07-22T08:34:26Z`) or `MM/dd/yyyy HH:MM:SS` — not pre-parsed |
 | `df_notes` | `DATAFLOW_NOTES` | methodological caveats; folded into embeddings |
-| `df_bulk_files` | `ATTACHED_DATA_FILES` | direct bulk download(s), format `URL\|LABEL` |
+| `df_bulk_files` | `ATTACHED_DATA_FILES` | attached file of the dataflow, format `URL\|LABEL`; `info` shows it as `attached_files` (`url`, `label`, `format`) |
+| `df_file_only` | `DATAFLOW_CATALOG_TYPE` | Boolean: `true` when the title equals `ONLY_FILE` (a **file-only dataflow**: no SDMX data, only the attached file), `false` otherwise; null for providers that do not declare `file_only` |
 | `df_geo_dim` | `GEO_ID` | the dataflow's territorial dimension when not the default `ITTER107`/`REF_AREA` (e.g. `RESIDENCE_TERR`); feeds the nightly territorial classifier |
+
+An annotation spec is `{type, value}`, where `value` is `text`, `title`, `url` or `presence`. A spec with an extra `equals` makes a Boolean flag: true when the declared field equals it, false when it does not or the annotation is absent. `file_only` uses it, so the code compares the value without knowing it.
+
+A user override that redefines a provider's `annotations` block replaces the whole bundled block (the merge is per top-level key): restate every annotation you want to keep, `file_only` included, or file-only dataflows go back to failing on `get`.
 
 ---
 

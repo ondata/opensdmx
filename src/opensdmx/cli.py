@@ -33,6 +33,7 @@ from .base import (
     set_explain,
     set_wait_reporter,
 )
+from .discovery import FileOnlyDataflowError
 from .utils import compose_title, print_debug_traceback
 
 def _category_of(df_id: str) -> str:
@@ -154,6 +155,12 @@ def _status_ctx(msg: str) -> Iterator[None]:
         yield
 
 
+
+# Appended to a dataflow's title in search and tree tables. Escaped bracket:
+# Rich would read "[file-only]" as a markup tag and drop it.
+_FILE_ONLY_MARK = " \\[file-only]"
+
+
 def _filter_by_grep(df: pl.DataFrame, pattern: str, columns: list[str]) -> pl.DataFrame:
     """Filter a DataFrame to rows where any of `columns` matches the regex.
 
@@ -270,6 +277,14 @@ def _load_and_filter(dataset_id: str, filters: dict[str, Any]) -> dict[str, Any]
         if filters:
             ds = set_filters(ds, **filters)
     return ds
+
+
+def _print_file_only(e: Exception) -> None:
+    """Explain a data request on a file-only dataflow, URLs kept on one line.
+
+    Soft wrap: a URL broken across lines cannot be copied or clicked.
+    """
+    err_console.print(f"[red]Error:[/red] {rich.markup.escape(str(e))}", soft_wrap=True)
 
 
 def _print_bad_request_hint(dataset_id: str, ds: dict[str, Any] | None) -> None:
@@ -527,12 +542,22 @@ def search(
         if grep:
             df = _filter_by_grep(df, grep, ["df_id", "df_description"])
 
+        from .discovery import file_only_lookup
+        _file_only = file_only_lookup()
         rows = [
-            {"df_id": r["df_id"], "df_description": r["df_description"] or "", "score": round(r["score"], 3)}
+            {
+                "df_id": r["df_id"],
+                "df_description": r["df_description"] or "",
+                "file_only": _file_only.get(r["df_id"]),
+                "score": round(r["score"], 3),
+            }
             for r in df.iter_rows(named=True)
         ]
         if _output_mode != "table":
-            _emit(rows, df=df.select(["df_id", "df_description", "score"]))
+            import polars as pl
+            _emit(rows, df=df.with_columns(
+                pl.col("df_id").replace_strict(_file_only, default=None, return_dtype=pl.Boolean).alias("file_only")
+            ).select(["df_id", "df_description", "file_only", "score"]))
             return
 
         table = Table(title=f"Semantic search: {keyword}", show_lines=False)
@@ -540,7 +565,9 @@ def search(
         table.add_column("df_description")
         table.add_column("score", style="dim")
         for r in rows:
-            table.add_row(r["df_id"], r["df_description"], f"{r['score']:.3f}")
+            table.add_row(
+                r["df_id"], r["df_description"] + _FILE_ONLY_MARK * bool(r["file_only"]), f"{r['score']:.3f}"
+            )
         console.print(table)
         return
 
@@ -596,6 +623,13 @@ def search(
         else:
             title = f"Search: {keyword} ({total})"
 
+    # search_dataset returns the catalogue columns, df_file_only included.
+    _file_only = (
+        dict(zip(page_df["df_id"].to_list(), page_df["df_file_only"].to_list(), strict=True))
+        if "df_file_only" in page_df.columns
+        else {}
+    )
+
     if _output_mode != "table":
         import polars as pl
 
@@ -604,6 +638,7 @@ def search(
                 "df_id": r["df_id"],
                 "df_description": r["df_description"] or "",
                 "category": r.get("cat_primary") or "",
+                "file_only": _file_only.get(r["df_id"]),
                 "score": round(float(r.get("score", 0.0)), 2),
             }
             for r in page_df.iter_rows(named=True)
@@ -619,6 +654,9 @@ def search(
                 "df_id",
                 "df_description",
                 pl.col("cat_primary").fill_null("").alias("category"),
+                pl.col("df_id")
+                .replace_strict(_file_only, default=None, return_dtype=pl.Boolean)
+                .alias("file_only"),
                 pl.col("score").round(2),
             ]
         )
@@ -633,7 +671,8 @@ def search(
     for row in page_df.iter_rows(named=True):
         table.add_row(
             row["df_id"],
-            compose_title(row["df_description"], row.get("cat_primary")),
+            compose_title(row["df_description"], row.get("cat_primary"))
+            + _FILE_ONLY_MARK * bool(_file_only.get(row["df_id"])),
             f"{float(row['score']):.2f}" if row.get("score") is not None else "",
         )
 
@@ -670,7 +709,9 @@ def info(
 
     try:
         with _status_ctx("[dim]Loading dimensions...[/dim]"):
-            dim_df = dimensions_info(ds)
+            # A file-only dataflow has no dimensions (load_dataset skips its
+            # placeholder DSD): nothing to describe, and no request to make.
+            dim_df = None if ds.get("file_only") else dimensions_info(ds)
     except Exception as e:
         err_console.print(f"[yellow]Warning:[/yellow] could not fetch dimension info: {rich.markup.escape(str(e))}")
         dim_df = None
@@ -703,6 +744,8 @@ def info(
             "df_description": ds["df_description"],
             "category": _category_of(ds["df_id"]),
             "df_structure_id": ds["df_structure_id"],
+            "file_only": ds.get("file_only"),
+            "attached_files": ds.get("attached_files") or [],
             "dimensions": dims,
         }
         if ds.get("notes"):
@@ -731,8 +774,15 @@ def info(
         meta += f"\nMetadata:    {_metadata_url}"
     for note in ds.get("notes") or []:
         meta += f"\nNote:        {note}"
+    if ds.get("file_only"):
+        meta += "\nData:        file-only, no SDMX data: use the attached files"
+    from .discovery import format_attached_file
+    for f in ds.get("attached_files") or []:
+        meta += f"\nFiles:       {rich.markup.escape(format_attached_file(f))}"
     console.print(Panel(meta, title="Dataset Info", expand=False))
 
+    if ds.get("file_only"):
+        return
     if dim_df is None or dim_df.is_empty():
         console.print("[yellow]No dimensions found.[/yellow]")
         return
@@ -903,6 +953,9 @@ def constraints(
     except Exception as e:
         err_console.print(f"[red]Error:[/red] {rich.markup.escape(str(e))}")
         print_debug_traceback(err_console)
+        raise typer.Exit(1)
+    if ds.get("file_only"):
+        _print_file_only(FileOnlyDataflowError(ds))
         raise typer.Exit(1)
 
     provider_cfg = get_provider()
@@ -1422,7 +1475,8 @@ def _render_tree_block(
             last = (len(cats) + j) == total - 1
             branch = "└── " if last else "├── "
             label = d["df_description"] or d["df_id"]
-            console.print(f"{prefix}{branch}{label} [dim]\\[df:{d['df_id']}][/dim]")
+            mark = _FILE_ONLY_MARK * bool(d.get("file_only"))
+            console.print(f"{prefix}{branch}{label}{mark} [dim]\\[df:{d['df_id']}][/dim]")
 
     render(render_root, "")
 
@@ -1673,17 +1727,26 @@ def tree(
             & pl.col("cat_path").is_in(list(rendered_paths))
         )
         try:
-            meta = all_available().select(["df_id", "df_description"])
+            meta = all_available()
+            if "df_file_only" not in meta.columns:
+                meta = meta.with_columns(pl.lit(None, dtype=pl.Boolean).alias("df_file_only"))
+            meta = meta.select(["df_id", "df_description", "df_file_only"])
             joined = cz.join(meta, on="df_id", how="left")
         except RECOVERABLE_ERRORS as e:
             err_console.print(
                 "[yellow]Warning:[/yellow] dataflow catalog unavailable, "
                 f"descriptions left blank: {rich.markup.escape(str(e))}"
             )
-            joined = cz.with_columns(pl.lit(None).alias("df_description"))
+            joined = cz.with_columns(
+                pl.lit(None).alias("df_description"), pl.lit(None).alias("df_file_only")
+            )
         for r in joined.iter_rows(named=True):
             df_by_path.setdefault(r["cat_path"], []).append(
-                {"df_id": r["df_id"], "df_description": r.get("df_description") or ""}
+                {
+                    "df_id": r["df_id"],
+                    "df_description": r.get("df_description") or "",
+                    "file_only": r.get("df_file_only"),
+                }
             )
         for lst in df_by_path.values():
             lst.sort(key=lambda x: x["df_description"] or x["df_id"])
@@ -1898,6 +1961,9 @@ def get(
         elif e.response.status_code == 413:
             _print_too_large_hint()
         raise typer.Exit(1)
+    except FileOnlyDataflowError as e:
+        _print_file_only(e)
+        raise typer.Exit(1)
     except typer.Exit:
         # typer.Exit subclasses RuntimeError, so the handler below would swallow
         # a deliberate exit and reprint it as "Error: 1".
@@ -1974,6 +2040,9 @@ def run(
         err_console.print(f"[red]HTTP {e.response.status_code}:[/red] {e.request.url}")
         if e.response.status_code == 413:
             _print_too_large_hint()
+        raise typer.Exit(1)
+    except FileOnlyDataflowError as e:
+        _print_file_only(e)
         raise typer.Exit(1)
     except typer.Exit:
         raise
@@ -2095,6 +2164,9 @@ def plot(
                 _print_bad_request_hint(dataset_id, ds)
             elif e.response.status_code == 413:
                 _print_too_large_hint()
+            raise typer.Exit(1)
+        except FileOnlyDataflowError as e:
+            _print_file_only(e)
             raise typer.Exit(1)
         except typer.Exit:
             raise
