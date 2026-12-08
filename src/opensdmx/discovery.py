@@ -888,12 +888,18 @@ def format_attached_file(f: dict[str, Any]) -> str:
 
 
 def file_only_lookup() -> dict[str, bool | None]:
-    """``df_id`` → ``df_file_only`` from the cached catalogue, without any request.
+    """``df_id`` → ``df_file_only`` from the cached catalogue file, without any request.
 
-    Used to mark search and tree results. Empty when no catalogue is cached, so
-    a semantic search (which talks to Ollama, not the provider) stays offline.
+    Used to mark semantic search results, which come from the embeddings index
+    and carry no catalogue columns. The file is read whatever its age: a stale
+    flag is still right far more often than no flag, and the semantic path
+    talks to Ollama, not the provider. Empty when no catalogue file exists.
     """
-    df = _load_cached_dataflows(allow_legacy=True)
+    path = _dataflow_cache_path()
+    try:
+        df = pl.read_parquet(path) if path.exists() else None
+    except (OSError, pl.exceptions.PolarsError):
+        df = None
     if df is None or "df_file_only" not in df.columns:
         return {}
     return dict(zip(df["df_id"].to_list(), df["df_file_only"].to_list(), strict=True))

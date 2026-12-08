@@ -263,3 +263,42 @@ def test_non_dict_annotations_do_not_break_cache_reads(monkeypatch: pytest.Monke
     monkeypatch.setattr(discovery, "_dataflow_cache_path", lambda: path)
     monkeypatch.setattr(discovery, "get_provider", lambda: {**PROVIDERS["istat"], "annotations": None})
     assert discovery._load_cached_dataflows() is not None
+
+
+def test_keyword_search_reads_the_flag_from_its_own_results(monkeypatch: pytest.MonkeyPatch) -> None:
+    # With OPENSDMX_DATAFLOWS_CACHE_TTL=0 or a failed cache write there is no
+    # readable catalogue file: the flag must come from the search results.
+    monkeypatch.setattr(opensdmx.base, "get_provider", lambda: PROVIDERS["istat"])
+    results = pl.DataFrame(
+        {
+            "df_id": ["DF_BULK_DCSC_OCCUPCOLLE", "122_54"],
+            "df_description": ["Movimento dei clienti", "Capacità"],
+            "df_file_only": [True, False],
+            "cat_primary": ["Turismo", "Turismo"],
+            "score": [7.0, 5.0],
+        }
+    )
+    monkeypatch.setattr(opensdmx, "search_dataset", lambda _kw: results)
+
+    def no_lookup() -> None:
+        raise AssertionError("keyword search must not reread the catalogue")
+
+    monkeypatch.setattr(discovery, "file_only_lookup", no_lookup)
+    result = runner.invoke(app, ["--output", "json", "search", "turismo"])
+    assert result.exit_code == 0, result.output
+    assert [r["file_only"] for r in json.loads(result.stdout)] == [True, False]
+    table = runner.invoke(app, ["search", "turismo"])
+    assert "[file-only]" in table.stdout
+
+
+def test_file_only_lookup_reads_an_expired_catalogue(monkeypatch: pytest.MonkeyPatch, tmp_path: Any) -> None:
+    path = tmp_path / "dataflows.parquet"
+    pl.DataFrame({"df_id": ["A"], "df_file_only": [True]}).write_parquet(path)
+    monkeypatch.setattr(discovery, "_dataflow_cache_path", lambda: path)
+    monkeypatch.setattr(discovery, "DATAFLOWS_CACHE_TTL", 0)
+    assert discovery.file_only_lookup() == {"A": True}
+
+
+def test_file_only_lookup_without_a_catalogue(monkeypatch: pytest.MonkeyPatch, tmp_path: Any) -> None:
+    monkeypatch.setattr(discovery, "_dataflow_cache_path", lambda: tmp_path / "missing.parquet")
+    assert discovery.file_only_lookup() == {}

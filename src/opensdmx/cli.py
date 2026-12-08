@@ -623,8 +623,12 @@ def search(
         else:
             title = f"Search: {keyword} ({total})"
 
-    from .discovery import file_only_lookup
-    _file_only = file_only_lookup()
+    # search_dataset returns the catalogue columns, df_file_only included.
+    _file_only = (
+        dict(zip(page_df["df_id"].to_list(), page_df["df_file_only"].to_list(), strict=True))
+        if "df_file_only" in page_df.columns
+        else {}
+    )
 
     if _output_mode != "table":
         import polars as pl
@@ -1442,8 +1446,6 @@ def _render_tree_block(
 ) -> None:
     """Print one ASCII category tree rooted at render_root ("" = whole scheme)."""
     console.print(f"[bold]{root_label}[/bold] [dim]({root_id})[/dim]")
-    from .discovery import file_only_lookup
-    file_only = file_only_lookup() if df_by_path else {}
 
     children: dict[str, list[dict[str, Any]]] = {}
     for r in rows.iter_rows(named=True):
@@ -1473,7 +1475,7 @@ def _render_tree_block(
             last = (len(cats) + j) == total - 1
             branch = "└── " if last else "├── "
             label = d["df_description"] or d["df_id"]
-            mark = _FILE_ONLY_MARK * bool(file_only.get(d["df_id"]))
+            mark = _FILE_ONLY_MARK * bool(d.get("file_only"))
             console.print(f"{prefix}{branch}{label}{mark} [dim]\\[df:{d['df_id']}][/dim]")
 
     render(render_root, "")
@@ -1725,17 +1727,26 @@ def tree(
             & pl.col("cat_path").is_in(list(rendered_paths))
         )
         try:
-            meta = all_available().select(["df_id", "df_description"])
+            meta = all_available()
+            if "df_file_only" not in meta.columns:
+                meta = meta.with_columns(pl.lit(None, dtype=pl.Boolean).alias("df_file_only"))
+            meta = meta.select(["df_id", "df_description", "df_file_only"])
             joined = cz.join(meta, on="df_id", how="left")
         except RECOVERABLE_ERRORS as e:
             err_console.print(
                 "[yellow]Warning:[/yellow] dataflow catalog unavailable, "
                 f"descriptions left blank: {rich.markup.escape(str(e))}"
             )
-            joined = cz.with_columns(pl.lit(None).alias("df_description"))
+            joined = cz.with_columns(
+                pl.lit(None).alias("df_description"), pl.lit(None).alias("df_file_only")
+            )
         for r in joined.iter_rows(named=True):
             df_by_path.setdefault(r["cat_path"], []).append(
-                {"df_id": r["df_id"], "df_description": r.get("df_description") or ""}
+                {
+                    "df_id": r["df_id"],
+                    "df_description": r.get("df_description") or "",
+                    "file_only": r.get("df_file_only"),
+                }
             )
         for lst in df_by_path.values():
             lst.sort(key=lambda x: x["df_description"] or x["df_id"])
