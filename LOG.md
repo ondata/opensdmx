@@ -1,6 +1,8 @@
 # LOG
 
-## 2026-12-08 - file-only dataflows and attached files (#127)
+## 2026-12-08 - v0.35.0 - feat: file-only dataflows and attached files (#127, #134)
+
+Minor release. For users: ISTAT datasets published only as downloadable files (often the only municipality-level source) are now recognised and point straight to the file, instead of failing with a bare 404. Cache note: the first ISTAT command after upgrading rebuilds the cached catalogue once (about 30 s).
 
 - ISTAT dataflows declared `DATAFLOW_CATALOG_TYPE=ONLY_FILE` (368 live) have no SDMX data, only an attached zip/Excel file. They used to look like normal dataflows and fail on `get` with a bare 404.
 - New catalog column `df_file_only` (Boolean, null where the provider does not declare it), from a new `file_only` annotation spec in `portals.json` with an `equals` field. A cached ISTAT catalog without the column is rebuilt.
