@@ -7,6 +7,8 @@ The question behind this pass: *is there anything in ISTAT's own tooling that we
 Evidence date: 2026-07-25. The annotation census was run against the live ISTAT catalog on that day.
 
 > **Status 2026-09-26.** The "Used by opensdmx" column below is the state at evidence date. Since then `LAST_UPDATE`, `DATAFLOW_NOTES`, `ATTACHED_DATA_FILES` and `GEO_ID` are consumed: declared under `annotations` in `portals.json`, read into the catalogue columns `df_last_update`, `df_notes`, `df_bulk_files`, `df_geo_dim` (see `all_available` in `discovery.py`). The dataflow's own `<common:Description>` — not an annotation, standard SDMX 2.1 — is read too (`df_sdmx_description`): filled on 28 of 4,910 dataflows, and where filled it is a release or discontinuity notice, shown by `info` as a `Note:` line together with `DATAFLOW_NOTES`.
+>
+> **Status 2026-12-08** (#127). `DATAFLOW_CATALOG_TYPE` is consumed too (`df_file_only`), and `ATTACHED_DATA_FILES` is now shown by `info`. Live count on 5,066 dataflows: 368 `ONLY_FILE`, all with attached files; one dataflow has an attached file without `ONLY_FILE` (`DF_DCSE_NC8_A_M_CONJ_2_EXP1`, a link to the COEWEB portal). The inference below is now confirmed: `get` on an `ONLY_FILE` dataflow returned HTTP 404 ("doesn't contain a mapping set") until opensdmx stopped requesting them.
 
 ---
 

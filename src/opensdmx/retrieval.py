@@ -10,7 +10,7 @@ from typing import Any
 import polars as pl
 
 from .base import ProviderValue, _bound_to_dataset, get_provider, sdmx_request_csv
-from .discovery import load_dataset, set_filters
+from .discovery import FileOnlyDataflowError, load_dataset, set_filters
 from .utils import escape_key_for_provider, make_url_key
 
 
@@ -111,6 +111,9 @@ def get_data(
         Polars DataFrame sorted chronologically, with TIME_PERIOD as returned
         by the provider (`2025`, `2024-03`, `2024-Q1`)
     """
+    if dataset.get("file_only"):
+        # Before any request: the data endpoint has nothing for it (ISTAT 404).
+        raise FileOnlyDataflowError(dataset)
     provider = get_provider()
     hub_only = provider.get("hub_only", False)
     empty_key = provider.get("data_key_format", "dots") == "empty"

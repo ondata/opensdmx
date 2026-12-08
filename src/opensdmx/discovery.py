@@ -43,6 +43,7 @@ class _DataflowRecord(TypedDict):
     df_notes: str | None
     df_bulk_files: str | None
     df_geo_dim: str | None
+    df_file_only: bool | None
     df_sdmx_description: str | None
 
 import httpx
@@ -137,6 +138,7 @@ _OPTIONAL_CATALOG_COLUMNS: dict[str, Any] = {
     "df_notes": pl.Utf8,
     "df_bulk_files": pl.Utf8,
     "df_geo_dim": pl.Utf8,
+    "df_file_only": pl.Boolean,
     "df_sdmx_description": pl.Utf8,
 }
 
@@ -164,6 +166,13 @@ def _load_cached_dataflows(allow_legacy: bool = False) -> pl.DataFrame | None:
             # same-named DSDs apart (wrong data keys): rebuild it once instead
             # of backfilling null. Every catalog written now carries the column.
             if "df_structure_agency" not in df.columns and not allow_legacy:
+                return None
+            # Same for a catalog written before df_file_only, when the provider
+            # declares it: backfilled null would hide every file-only dataflow
+            # until the TTL expires.
+            ann_config = get_provider().get("annotations") or {}
+            declares_file_only = isinstance(ann_config, dict) and "file_only" in ann_config
+            if declares_file_only and "df_file_only" not in df.columns and not allow_legacy:
                 return None
             return _ensure_catalog_columns(df)
     return None
@@ -243,7 +252,7 @@ def all_available(*, _include_hidden: bool = False) -> pl.DataFrame:
     Returns a Polars DataFrame with columns:
         df_id, version, df_description, df_structure_id, has_constraint,
         and the optional dataflow-annotation columns df_keywords,
-        df_last_update, df_notes, df_bulk_files, df_geo_dim, plus
+        df_last_update, df_notes, df_bulk_files, df_geo_dim, df_file_only, plus
         df_sdmx_description (the dataflow's own ``<common:Description>``).
 
     The annotation columns are populated only for providers that declare the
@@ -345,6 +354,7 @@ def _fetch_catalog(_include_hidden: bool) -> pl.DataFrame:
             "df_notes": _annotation_value(anns, ann_config, "notes"),
             "df_bulk_files": _annotation_value(anns, ann_config, "bulk_files"),
             "df_geo_dim": _annotation_value(anns, ann_config, "geo_dim"),
+            "df_file_only": _annotation_flag(anns, ann_config, "file_only"),
             "df_sdmx_description": df_sdmx_description,
         })
 
@@ -394,6 +404,7 @@ def _fetch_catalog(_include_hidden: bool) -> pl.DataFrame:
         "df_notes": pl.Utf8,
         "df_bulk_files": pl.Utf8,
         "df_geo_dim": pl.Utf8,
+        "df_file_only": pl.Boolean,
         "df_sdmx_description": pl.Utf8,
     }).with_columns(pl.Series("has_constraint", has_constraint_col, dtype=pl.Boolean))
     try:
@@ -798,7 +809,12 @@ def load_dataset(dataflow_identifier: str) -> dict[str, Any]:
     match_row = resolve_dataflow(dataflow_identifier)
 
     structure_id = match_row["df_structure_id"] or match_row["df_id"]
-    dimensions = _get_dimensions(structure_id, match_row.get("df_structure_agency"))
+    file_only = match_row.get("df_file_only")
+    # A file-only dataflow points at a placeholder DSD (ISTAT: VIRTUALDSD with a
+    # single DimId): fetching it is a wasted request on a rate-limited provider.
+    dimensions = (
+        {} if file_only else _get_dimensions(structure_id, match_row.get("df_structure_agency"))
+    )
     filters = {dim_id: "." for dim_id in dimensions}
 
     return {
@@ -812,8 +828,75 @@ def load_dataset(dataflow_identifier: str) -> dict[str, Any]:
         "notes": [
             n for n in (match_row.get("df_notes"), match_row.get("df_sdmx_description")) if n
         ],
+        "file_only": file_only,
+        "attached_files": parse_attached_files(match_row.get("df_bulk_files")),
         "provider": copy.deepcopy(_current_provider_value()),
     }
+
+
+class FileOnlyDataflowError(ValueError):
+    """A data request on a file-only dataflow: it has no SDMX data, only attached files."""
+
+    def __init__(self, dataset: dict[str, Any]) -> None:
+        lines = [f"{dataset['df_id']} is a file-only dataflow: no SDMX data."]
+        files = dataset.get("attached_files") or []
+        if files:
+            lines.append("Attached files:")
+            lines += [f"  {format_attached_file(f)}" for f in files]
+        super().__init__("\n".join(lines))
+        self.dataset = dataset
+
+
+# A compression suffix keeps the format before it: `x.csv.zip` is `csv.zip`.
+_COMPRESSION_SUFFIXES = {"zip", "gz"}
+
+
+def _attached_file_format(url: str) -> str | None:
+    """File format from the URL path's extension, lower case; None for a page."""
+    from urllib.parse import unquote, urlparse
+
+    name = unquote(urlparse(url).path).rsplit("/", 1)[-1]
+    parts = name.lower().split(".")
+    if len(parts) < 2 or not parts[-1]:
+        return None
+    if parts[-1] in _COMPRESSION_SUFFIXES and len(parts) > 2 and parts[-2] and len(parts[-2]) <= 5 and " " not in parts[-2]:
+        return f"{parts[-2]}.{parts[-1]}"
+    return parts[-1]
+
+
+def parse_attached_files(raw: str | None) -> list[dict[str, str | None]]:
+    """Attached files of a dataflow from the catalogue's ``URL|LABEL`` value.
+
+    Returns a list of ``{url, label, format}``: the URL percent-encoded (ISTAT
+    file names carry spaces), the provider's raw label, and the format from the
+    URL extension (``zip``, ``csv.zip``, ``xlsx``, …), None for a page.
+    """
+    from urllib.parse import quote
+
+    if not raw:
+        return []
+    url, _, label = raw.strip().rpartition("|")
+    if not url:  # no label separator: the whole value is the URL
+        url, label = label, ""
+    url = quote(url.strip(), safe=":/?#[]@!$&'()*+,;=%~")
+    return [{"url": url, "label": label.strip() or None, "format": _attached_file_format(url)}]
+
+
+def format_attached_file(f: dict[str, Any]) -> str:
+    """One attached file as a line: the URL, then its format in brackets."""
+    return f"{f['url']} ({f['format']})" if f.get("format") else str(f["url"])
+
+
+def file_only_lookup() -> dict[str, bool | None]:
+    """``df_id`` → ``df_file_only`` from the cached catalogue, without any request.
+
+    Used to mark search and tree results. Empty when no catalogue is cached, so
+    a semantic search (which talks to Ollama, not the provider) stays offline.
+    """
+    df = _load_cached_dataflows(allow_legacy=True)
+    if df is None or "df_file_only" not in df.columns:
+        return {}
+    return dict(zip(df["df_id"].to_list(), df["df_file_only"].to_list(), strict=True))
 
 
 def dataflow_metadata_url(dataflow_identifier: str) -> str | None:
@@ -1004,6 +1087,22 @@ def _annotation_value(
         return None
     value: str | None = getattr(ann, field)
     return value
+
+
+def _annotation_flag(
+    anns: dict[str, "Annotation"], ann_config: dict[str, Any], key: str
+) -> bool | None:
+    """Resolve a provider's declared boolean annotation: True, False, or None.
+
+    The spec is a normal annotation spec plus ``equals``: the flag is True when
+    the annotation's declared field equals it (ISTAT ``file_only``:
+    ``DATAFLOW_CATALOG_TYPE`` title ``ONLY_FILE``). Absent annotation → False.
+    A provider that does not declare ``key`` → None (unknown, not "no").
+    """
+    spec = ann_config.get(key)
+    if not isinstance(spec, dict) or not isinstance(spec.get("equals"), str):
+        return None
+    return bool(_annotation_value(anns, ann_config, key) == spec["equals"])
 
 
 def _keyword_annotation(df_node: Any, ann_type: str, language: str) -> str | None:
@@ -1405,6 +1504,11 @@ def get_available_values(dataset: dict[str, Any]) -> dict[str, pl.DataFrame]:
     """
     from .db_cache import get_cached_available_constraints, save_available_constraints
 
+    if dataset.get("file_only"):
+        # No data, hence no constraints: availableconstraint would spend a
+        # rate-limited request to say what the catalogue already knows.
+        raise FileOnlyDataflowError(dataset)
+
     df_id = dataset["df_id"]
     cached = get_cached_available_constraints(df_id)
     if cached is not None:
@@ -1624,6 +1728,10 @@ def set_filters(dataset: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
     """
     import copy
     dataset = copy.deepcopy(dataset)
+    if dataset.get("file_only"):
+        # No dimensions to check the filters against: they are ignored, and the
+        # data request explains why there is nothing to fetch.
+        return dataset
     dims = list(dataset["dimensions"])
 
     # A dimension id may legally contain '-' (SDMX ids are NCNames), so two

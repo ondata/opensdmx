@@ -11,6 +11,7 @@ from .base import NonCsvResponseError, get_provider, set_provider, set_timeout, 
 from .discovery import (
     ConstraintsTimeout,
     ConstraintsUnavailable,
+    FileOnlyDataflowError,
     all_available,
     dimensions_info,
     get_available_values,
@@ -29,6 +30,7 @@ from .cli import main
 __all__ = [
     "ConstraintsTimeout",
     "ConstraintsUnavailable",
+    "FileOnlyDataflowError",
     "NonCsvResponseError",
     "set_provider",
     "use_provider",

@@ -1,5 +1,14 @@
 # LOG
 
+## 2026-12-08 - file-only dataflows and attached files (#127)
+
+- ISTAT dataflows declared `DATAFLOW_CATALOG_TYPE=ONLY_FILE` (368 live) have no SDMX data, only an attached zip/Excel file. They used to look like normal dataflows and fail on `get` with a bare 404.
+- New catalog column `df_file_only` (Boolean, null where the provider does not declare it), from a new `file_only` annotation spec in `portals.json` with an `equals` field. A cached ISTAT catalog without the column is rebuilt.
+- `info` shows `file_only` and `attached_files` (`url`, `label`, `format`; URL percent-encoded) for any dataflow with attached files; for a file-only one it skips the placeholder DSD request and prints `Data:` / `Files:` lines.
+- `get`, `run`, `plot` and `constraints` stop before any request on a file-only dataflow and list the attached files (exit 1). Python API: `FileOnlyDataflowError` from `get_data` and `get_available_values`.
+- `search` (keyword and semantic) adds `file_only` to JSON/CSV rows and a `[file-only]` mark in the table; `tree` marks dataflow leaves. Ranking unchanged.
+- Decisions: wayfinder map #128. New `GLOSSARY.md`.
+
 ## 2026-12-03 - v0.34.0 - release: TIME_PERIOD as the provider writes it, `-o json` for data, `--end-period` cutoff
 
 Minor release. Ships what landed on `main` after v0.33.2 (entries below):

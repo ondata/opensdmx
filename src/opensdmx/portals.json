@@ -58,6 +58,7 @@
       "last_update": { "type": "LAST_UPDATE", "value": "title" },
       "notes": { "type": "DATAFLOW_NOTES", "value": "text" },
       "bulk_files": { "type": "ATTACHED_DATA_FILES", "value": "text" },
+      "file_only": { "type": "DATAFLOW_CATALOG_TYPE", "value": "title", "equals": "ONLY_FILE" },
       "geo_dim": { "type": "GEO_ID", "value": "title" }
     },
     "metadata_api_path": "/api/getMetadata",

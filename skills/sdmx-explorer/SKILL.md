@@ -399,6 +399,20 @@ dataflow publishes no report. Give it to the user alongside the figures and cite
 it in the README; do not guess its filename, which follows the survey, not the
 dataflow (`TOUR_OCC_ARM` → `tour_occ_esms.htm`).
 
+**File-only dataflows (ISTAT).** Some ISTAT dataflows have no data behind the
+SDMX endpoint: the data are published only as an attached file, usually a zip of
+spreadsheets or CSV, often the only source at municipality level. `search` and
+`tree` mark them with `[file-only]` (`file_only: true` in `search -o json`);
+`info` prints `Data: file-only…` and one `Files:` line per file (`file_only` and
+`attached_files: [{url, label, format}]` in JSON) and skips the dimensions, since
+there are none. `get`, `run`, `plot` and `constraints` stop before any request and list the
+files (exit 1). Do not discard these candidates: give the user the URL, and if
+they want the figures, download it with `curl` into the project's `tmp/` and read
+it with DuckDB (`format` tells data files apart from `pdf`/`doc` and portal pages,
+which have `format: null`). Other dataflows can carry `attached_files` too: they
+have SDMX data, the files are extras. `file_only: null` means the provider does
+not declare it (every provider except ISTAT), not "no".
+
 **If page 1 (50 results) yields no strong candidates**, paginate before giving up:
 
 ```bash
