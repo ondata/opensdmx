@@ -2750,6 +2750,16 @@ df_id,df_description,status,source,n_dims,n_codes,error_count,last_error,checked
 60_50,I Cittadini e il tempo libero - Persone,ok,hub,8,94,0,"",2026-11-15
 60_50_DF_DCCV_CTL_PERSONE_1,Persone di 3 anni e più per pratica sportiva - sesso e classe di età,ok,hub,6,26,0,"",2026-11-15
 60_50_DF_DCCV_CTL_PERSONE_10,"Persone di 3 anni e più che hanno guardato programmi televisivi per dispositivo utilizzato per guardare programmi televisivi - ripartizione geografica, regione e tipo di comune",ok,hub,4,42,0,"",2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_100,"Persone di 3 anni e più che praticano sport per frequenza, periodo dell’anno, utilizzo di internet e ausilio di un trainer - ripartizione geografica, regione e tipo di comune",ok,hub,4,46,0,"",2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_101,Persone di 3 anni e più che praticano sport per luogo della pratica sportiva - sesso e classe di età,ok,hub,6,28,0,"",2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_102,Persone di 15 anni e più che praticano sport per luogo della pratica sportiva - sesso e condizione occupazionale,ok,hub,6,27,0,"",2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_103,"Persone di 25 anni e più che praticano sport per per luogo della pratica sportiva- sesso, classe di età e titolo di studio",ok,hub,7,23,0,"",2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_104,"Persone di 3 anni e più che praticano sport per luogo della pratica sportiva - ripartizione geografica, regione e tipo di comune",ok,hub,4,46,0,"",2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_105,Persone di 3 anni e più per motivi della pratica e della non pratica sportiva  - sesso e classe di età,ok,hub,6,39,0,"",2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_106,Persone di 15 anni e più per motivi della pratica e della non pratica sportiva - sesso e condizione occupazionale,ok,hub,6,38,0,"",2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_107,"Persone di 25 anni e più per motivi della pratica e della non pratica sportiva - sesso, classe di età e titolo di studio",ok,hub,7,34,0,"",2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_108,"Persone di 3 anni e più per motivi della pratica e della non pratica sportiva - ripartizione geografica, regione e tipo di comune",ok,hub,4,57,0,"",2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_109,Persone di 3 anni e più per tipo di sport praticato - sesso e classe di età,ok,hub,6,52,0,"",2026-12-10
 60_50_DF_DCCV_CTL_PERSONE_11,Persone di 15 anni e più che hanno guardato programmi televisivi per dispositivo utilizzato per guardare programmi televisivi - sesso e condizione professionale,ok,hub,6,23,0,"",2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_12,Persone di 25 anni e più che hanno guardato programmi televisivi per dispositivo utilizzato per guardare programmi televisivi - sesso e titolo di studio,ok,hub,6,14,0,"",2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_13,Persone di 3 anni e più per tipo di piattaforma utilizzata per guardare programmi o contenuti televisivi - sesso e classe di età,ok,hub,6,25,0,"",2026-11-30
@@ -2807,6 +2817,9 @@ df_id,df_description,status,source,n_dims,n_codes,error_count,last_error,checked
 60_50_DF_DCCV_CTL_PERSONE_7,Persone di 15 anni e più per modalità di fruizione di programmi e contenuti televisivi - sesso e condizione professionale,ok,hub,6,24,0,"",2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_8,Persone di 25 anni e più per modalità di fruizione di programmi e contenuti televisivi - sesso e titolo di studio,ok,hub,6,15,0,"",2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_9,Persone di 3 anni e più che hanno guardato programmi televisivi per dispositivo utilizzato per guardare programmi televisivi - sesso e classe di età,ok,hub,6,24,0,"",2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_97,"Persone di 3 anni e più che praticano sport per frequenza, periodo dell’anno, utilizzo di internet e ausilio di un trainer - sesso e classe di età",ok,hub,6,28,0,"",2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_98,"Persone di 15 anni e più che praticano sport per frequenza, periodo dell’anno, utilizzo di internet e ausilio di un trainer - sesso e condizione professionale",ok,hub,6,27,0,"",2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_99,"Persone di 25 anni e più che praticano sport per frequenza, periodo dell’anno, utilizzo di internet e ausilio di un trainer - sesso, età e titolo di studio",ok,hub,7,23,0,"",2026-12-10
 610_119_DF_DCCV_TRASPRIV_1,Trasporto privato,ok,hub,5,258,0,"",2026-07-23
 612_933,Laureati - caratteristiche socio-demografiche e curriculum,ok,hub,14,71,0,"",2026-07-23
 612_933_DF_DCCV_LAU_DEM_FORM_1,Tipo di diploma,ok,hub,6,12,0,"",2026-07-23
@@ -4722,6 +4735,7 @@ DF_BULK_COENST,Nomenclatura uniforme delle merci per le statistiche dei trasport
 DF_BULK_COEPORTAL,Statistiche del commercio estero - Home page del portale,empty,hub,0,0,0,"",2026-08-02
 DF_BULK_COESH6,Nomenclatura combinata (NC8) - sistema armonizzato (SH6),empty,hub,0,0,0,"",2026-08-12
 DF_BULK_COMP_FRA_IND_MUN,Nota metodologica - Indice composito di fragilità comunale,empty,hub,0,0,0,"",2026-08-02
+DF_BULK_COMP_FRA_IND_MUN_B2018,Nota metodologica - Indice composito di fragilità comunale (Italia 2018 = 100),empty,hub,0,0,0,"",2026-12-10
 DF_BULK_CPO2011_CUBO_LOC_TEST,Cubo_loc_TEST,empty,hub,0,0,0,"",2026-08-12
 DF_BULK_CPO2011_DCCV_OCCUP16,prova dim16,empty,hub,0,0,0,"",2026-08-02
 DF_BULK_CPO2011_DCCV_OCCUPATIT,Occupati,empty,hub,0,0,0,"",2026-08-12
@@ -4869,6 +4883,8 @@ DF_BULK_WAGESACCOR,Retribuzioni contrattuali (base 2000),empty,hub,0,0,0,"",2026
 DF_CENSAGRIC2020_AGE_TRA,Aziende con corsi di formazione per età del capo azienda,ok,hub,4,7903,0,"",2026-08-13
 DF_COMP_FRA_IND_MUNICIPAL_01,Indice composito di fragilità e sue componenti - livello comunale,ok,hub,3,8051,0,"",2026-08-02
 DF_COMP_FRA_IND_MUNICIPAL_02,Indice composito di fragilità e sue componenti - per singolo comune,ok,hub,3,8051,0,"",2026-08-02
+DF_COMP_FRA_IND_MUNICIPAL_B2018_01,Indice composito di fragilità e sue componenti (Italia 2018=100) - livello comunale (Anni 2018 - 2022),ok,hub,3,8051,0,"",2026-12-10
+DF_COMP_FRA_IND_MUNICIPAL_B2018_02,Indice composito di fragilità e sue componenti (Italia 2018=100) - per singolo comune (Anni 2018 - 2022),ok,hub,3,8051,0,"",2026-12-10
 DF_DCAT_CENSAGRIC2020_AGE,"Aziende e superficie utilizzata e aziende biologiche, per età del capo azienda",ok,hub,4,8029,0,"",2026-08-13
 DF_DCAT_CENSAGRIC2020_AGE_ASS,Aziende per tipo di associazionismo ed età del capo azienda,ok,hub,5,7934,0,"",2026-08-13
 DF_DCAT_CENSAGRIC2020_AGE_EDU,Aziende per titolo di studio ed età del capo azienda,ok,hub,5,8039,0,"",2026-08-13
@@ -5050,6 +5066,8 @@ SDDS_PLUS_CPI_DF_167_744_1,Prezzi al consumo,ok,hub,5,9,0,"",2026-08-16
 SDDS_PLUS_NAG_08_DF_163_156_1,Conti nazionali - prezzi correnti,ok,hub,6,28,0,"",2026-08-16
 SDDS_PLUS_NAG_08_DF_163_156_2,Conti nazionali - valori concatenati,ok,hub,6,37,0,"",2026-08-16
 SDDS_PLUS_POP_DF_22_315_1,Popolazione,ok,hub,4,7,0,"",2026-08-16
+SEP_DF_CATDATAFLOW,DB - Table CATDATAFLOW,empty,hub,0,0,0,"",2026-12-10
+SEP_DF_VER_REF_AREA,Verifica REF_AREA (dopo modifica query in DATASET SEP_DS_VER_REF_AREA),error,"",0,0,1,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-10
 TEST_LINKED_DF_DCSP_PREZZIAGR_1,TEST_LINKED_DF_DCSP_PREZZIAGR_1,ok,hub,5,39,0,"",2026-08-16
 UEM,Disoccupazione,ok,hub,5,6,0,"",2026-08-16
 WOE,Retribuzioni contrattuali,ok,hub,5,6,0,"",2026-08-16

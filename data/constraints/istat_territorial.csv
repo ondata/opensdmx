@@ -2491,6 +2491,16 @@ df_id,df_description,dimension_id,max_level,levels,n_territories,checked_at
 60_50,I Cittadini e il tempo libero - Persone,REF_AREA,regione,nazionale|ripartizione|regione,36,2026-11-15
 60_50_DF_DCCV_CTL_PERSONE_1,Persone di 3 anni e più per pratica sportiva - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-15
 60_50_DF_DCCV_CTL_PERSONE_10,"Persone di 3 anni e più che hanno guardato programmi televisivi per dispositivo utilizzato per guardare programmi televisivi - ripartizione geografica, regione e tipo di comune",REF_AREA,regione,nazionale|ripartizione|regione,36,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_100,"Persone di 3 anni e più che praticano sport per frequenza, periodo dell’anno, utilizzo di internet e ausilio di un trainer - ripartizione geografica, regione e tipo di comune",REF_AREA,regione,nazionale|ripartizione|regione,36,2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_101,Persone di 3 anni e più che praticano sport per luogo della pratica sportiva - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_102,Persone di 15 anni e più che praticano sport per luogo della pratica sportiva - sesso e condizione occupazionale,REF_AREA,nazionale,nazionale,1,2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_103,"Persone di 25 anni e più che praticano sport per per luogo della pratica sportiva- sesso, classe di età e titolo di studio",REF_AREA,nazionale,nazionale,1,2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_104,"Persone di 3 anni e più che praticano sport per luogo della pratica sportiva - ripartizione geografica, regione e tipo di comune",REF_AREA,regione,nazionale|ripartizione|regione,36,2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_105,Persone di 3 anni e più per motivi della pratica e della non pratica sportiva  - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_106,Persone di 15 anni e più per motivi della pratica e della non pratica sportiva - sesso e condizione occupazionale,REF_AREA,nazionale,nazionale,1,2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_107,"Persone di 25 anni e più per motivi della pratica e della non pratica sportiva - sesso, classe di età e titolo di studio",REF_AREA,nazionale,nazionale,1,2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_108,"Persone di 3 anni e più per motivi della pratica e della non pratica sportiva - ripartizione geografica, regione e tipo di comune",REF_AREA,regione,nazionale|ripartizione|regione,36,2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_109,Persone di 3 anni e più per tipo di sport praticato - sesso e classe di età,REF_AREA,regione,nazionale|ripartizione|regione,8,2026-12-10
 60_50_DF_DCCV_CTL_PERSONE_11,Persone di 15 anni e più che hanno guardato programmi televisivi per dispositivo utilizzato per guardare programmi televisivi - sesso e condizione professionale,REF_AREA,nazionale,nazionale,1,2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_12,Persone di 25 anni e più che hanno guardato programmi televisivi per dispositivo utilizzato per guardare programmi televisivi - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_13,Persone di 3 anni e più per tipo di piattaforma utilizzata per guardare programmi o contenuti televisivi - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-30
@@ -2548,6 +2558,9 @@ df_id,df_description,dimension_id,max_level,levels,n_territories,checked_at
 60_50_DF_DCCV_CTL_PERSONE_7,Persone di 15 anni e più per modalità di fruizione di programmi e contenuti televisivi - sesso e condizione professionale,REF_AREA,nazionale,nazionale,1,2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_8,Persone di 25 anni e più per modalità di fruizione di programmi e contenuti televisivi - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_9,Persone di 3 anni e più che hanno guardato programmi televisivi per dispositivo utilizzato per guardare programmi televisivi - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_97,"Persone di 3 anni e più che praticano sport per frequenza, periodo dell’anno, utilizzo di internet e ausilio di un trainer - sesso e classe di età",REF_AREA,nazionale,nazionale,1,2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_98,"Persone di 15 anni e più che praticano sport per frequenza, periodo dell’anno, utilizzo di internet e ausilio di un trainer - sesso e condizione professionale",REF_AREA,nazionale,nazionale,1,2026-12-10
+60_50_DF_DCCV_CTL_PERSONE_99,"Persone di 25 anni e più che praticano sport per frequenza, periodo dell’anno, utilizzo di internet e ausilio di un trainer - sesso, età e titolo di studio",REF_AREA,nazionale,nazionale,1,2026-12-10
 610_119_DF_DCCV_TRASPRIV_1,Trasporto privato,REF_AREA,comune,nazionale|ripartizione|regione|provincia|comune,253,2026-07-23
 612_933,Laureati - caratteristiche socio-demografiche e curriculum,REF_AREA,nazionale,nazionale,1,2026-07-23
 612_933_DF_DCCV_LAU_DEM_FORM_1,Tipo di diploma,REF_AREA,nazionale,nazionale,1,2026-07-23
@@ -4024,6 +4037,8 @@ DF_BES_TERRIT_9,Paesaggio e patrimonio culturale,REF_AREA,provincia,nazionale|ri
 DF_CENSAGRIC2020_AGE_TRA,Aziende con corsi di formazione per età del capo azienda,REF_AREA,comune,nazionale|ripartizione|regione|provincia|comune,7898,2026-08-13
 DF_COMP_FRA_IND_MUNICIPAL_01,Indice composito di fragilità e sue componenti - livello comunale,REF_AREA,comune,nazionale|ripartizione|regione|provincia|comune,8037,2026-08-02
 DF_COMP_FRA_IND_MUNICIPAL_02,Indice composito di fragilità e sue componenti - per singolo comune,REF_AREA,comune,nazionale|ripartizione|regione|provincia|comune,8037,2026-08-02
+DF_COMP_FRA_IND_MUNICIPAL_B2018_01,Indice composito di fragilità e sue componenti (Italia 2018=100) - livello comunale (Anni 2018 - 2022),REF_AREA,comune,nazionale|ripartizione|regione|provincia|comune,8037,2026-12-10
+DF_COMP_FRA_IND_MUNICIPAL_B2018_02,Indice composito di fragilità e sue componenti (Italia 2018=100) - per singolo comune (Anni 2018 - 2022),REF_AREA,comune,nazionale|ripartizione|regione|provincia|comune,8037,2026-12-10
 DF_DCAT_CENSAGRIC2020_AGE,"Aziende e superficie utilizzata e aziende biologiche, per età del capo azienda",REF_AREA,comune,nazionale|ripartizione|regione|provincia|comune,8021,2026-08-13
 DF_DCAT_CENSAGRIC2020_AGE_ASS,Aziende per tipo di associazionismo ed età del capo azienda,REF_AREA,comune,nazionale|ripartizione|regione|provincia|comune,7925,2026-08-13
 DF_DCAT_CENSAGRIC2020_AGE_EDU,Aziende per titolo di studio ed età del capo azienda,REF_AREA,comune,nazionale|ripartizione|regione|provincia|comune,8021,2026-08-13
