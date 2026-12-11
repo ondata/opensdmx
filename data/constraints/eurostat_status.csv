@@ -3251,8 +3251,10 @@ For more information check: https://developer",2026-08-25
 HTEC_SI_EXP4,"High-tech exports - Exports of high technology products as a share of total exports (from 2007, SITC Rev. 4)",ok,sdmx,4,49,0,"",2026-07-25
 HTEC_STI_EXP,Business enterprise R&D expenditure in high-tech sectors by NACE Rev. 1.1 (1993-2009),ok,sdmx,5,65,0,"",2026-07-25
 HTEC_STI_EXP2,Business enterprise R&D expenditure in high-tech sectors by NACE Rev. 2,ok,sdmx,5,75,0,"",2026-07-25
+HTEC_STI_EXPR21,Business enterprise R&D expenditure in high-tech sectors by NACE Rev. 2.1 activity,ok,sdmx,5,37,0,"",2026-12-11
 HTEC_STI_PERS,Business enterprise R&D personnel in high-tech sectors by NACE Rev. 1.1 (1993-2009),ok,sdmx,6,68,0,"",2026-07-25
 HTEC_STI_PERS2,Business enterprise R&D personnel in high-tech sectors by NACE Rev. 2,ok,sdmx,6,77,0,"",2026-07-25
+HTEC_STI_PERSR21,Business enterprise R&D personnel in high-tech sectors by NACE Rev. 2.1 activity,ok,sdmx,6,40,0,"",2026-12-11
 HTEC_TRD_GROUP4,"High-tech trade by high-tech group of products - million euro (from 2007, SITC Rev. 4)",ok,sdmx,7,64,0,"",2026-07-25
 HTEC_TRD_TOT4,"Total high-tech trade - million euro, % of total (from 2007, SITC Rev. 4)",ok,sdmx,6,55,0,"",2026-07-25
 ICW_AFF_01,Disposable income of households (with expenditure greater than zero) spent on essential goods and services by income quantiles - experimental statistics,ok,sdmx,6,90,0,"",2026-07-25
@@ -5502,6 +5504,29 @@ LFSO_24MATCH14,Persons by match between skills and current/last main job and cou
 LFSO_24TERT01,Persons with tertiary education by medium educational attainment qualifications (2024),ok,sdmx,7,46,0,"",2026-07-31
 LFSO_24TERT02,Employment rate of persons with tertiary education by medium educational attainment qualifications (2024),ok,sdmx,7,45,0,"",2026-07-31
 LFSO_24TERT03,Unemployment rate of persons with tertiary education by medium educational attainment qualifications (2024),ok,sdmx,7,45,0,"",2026-07-31
+LFSO_25CARE01,Population in private households by care responsibilities and labour status (2025),ok,sdmx,8,72,0,"",2026-12-11
+LFSO_25CARE02,Population in private households by care responsibilities and household composition (2025),ok,sdmx,8,75,0,"",2026-12-11
+LFSO_25CARE03,Population in private households by care responsibilities and educational attainment level (2025),ok,sdmx,8,74,0,"",2026-12-11
+LFSO_25CARE04,Population in private households by care responsibilities and citizenship (2025),ok,sdmx,8,74,0,"",2026-12-11
+LFSO_25CARE05,Population in private households by care responsibilities and country of birth (2025),ok,sdmx,8,73,0,"",2026-12-11
+LFSO_25CARE06,Population in private households with childcare responsibilities by use of childcare services and labour status (2025),ok,sdmx,9,67,0,"",2026-12-11
+LFSO_25CARE07,Employed persons with childcare responsibilities by use of childcare services and full-time/part-time employment (2025),ok,sdmx,9,66,0,"",2026-12-11
+LFSO_25CARE08,Employed persons with childcare responsibilities by use of childcare services and professional status (2025),ok,sdmx,9,68,0,"",2026-12-11
+LFSO_25CARE09,Population in private households with childcare responsibilities by use of childcare services and citizenship (2025),ok,sdmx,9,69,0,"",2026-12-11
+LFSO_25CARE10,Population in private households with childcare responsibilities by use of childcare services and educational attainment level (2025),ok,sdmx,9,69,0,"",2026-12-11
+LFSO_25CARE11,Population in private households with childcare responsibilities by use of childcare services and country of birth (2025),ok,sdmx,9,68,0,"",2026-12-11
+LFSO_25CARE12,Population in private households not using childcare services by main reason and age of youngest child (2025),ok,sdmx,9,60,0,"",2026-12-11
+LFSO_25CARE13,"Population in private households who provide care for relatives who are ill, frail or with disabilities by duration of care (hours per week) and labour status (2025)",ok,sdmx,9,70,0,"",2026-12-11
+LFSO_25EFF01,Employed persons with care responsibilities by effect on employment and educational attainment level (2025),ok,sdmx,9,64,0,"",2026-12-11
+LFSO_25EFF02,Employed persons with care responsibilities by effect on employment and full-time/part-time employment (2025),ok,sdmx,9,61,0,"",2026-12-11
+LFSO_25EFF03,Employed persons with care responsibilities by effect on employment and age of youngest child (2025),ok,sdmx,9,63,0,"",2026-12-11
+LFSO_25EFF04,Employed persons with care responsibilities by main obstacle at work for reconciliation and educational attainment level (2025),ok,sdmx,9,62,0,"",2026-12-11
+LFSO_25EFF05,Employed persons with care responsibilities by main obstacle at work for reconciliation and working time flexibility (2025),ok,sdmx,9,61,0,"",2026-12-11
+LFSO_25EFF06,"Employed persons with care responsibilities for relatives who are ill, frail or with disabilities by duration of care (hours per week) and full-time/part-time employment (2025)",ok,sdmx,9,59,0,"",2026-12-11
+LFSO_25LEAV01,"Population in private households by number of children raised, type of family leave and labour status (2025)",ok,sdmx,9,62,0,"",2026-12-11
+LFSO_25LEAV02,"Population in private households by number of children raised, duration of family leave and labour status (2025)",ok,sdmx,9,64,0,"",2026-12-11
+LFSO_25LEAV03,"Population in private households by type of family leave, duration of family leave and labour status (2025)",ok,sdmx,9,63,0,"",2026-12-11
+LFSO_25LEAV04,"Population in private households by type of family leave, duration of family leave and educational attainment level (2025)",ok,sdmx,9,65,0,"",2026-12-11
 LFSQ_AGACOB,Labour force by country of birth - quarterly data,ok,sdmx,7,197,0,"",2026-07-31
 LFSQ_AGAED,Labour force by educational attainment level - quarterly data,ok,sdmx,7,192,0,"",2026-07-31
 LFSQ_AGAN,Labour force by citizenship - quarterly data,ok,sdmx,7,198,0,"",2026-07-31
@@ -6763,11 +6788,15 @@ RAIL_TF_VEHIMOV,Vehicle traffic performance by type of tractive vehicle and sour
 RD_B_BERDCON,BERD by concentration of personnel (ranking),ok,sdmx,5,33,0,"",2026-08-04
 RD_E_BERDCOST,BERD by NACE Rev. 1.1 activity and type of expenditure (1981-2010),ok,sdmx,6,161,0,"",2026-08-04
 RD_E_BERDCOSTR2,BERD by NACE Rev. 2 activity and type of expenditure,ok,sdmx,6,189,0,"",2026-08-04
+RD_E_BERDCOSTR21,Business expenditure on R&D (BERD) by NACE Rev. 2.1 activity and type of expenditure,ok,sdmx,6,48,0,"",2026-12-11
 RD_E_BERDFUND,BERD by NACE Rev. 1.1 activity and source of funds (1981-2010),ok,sdmx,6,162,0,"",2026-08-04
 RD_E_BERDFUNDR2,BERD by NACE Rev. 2 activity and source of funds,ok,sdmx,6,190,0,"",2026-08-04
+RD_E_BERDFUNDR21,Business expenditure on R&D (BERD) by NACE Rev. 2.1 activity and source of funds,ok,sdmx,6,49,0,"",2026-12-11
 RD_E_BERDIND,BERD by NACE Rev. 1.1 activity (1981-2010),ok,sdmx,5,156,0,"",2026-08-04
 RD_E_BERDINDR2,BERD by NACE Rev. 2 activity,ok,sdmx,5,184,0,"",2026-08-04
+RD_E_BERDINDR21,Business expenditure on R&D (BERD) by NACE Rev. 2.1 activity,ok,sdmx,5,43,0,"",2026-12-11
 RD_E_BERDPFR2,BERD by industry orientation (NACE Rev. 2 activity),ok,sdmx,5,184,0,"",2026-08-04
+RD_E_BERDPFR21,Business expenditure on R&D (BERD) by industry orientation (NACE Rev. 2.1 activity),ok,sdmx,5,43,0,"",2026-12-11
 RD_E_BERDSIZE,BERD by size class and source of funds,ok,sdmx,6,115,0,"",2026-08-04
 RD_E_FUNDGERD,GERD by source of funds,ok,sdmx,5,98,0,"",2026-08-04
 RD_E_GERDACT,GERD by sector of performance and type of R&D,ok,sdmx,6,108,0,"",2026-08-04
@@ -6781,6 +6810,7 @@ RD_E_GERDSOBJ92,GERD by sector of performance and socioeconomic objectives (NABS
 RD_E_GERDTOT,GERD by sector of performance,ok,sdmx,5,103,0,"",2026-08-04
 RD_P_BEMPOCC,R&D personnel and researchers in business enterprise sector by NACE Rev. 1.1 activity and sex (1980-2010),ok,sdmx,7,156,0,"",2026-08-04
 RD_P_BEMPOCCR2,R&D personnel and researchers in business enterprise sector by NACE Rev. 2 activity and sex,ok,sdmx,7,183,0,"",2026-08-04
+RD_P_BEMPOCCR21,R&D personnel and researchers in business enterprise sector by NACE Rev. 2.1 activity and sex,ok,sdmx,7,42,0,"",2026-12-11
 RD_P_CON,R&D personnel and researchers in the business enterprise sector by concentration of personnel (ranking),ok,sdmx,6,33,0,"",2026-08-04
 RD_P_FEMRES,Share of female researchers by sector of performance,ok,sdmx,5,88,0,"",2026-08-04
 RD_P_PERSAGE,"Researchers by sector of performance, age class and sex",ok,sdmx,7,105,0,"",2026-08-04
@@ -7003,8 +7033,10 @@ SBS_OVW_ACT$DV_1587,Enterprises by detailed NACE Rev. 2 activity and special agg
 For more information check: https://developer.m",2026-08-26
 SBS_OVW_ACT$DV_2301,Enterprises by detailed NACE Rev. 2 activity and special aggregates,error,"",0,0,5,"HTTPStatusError: Client error '404 Not Found' for url 'https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/datastructure/ESTAT/SBS_OVW_ACT$DV_2301'
 For more information check: https://developer.m",2026-08-26
+SBS_OVW_ACTN21,Enterprises by detailed NACE Rev. 2.1 activity and special aggregates (from 2025 onwards),ok,sdmx,5,390,0,"",2026-12-11
 SBS_OVW_IEP,"Investment, expenditure and purchases of enterprises by NACE Rev. 2 activity",ok,sdmx,5,94,0,"",2026-08-05
 SBS_OVW_SMC,Enterprises by extended size classes (including Small Mid Caps) and NACE Rev. 2 activity,ok,sdmx,6,55,0,"",2026-08-05
+SBS_OVW_SMCN21,Enterprises by extended size classes (including Small Mid Caps) and NACE Rev. 2.1 activity (from 2025 onwards),ok,sdmx,6,45,0,"",2026-12-11
 SBS_PART_BSCL,Enterprises in business services - net turnover by residence of client,ok,sdmx,5,50,0,"",2026-08-05
 SBS_PART_BSPRD,Enterprises in business services - net turnover by kind of product (CPA 2.1),ok,sdmx,5,140,0,"",2026-08-05
 SBS_PART_CON,"Enterprises in construction (NACE Rev.2, F) - net turnover",ok,sdmx,5,39,0,"",2026-08-05
@@ -7060,6 +7092,7 @@ SBS_SC_OVW$DV_2302,Enterprise statistics by size class and NACE Rev. 2 activity 
 For more information check: https://developer.mo",2026-08-26
 SBS_SC_OVW$DV_3243,Enterprise statistics by size class and NACE Rev. 2 activity (from 2021 onwards),error,"",0,0,5,"HTTPStatusError: Client error '404 Not Found' for url 'https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/datastructure/ESTAT/SBS_SC_OVW$DV_3243'
 For more information check: https://developer.mo",2026-08-26
+SBS_SC_OVWN21,Enterprises by size class and NACE Rev. 2.1 activity (from 2025 onwards),ok,sdmx,6,399,0,"",2026-12-11
 SBS_SC_SCA_R2,Annual enterprise statistics by size class for special aggregates of NACE Rev.2 activities (2005-2020),ok,sdmx,6,298,0,"",2026-08-05
 SBS_SC_SCA_R2$DV_342,Annual enterprise statistics by size class for special aggregates of NACE Rev.2 activities (2005-2020),error,"",0,0,5,"HTTPStatusError: Client error '404 Not Found' for url 'https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/datastructure/ESTAT/SBS_SC_SCA_R2$DV_342'
 For more information check: https://developer.",2026-08-26

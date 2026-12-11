@@ -5067,7 +5067,7 @@ SDDS_PLUS_NAG_08_DF_163_156_1,Conti nazionali - prezzi correnti,ok,hub,6,28,0,""
 SDDS_PLUS_NAG_08_DF_163_156_2,Conti nazionali - valori concatenati,ok,hub,6,37,0,"",2026-08-16
 SDDS_PLUS_POP_DF_22_315_1,Popolazione,ok,hub,4,7,0,"",2026-08-16
 SEP_DF_CATDATAFLOW,DB - Table CATDATAFLOW,empty,hub,0,0,0,"",2026-12-10
-SEP_DF_VER_REF_AREA,Verifica REF_AREA (dopo modifica query in DATASET SEP_DS_VER_REF_AREA),error,"",0,0,1,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-10
+SEP_DF_VER_REF_AREA,Verifica REF_AREA (dopo modifica query in DATASET SEP_DS_VER_REF_AREA),empty,hub,0,0,0,"",2026-12-11
 TEST_LINKED_DF_DCSP_PREZZIAGR_1,TEST_LINKED_DF_DCSP_PREZZIAGR_1,ok,hub,5,39,0,"",2026-08-16
 UEM,Disoccupazione,ok,hub,5,6,0,"",2026-08-16
 WOE,Retribuzioni contrattuali,ok,hub,5,6,0,"",2026-08-16
