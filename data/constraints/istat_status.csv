@@ -790,7 +790,7 @@ df_id,df_description,status,source,n_dims,n_codes,error_count,last_error,checked
 163_88_DF_DCCN_OCCQSEC2010_1,Occupazione per branca di attività,ok,hub,7,47,0,"",2026-07-17
 163_88_DF_DCCN_OCCQSEC2010_2,Popolazione media del periodo,ok,hub,5,13,0,"",2026-07-17
 164_164,Popolazione residente ricostruita - Anni 2002-2019,empty,hub,0,0,0,"",2026-08-04
-164_164_DF_DASH_DCIS_RICPOPRES2011_24,Tutti i comuni,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
+164_164_DF_DASH_DCIS_RICPOPRES2011_24,Tutti i comuni,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
 164_164_DF_DCIS_RICPOPRES2011_1,"Italia, regioni, province",ok,hub,6,247,0,"",2026-08-04
 164_164_DF_DCIS_RICPOPRES2011_10,Friuli-Venezia Giulia,ok,hub,6,340,0,"",2026-08-04
 164_164_DF_DCIS_RICPOPRES2011_11,Emilia-Romagna,ok,hub,6,458,0,"",2026-08-04
@@ -815,8 +815,8 @@ df_id,df_description,status,source,n_dims,n_codes,error_count,last_error,checked
 164_164_DF_DCIS_RICPOPRES2011_7,Provincia Autonoma Bolzano/Bozen,ok,hub,6,238,0,"",2026-08-04
 164_164_DF_DCIS_RICPOPRES2011_8,Provincia Autonoma Trento,ok,hub,6,297,0,"",2026-08-04
 164_164_DF_DCIS_RICPOPRES2011_9,Veneto,ok,hub,6,691,0,"",2026-08-04
-164_279,Popolazione residente ricostruita - Anni 1982-1991,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
-164_279_DF_DASH_DCIS_RICPOPRES1991_23,Tutti i comuni,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
+164_279,Popolazione residente ricostruita - Anni 1982-1991,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
+164_279_DF_DASH_DCIS_RICPOPRES1991_23,Tutti i comuni,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
 164_279_DF_DCIS_RICPOPRES1991_1,"Italia, regioni, province",ok,hub,5,240,0,"",2026-09-11
 164_279_DF_DCIS_RICPOPRES1991_10,Emilia Romagna,ok,hub,5,460,0,"",2026-08-04
 164_279_DF_DCIS_RICPOPRES1991_11,Toscana,ok,hub,5,407,0,"",2026-09-11
@@ -840,8 +840,8 @@ df_id,df_description,status,source,n_dims,n_codes,error_count,last_error,checked
 164_279_DF_DCIS_RICPOPRES1991_7,Provincia Autonoma Trento,ok,hub,5,334,0,"",2026-10-13
 164_279_DF_DCIS_RICPOPRES1991_8,Veneto,ok,hub,5,699,0,"",2026-09-11
 164_279_DF_DCIS_RICPOPRES1991_9,Friuli-Venezia Giulia,ok,hub,5,333,0,"",2026-09-11
-164_305,Popolazione residente ricostruita - Anni 1991-2001,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
-164_305_DF_DASH_DCIS_RICPOPRES2001_23,Tutti i comuni,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
+164_305,Popolazione residente ricostruita - Anni 1991-2001,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
+164_305_DF_DASH_DCIS_RICPOPRES2001_23,Tutti i comuni,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
 164_305_DF_DCIS_RICPOPRES2001_1,"Italia, regioni, province",ok,hub,5,240,0,"",2026-08-04
 164_305_DF_DCIS_RICPOPRES2001_10,Emilia Romagna,ok,hub,4,363,0,"",2026-08-04
 164_305_DF_DCIS_RICPOPRES2001_11,Toscana,ok,hub,4,310,0,"",2026-08-04
@@ -1162,7 +1162,7 @@ df_id,df_description,status,source,n_dims,n_codes,error_count,last_error,checked
 174_83_DF_DCCV_LUOGHI1_7,"Bambini, sesso, condizione lavorativa dei genitori - rip. e tipo di comune",ok,hub,8,34,0,"",2026-10-22
 174_83_DF_DCCV_LUOGHI1_8,"Punti orari - sesso, titolo di studio",ok,hub,8,595,0,"",2026-10-22
 174_83_DF_DCCV_LUOGHI1_9,"Punti orari - sesso, posizione nel nucleo, condizione lavorativa",ok,hub,9,599,0,"",2026-10-22
-183_1163,Unità locali e addetti - territorio anno riferimento dati,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
+183_1163,Unità locali e addetti - territorio anno riferimento dati,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
 183_1163_DF_DICA_ASIAULP_TERRIFDATA_1,Unità locali e addetti - Territorio anno riferimento dati - Principali dati,ok,hub,5,37,0,"",2026-07-17
 183_1163_DF_DICA_ASIAULP_TERRIFDATA_2,Settori economici (Ateco 5 cifre) - tipo e ampiezza demografica dei comuni e prov.,ok,hub,4,2300,0,"",2026-07-17
 183_1163_DF_DICA_ASIAULP_TERRIFDATA_3,Settori economici (Ateco 3 cifre) - com.,ok,hub,4,14535,0,"",2026-07-17
@@ -1268,7 +1268,7 @@ df_id,df_description,status,source,n_dims,n_codes,error_count,last_error,checked
 183_277_DF_DICA_ASIAUE1P_3,"Forma giuridica, settori economici (Ateco 4 cifre) - rip.",ok,hub,6,2086,0,"",2026-07-17
 183_277_DF_DICA_ASIAUE1P_4,"Forma giuridica, settori economici (Ateco 3 cifre) - prov.",ok,hub,6,2219,0,"",2026-07-17
 183_277_DF_DICA_ASIAUE1P_5,"Classe di addetti, settori economici (Ateco 2 cifre) - prov.",ok,hub,8,14559,0,"",2026-07-17
-183_285,Unità locali e addetti,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
+183_285,Unità locali e addetti,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
 183_285_DF_DICA_ASIAULP_1,Unità locali e addetti - Principali dati,ok,hub,5,37,0,"",2026-07-17
 183_285_DF_DICA_ASIAULP_10,"Classe di addetti, settori economici (Ateco 1 cifra) - sll 2021",ok,hub,5,542,0,"",2026-08-05
 183_285_DF_DICA_ASIAULP_2,Settori economici (Ateco 5 cifre) - tipo e ampiezza demografica dei comuni e prov.,ok,hub,4,2303,0,"",2026-07-17
@@ -1402,7 +1402,7 @@ df_id,df_description,status,source,n_dims,n_codes,error_count,last_error,checked
 22_222_DF_DCSC_NONRESID_CONSTR_8,Fabbricati non residenziali nuovi e ampliamenti per richiedente il titolo abilitativo - regioni e classi di comune,ok,hub,4,51,0,"",2026-08-05
 22_222_DF_DCSC_NONRESID_CONSTR_9,Fabbricati non residenziali nuovi per tipologia dell'impianto - ripartizioni e classi di comune,ok,hub,4,30,0,"",2026-07-17
 22_289,Popolazione residente  al 1° gennaio,ok,hub,6,8133,0,"",2026-07-17
-22_289_DF_DASH_DCIS_POPRES1_1,Dashboard - Tutti i comuni,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
+22_289_DF_DASH_DCIS_POPRES1_1,Dashboard - Tutti i comuni,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
 22_289_DF_DCIS_POPRES1_1,"Italia, regioni, province",ok,hub,6,254,0,"",2026-07-17
 22_289_DF_DCIS_POPRES1_10,Friuli Venezia Giulia,ok,hub,6,337,0,"",2026-10-13
 22_289_DF_DCIS_POPRES1_11,Emilia Romagna,ok,hub,6,463,0,"",2026-10-13
@@ -1412,10 +1412,10 @@ df_id,df_description,status,source,n_dims,n_codes,error_count,last_error,checked
 22_289_DF_DCIS_POPRES1_15,Lazio,ok,hub,6,501,0,"",2026-10-13
 22_289_DF_DCIS_POPRES1_16,Abruzzo,ok,hub,6,427,0,"",2026-10-13
 22_289_DF_DCIS_POPRES1_17,Molise,ok,hub,6,256,0,"",2026-10-13
-22_289_DF_DCIS_POPRES1_18,Campania,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
+22_289_DF_DCIS_POPRES1_18,Campania,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
 22_289_DF_DCIS_POPRES1_19,Puglia,ok,hub,6,383,0,"",2026-10-13
 22_289_DF_DCIS_POPRES1_1_YOU,"Italia, regioni, province - Giovani",ok,hub,6,172,0,"",2026-09-11
-22_289_DF_DCIS_POPRES1_2,Per fascia di età,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
+22_289_DF_DCIS_POPRES1_2,Per fascia di età,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
 22_289_DF_DCIS_POPRES1_20,Basilicata,ok,hub,6,251,0,"",2026-10-13
 22_289_DF_DCIS_POPRES1_21,Calabria,ok,hub,6,527,0,"",2026-10-13
 22_289_DF_DCIS_POPRES1_22,Sicilia,ok,hub,6,518,0,"",2026-10-13
@@ -1425,18 +1425,18 @@ df_id,df_description,status,source,n_dims,n_codes,error_count,last_error,checked
 22_289_DF_DCIS_POPRES1_26,Tutti i comuni per singola età e stato civile,ok,hub,6,12586,0,"",2026-07-17
 22_289_DF_DCIS_POPRES1_3,Piemonte,empty,hub,0,0,0,"",2026-07-17
 22_289_DF_DCIS_POPRES1_3B,Piemonte,ok,hub,6,1331,0,"",2026-10-13
-22_289_DF_DCIS_POPRES1_4,Valle d'Aosta/Vallée d'Aoste,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
+22_289_DF_DCIS_POPRES1_4,Valle d'Aosta/Vallée d'Aoste,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
 22_289_DF_DCIS_POPRES1_5,Liguria,ok,hub,6,356,0,"",2026-10-13
 22_289_DF_DCIS_POPRES1_6,Lombardia,ok,hub,6,1653,0,"",2026-10-13
-22_289_DF_DCIS_POPRES1_7,Provincia Autonoma Bolzano/Bozen,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
+22_289_DF_DCIS_POPRES1_7,Provincia Autonoma Bolzano/Bozen,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
 22_289_DF_DCIS_POPRES1_8,Provincia Autonoma Trento,ok,hub,6,299,0,"",2026-10-13
 22_289_DF_DCIS_POPRES1_9,Veneto,ok,hub,6,701,0,"",2026-10-13
 22_289_DF_DCIS_POPRES1_YOUNG,Tutti i comuni per singola età e stato civile - Giovani,ok,hub,6,12634,0,"",2026-10-21
-22_289_LT,Popolazione residente al 1° gennaio - provincia di Latina,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
+22_289_LT,Popolazione residente al 1° gennaio - provincia di Latina,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
 22_293,Indicatori  demografici,ok,hub,3,161,0,"",2026-08-06
 22_293_DF_DCIS_INDDEMOG1_1,Indicatori demografici,ok,hub,3,161,0,"",2026-07-17
-22_315,Popolazione residente  - bilancio,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
-22_315_DF_DASH_DCIS_POPORESBIL1_24,Tutti i comuni per singola età,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
+22_315,Popolazione residente  - bilancio,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
+22_315_DF_DASH_DCIS_POPORESBIL1_24,Tutti i comuni per singola età,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
 22_315_DF_DCIS_POPORESBIL1_1,Dati annuali,ok,hub,4,163,0,"",2026-08-18
 22_315_DF_DCIS_POPORESBIL1_10,Friuli-Venezia Giulia,empty,hub,0,0,0,"",2026-07-17
 22_315_DF_DCIS_POPORESBIL1_11,Emilia-Romagna,empty,hub,0,0,0,"",2026-07-17
@@ -1594,7 +1594,7 @@ df_id,df_description,status,source,n_dims,n_codes,error_count,last_error,checked
 25_944_DF_DCIS_ARCH_FEC_8,"Tassi di fecondità specifici per età della madre, anno di evento e ordine di nascita (per mille donne)",ok,hub,6,253,0,"",2026-08-06
 25_944_DF_DCIS_ARCH_FEC_9,Tasso di fecondità totale per coorte e ordine di nascita,ok,hub,5,220,0,"",2026-08-06
 26_29,Decessi,ok,hub,9,200,0,"",2026-08-06
-26_295,Tavole di mortalità,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
+26_295,Tavole di mortalità,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
 26_295_DF_DCIS_MORTALITA1_1,Classi di età,ok,hub,5,11612,0,"",2026-07-17
 26_295_DF_DCIS_MORTALITA1_2,Singole età,ok,hub,5,11708,0,"",2026-07-17
 26_29_DF_DCIS_DECESSI_1,Indicatori sintetici,ok,hub,5,151,0,"",2026-08-06
@@ -1811,11 +1811,11 @@ df_id,df_description,status,source,n_dims,n_codes,error_count,last_error,checked
 29_316_DF_DCIS_POPSTRBIL1_3,Valle d'Aosta/Vallée d'Aoste,empty,hub,0,0,0,"",2026-07-18
 29_316_DF_DCIS_POPSTRBIL1_4,Liguria,empty,hub,0,0,0,"",2026-07-18
 29_316_DF_DCIS_POPSTRBIL1_5,Lombardia,empty,hub,0,0,0,"",2026-07-18
-29_316_DF_DCIS_POPSTRBIL1_6,Provincia Autonoma Bolzano/Bozen,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
-29_316_DF_DCIS_POPSTRBIL1_7,Provincia Autonoma Trento,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
-29_316_DF_DCIS_POPSTRBIL1_8,Veneto,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
+29_316_DF_DCIS_POPSTRBIL1_6,Provincia Autonoma Bolzano/Bozen,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
+29_316_DF_DCIS_POPSTRBIL1_7,Provincia Autonoma Trento,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
+29_316_DF_DCIS_POPSTRBIL1_8,Veneto,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
 29_316_DF_DCIS_POPSTRBIL1_9,Friuli-Venezia Giulia,empty,hub,0,0,0,"",2026-08-18
-29_317,Stranieri residenti al 1° gennaio - Cittadinanza,error,"",0,0,7,HubUnavailable: hub did not answer (timeout or HTTP error),2026-10-13
+29_317,Stranieri residenti al 1° gennaio - Cittadinanza,error,"",0,0,8,HubUnavailable: hub did not answer (timeout or HTTP error),2026-12-16
 29_317_DF_DCIS_POPSTRCIT1_1,"Italia, regioni, province - Paese di cittadinanza",ok,hub,5,359,0,"",2026-08-06
 29_317_DF_DCIS_POPSTRCIT1_10,Emilia-Romagna,ok,hub,5,554,0,"",2026-08-26
 29_317_DF_DCIS_POPSTRCIT1_11,Toscana,ok,hub,5,496,0,"",2026-08-26
