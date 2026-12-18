@@ -1466,10 +1466,12 @@ df_id,df_description,status,source,n_dims,n_codes,error_count,last_error,checked
 24_1149_DF_DCIS_UNIONDEMO_1,Sesso (%),ok,hub,4,143,0,"",2026-08-26
 24_1149_DF_DCIS_UNIONDEMO_2,Stato civile (%),ok,hub,5,152,0,"",2026-08-26
 24_1149_DF_DCIS_UNIONDEMO_3,"Classe di età, stato civile e sesso",ok,hub,8,70,0,"",2026-08-26
+24_1149_DF_DCIS_UNIONDEMO_3_YOUTH,"Classe di età, stato civile e sesso - Giovani",empty,hub,0,0,0,"",2026-12-18
 24_1149_DF_DCIS_UNIONDEMO_4,"Titolo di studio, stato civile e sesso",ok,hub,8,169,0,"",2026-08-26
 24_1149_DF_DCIS_UNIONDEMO_5,Mese di costituzione e sesso,ok,hub,5,156,0,"",2026-08-26
 24_1149_DF_DCIS_UNIONDEMO_6,Regime patrimoniale e titolo di studio,ok,hub,6,157,0,"",2026-08-26
 24_1149_DF_DCIS_UNIONDEMO_7,"Uniti per età, anno di nascita e stato civile",ok,hub,6,151,0,"",2026-08-18
+24_1149_DF_DCIS_UNIONDEMO_7_YOUTH,"Uniti per età, anno di nascita e stato civile - Giovani",empty,hub,0,0,0,"",2026-12-18
 24_1150,Unioni civili - Indicatori,ok,hub,5,162,0,"",2026-08-06
 24_1150_DF_DCIS_UNIONIND_1,Indicatori,ok,hub,3,146,0,"",2026-08-06
 24_1150_DF_DCIS_UNIONIND_2,Età media delle donne per stato civile,ok,hub,4,147,0,"",2026-08-06
@@ -1542,9 +1544,13 @@ df_id,df_description,status,source,n_dims,n_codes,error_count,last_error,checked
 24_446_DF_DCIS_MATRIMONICIT_9,Rito e tipologia di coppia,ok,hub,8,161,0,"",2026-08-06
 24_447,Sposi - Caratteristiche demografiche,ok,hub,10,436,0,"",2026-08-06
 24_447_DF_DCIS_SPOSI_1,"Età, anno di nascita e stato civile",ok,hub,5,182,0,"",2026-08-06
+24_447_DF_DCIS_SPOSI_1_YOUTH,"Età, anno di nascita e stato civile - Giovani",empty,hub,0,0,0,"",2026-12-18
 24_447_DF_DCIS_SPOSI_2,Età e durata della vedovanza,ok,hub,6,104,0,"",2026-08-06
+24_447_DF_DCIS_SPOSI_2_YOUTH,Età e durata della vedovanza - Giovani,empty,hub,0,0,0,"",2026-12-18
 24_447_DF_DCIS_SPOSI_3,Età e durata del divorzio,ok,hub,6,100,0,"",2026-08-06
+24_447_DF_DCIS_SPOSI_3_YOUTH,Età e durata del divorzio - Giovani,empty,hub,0,0,0,"",2026-12-18
 24_447_DF_DCIS_SPOSI_4,"Rito, classe di età e titolo di studio",ok,hub,6,168,0,"",2026-08-06
+24_447_DF_DCIS_SPOSI_4_YOUTH,"Rito, classe di età e titolo di studio - Giovani",empty,hub,0,0,0,"",2026-12-18
 24_84,Matrimoni - Indicatori,ok,hub,5,193,0,"",2026-07-17
 24_84_DF_DCIS_MATRIND_1,Indicatori di nuzialità,ok,hub,3,179,0,"",2026-07-17
 24_84_DF_DCIS_MATRIND_2,Età media degli sposi per stato civile,ok,hub,4,149,0,"",2026-07-17
@@ -1658,9 +1664,11 @@ df_id,df_description,status,source,n_dims,n_codes,error_count,last_error,checked
 27_467_DF_DCIS_SEPARAZDEMCONG1_2,Regione di nascita,ok,hub,5,73,0,"",2026-07-18
 27_467_DF_DCIS_SEPARAZDEMCONG1_3,Regione di residenza,ok,hub,5,73,0,"",2026-07-18
 27_467_DF_DCIS_SEPARAZDEMCONG1_4,Età alla separazione - coniugi,ok,hub,5,25,0,"",2026-07-18
+27_467_DF_DCIS_SEPARAZDEMCONG1_4_YOUTH,Età alla separazione - coniugi - Giovani,empty,hub,0,0,0,"",2026-12-18
 27_467_DF_DCIS_SEPARAZDEMCONG1_5,Età alla separazione - marito,ok,hub,4,42,0,"",2026-07-18
 27_467_DF_DCIS_SEPARAZDEMCONG1_6,Età alla separazione - moglie,ok,hub,4,42,0,"",2026-07-18
 27_467_DF_DCIS_SEPARAZDEMCONG1_7,Età al matrimonio e anno di matrimonio,ok,hub,6,76,0,"",2026-08-06
+27_467_DF_DCIS_SEPARAZDEMCONG1_7_YOUTH,Età al matrimonio e anno di matrimonio,empty,hub,0,0,0,"",2026-12-18
 27_467_DF_DCIS_SEPARAZDEMCONG1_8,Età al matrimonio - marito,ok,hub,4,41,0,"",2026-07-18
 27_467_DF_DCIS_SEPARAZDEMCONG1_9,Età al matrimonio - moglie,ok,hub,4,41,0,"",2026-07-18
 27_468,Separazioni -  Caratteristiche socio-professionali,ok,hub,9,78,0,"",2026-07-18
@@ -1688,9 +1696,11 @@ df_id,df_description,status,source,n_dims,n_codes,error_count,last_error,checked
 27_470_DF_DCIS_DIVORDEMCONG1_2,Regione di nascita,ok,hub,5,73,0,"",2026-07-18
 27_470_DF_DCIS_DIVORDEMCONG1_3,Regione di residenza,ok,hub,5,73,0,"",2026-07-18
 27_470_DF_DCIS_DIVORDEMCONG1_4,Età al divorzio - coniugi,ok,hub,5,25,0,"",2026-07-18
+27_470_DF_DCIS_DIVORDEMCONG1_4_YOUTH,Età al divorzio - coniugi - Giovani,empty,hub,0,0,0,"",2026-12-18
 27_470_DF_DCIS_DIVORDEMCONG1_5,Età al divorzio - marito,ok,hub,4,42,0,"",2026-07-18
 27_470_DF_DCIS_DIVORDEMCONG1_6,Età al divorzio - moglie,ok,hub,4,42,0,"",2026-07-18
 27_470_DF_DCIS_DIVORDEMCONG1_7,Età al matrimonio e anno di matrimonio,ok,hub,6,76,0,"",2026-08-06
+27_470_DF_DCIS_DIVORDEMCONG1_7_YOUTH,Età al matrimonio e anno di matrimonio - Giovani,empty,hub,0,0,0,"",2026-12-18
 27_470_DF_DCIS_DIVORDEMCONG1_8,Età al matrimonio - marito,ok,hub,4,41,0,"",2026-07-18
 27_470_DF_DCIS_DIVORDEMCONG1_9,Età al matrimonio - moglie,ok,hub,4,41,0,"",2026-07-18
 27_474,Separazioni -  Indicatori,ok,hub,3,88,0,"",2026-07-18
@@ -2761,6 +2771,12 @@ df_id,df_description,status,source,n_dims,n_codes,error_count,last_error,checked
 60_50_DF_DCCV_CTL_PERSONE_108,"Persone di 3 anni e più per motivi della pratica e della non pratica sportiva - ripartizione geografica, regione e tipo di comune",ok,hub,4,57,0,"",2026-12-10
 60_50_DF_DCCV_CTL_PERSONE_109,Persone di 3 anni e più per tipo di sport praticato - sesso e classe di età,ok,hub,6,52,0,"",2026-12-10
 60_50_DF_DCCV_CTL_PERSONE_11,Persone di 15 anni e più che hanno guardato programmi televisivi per dispositivo utilizzato per guardare programmi televisivi - sesso e condizione professionale,ok,hub,6,23,0,"",2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_110,Persone di 3 anni e più che praticano sport per tipo di sport praticato e ripartizione territoriale,ok,hub,4,28,0,"",2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_111,Persone di 3 anni e più che praticano sport per tipo di sport praticato - sesso e classe di età,ok,hub,6,28,0,"",2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_112,Persone di 3 anni e più che non praticano sport per motivo per cui non praticano sport - sesso e classe di età,ok,hub,6,30,0,"",2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_113,Persone di 15 anni e più che non praticano sport per motivo per cui non praticano sport - sesso e condizione occupazionale,ok,hub,6,29,0,"",2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_114,"Persone di 25 anni e più che non praticano sport per motivo per cui non praticano sport- sesso, classe di età e titolo di studio",ok,hub,7,25,0,"",2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_115,"Persone di 3 anni e più che non praticano sport per motivo per cui non praticano sport - ripartizione geografica, regione e tipo di comune",ok,hub,4,48,0,"",2026-12-18
 60_50_DF_DCCV_CTL_PERSONE_12,Persone di 25 anni e più che hanno guardato programmi televisivi per dispositivo utilizzato per guardare programmi televisivi - sesso e titolo di studio,ok,hub,6,14,0,"",2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_13,Persone di 3 anni e più per tipo di piattaforma utilizzata per guardare programmi o contenuti televisivi - sesso e classe di età,ok,hub,6,25,0,"",2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_14,"Persone di 3 anni e più per tipo di piattaforma utilizzata per guardare programmi o contenuti televisivi - ripartizione geografica, regione e tipo di comune",ok,hub,4,43,0,"",2026-11-30
@@ -2816,7 +2832,19 @@ df_id,df_description,status,source,n_dims,n_codes,error_count,last_error,checked
 60_50_DF_DCCV_CTL_PERSONE_6,"Persone di 3 anni e più per modalità di fruizione di programmi e contenuti televisivi - ripartizione geografica, regione e tipo di comune",ok,hub,4,43,0,"",2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_7,Persone di 15 anni e più per modalità di fruizione di programmi e contenuti televisivi - sesso e condizione professionale,ok,hub,6,24,0,"",2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_8,Persone di 25 anni e più per modalità di fruizione di programmi e contenuti televisivi - sesso e titolo di studio,ok,hub,6,15,0,"",2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_84,Persone di 6 anni e più per la lingua e dialetto abitualmente usati in diversi contesti relazionali - sesso e classe di età,ok,hub,6,26,0,"",2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_85,Persone di 6 anni e più per la lingua e dialetto abitualmente usati in diversi contesti relazionali - ripartizione geografica e tipo di comune,ok,hub,4,23,0,"",2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_86,Persone di 25 anni e più per la lingua e dialetto abitualmente usati in diversi contesti relazionali - sesso e titolo di studio,ok,hub,6,19,0,"",2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_87,Persone di 15 anni e più per la lingua e dialetto abitualmente usati in diversi contesti relazionali - condizione professionale,ok,hub,6,26,0,"",2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_88,Persone di 6 anni e più per lingua imparata e parlata per prima - sesso e classe di età,ok,hub,6,20,0,"",2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_89,Persone di 6 anni e più per lingua imparata e parlata per prima - ripartizione geografica e tipo di comune,ok,hub,4,17,0,"",2026-12-18
 60_50_DF_DCCV_CTL_PERSONE_9,Persone di 3 anni e più che hanno guardato programmi televisivi per dispositivo utilizzato per guardare programmi televisivi - sesso e classe di età,ok,hub,6,24,0,"",2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_90,Persone di 25 anni e più per lingua imparata e parlata per prima - sesso e titolo di studio,ok,hub,6,13,0,"",2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_91,Persone di 15 anni e più per lingua imparata e parlata per prima - condizione professionale,ok,hub,6,20,0,"",2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_93,Persone di 6 anni e più che conoscono almeno una lingua straniera per livello di conoscenza - sesso e classe di età,ok,hub,7,20,0,"",2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_94,Persone di 6 anni e più che conoscono almeno una lingua straniera per livello di conoscenza - ripartizione geografica e tipo di comune,ok,hub,4,19,0,"",2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_95,Persone di 25 anni e più che conoscono almeno una lingua straniera per livello di conoscenza - sesso e titolo di studio,ok,hub,6,15,0,"",2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_96,Persone di 15 anni e più che conoscono almeno una lingua straniera per livello di conoscenza - condizione professionale,ok,hub,6,22,0,"",2026-12-18
 60_50_DF_DCCV_CTL_PERSONE_97,"Persone di 3 anni e più che praticano sport per frequenza, periodo dell’anno, utilizzo di internet e ausilio di un trainer - sesso e classe di età",ok,hub,6,28,0,"",2026-12-10
 60_50_DF_DCCV_CTL_PERSONE_98,"Persone di 15 anni e più che praticano sport per frequenza, periodo dell’anno, utilizzo di internet e ausilio di un trainer - sesso e condizione professionale",ok,hub,6,27,0,"",2026-12-10
 60_50_DF_DCCV_CTL_PERSONE_99,"Persone di 25 anni e più che praticano sport per frequenza, periodo dell’anno, utilizzo di internet e ausilio di un trainer - sesso, età e titolo di studio",ok,hub,7,23,0,"",2026-12-10

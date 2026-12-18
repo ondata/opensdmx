@@ -2502,6 +2502,12 @@ df_id,df_description,dimension_id,max_level,levels,n_territories,checked_at
 60_50_DF_DCCV_CTL_PERSONE_108,"Persone di 3 anni e più per motivi della pratica e della non pratica sportiva - ripartizione geografica, regione e tipo di comune",REF_AREA,regione,nazionale|ripartizione|regione,36,2026-12-10
 60_50_DF_DCCV_CTL_PERSONE_109,Persone di 3 anni e più per tipo di sport praticato - sesso e classe di età,REF_AREA,regione,nazionale|ripartizione|regione,8,2026-12-10
 60_50_DF_DCCV_CTL_PERSONE_11,Persone di 15 anni e più che hanno guardato programmi televisivi per dispositivo utilizzato per guardare programmi televisivi - sesso e condizione professionale,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_110,Persone di 3 anni e più che praticano sport per tipo di sport praticato e ripartizione territoriale,REF_AREA,regione,nazionale|ripartizione|regione,8,2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_111,Persone di 3 anni e più che praticano sport per tipo di sport praticato - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_112,Persone di 3 anni e più che non praticano sport per motivo per cui non praticano sport - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_113,Persone di 15 anni e più che non praticano sport per motivo per cui non praticano sport - sesso e condizione occupazionale,REF_AREA,nazionale,nazionale,1,2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_114,"Persone di 25 anni e più che non praticano sport per motivo per cui non praticano sport- sesso, classe di età e titolo di studio",REF_AREA,nazionale,nazionale,1,2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_115,"Persone di 3 anni e più che non praticano sport per motivo per cui non praticano sport - ripartizione geografica, regione e tipo di comune",REF_AREA,regione,nazionale|ripartizione|regione,36,2026-12-18
 60_50_DF_DCCV_CTL_PERSONE_12,Persone di 25 anni e più che hanno guardato programmi televisivi per dispositivo utilizzato per guardare programmi televisivi - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_13,Persone di 3 anni e più per tipo di piattaforma utilizzata per guardare programmi o contenuti televisivi - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_14,"Persone di 3 anni e più per tipo di piattaforma utilizzata per guardare programmi o contenuti televisivi - ripartizione geografica, regione e tipo di comune",REF_AREA,regione,nazionale|ripartizione|regione,36,2026-11-30
@@ -2557,7 +2563,19 @@ df_id,df_description,dimension_id,max_level,levels,n_territories,checked_at
 60_50_DF_DCCV_CTL_PERSONE_6,"Persone di 3 anni e più per modalità di fruizione di programmi e contenuti televisivi - ripartizione geografica, regione e tipo di comune",REF_AREA,regione,nazionale|ripartizione|regione,36,2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_7,Persone di 15 anni e più per modalità di fruizione di programmi e contenuti televisivi - sesso e condizione professionale,REF_AREA,nazionale,nazionale,1,2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_8,Persone di 25 anni e più per modalità di fruizione di programmi e contenuti televisivi - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_84,Persone di 6 anni e più per la lingua e dialetto abitualmente usati in diversi contesti relazionali - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_85,Persone di 6 anni e più per la lingua e dialetto abitualmente usati in diversi contesti relazionali - ripartizione geografica e tipo di comune,REF_AREA,regione,nazionale|ripartizione|regione,12,2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_86,Persone di 25 anni e più per la lingua e dialetto abitualmente usati in diversi contesti relazionali - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_87,Persone di 15 anni e più per la lingua e dialetto abitualmente usati in diversi contesti relazionali - condizione professionale,REF_AREA,nazionale,nazionale,1,2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_88,Persone di 6 anni e più per lingua imparata e parlata per prima - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_89,Persone di 6 anni e più per lingua imparata e parlata per prima - ripartizione geografica e tipo di comune,REF_AREA,regione,nazionale|ripartizione|regione,12,2026-12-18
 60_50_DF_DCCV_CTL_PERSONE_9,Persone di 3 anni e più che hanno guardato programmi televisivi per dispositivo utilizzato per guardare programmi televisivi - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_90,Persone di 25 anni e più per lingua imparata e parlata per prima - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_91,Persone di 15 anni e più per lingua imparata e parlata per prima - condizione professionale,REF_AREA,nazionale,nazionale,1,2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_93,Persone di 6 anni e più che conoscono almeno una lingua straniera per livello di conoscenza - sesso e classe di età,REF_AREA,nazionale,nazionale,1,2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_94,Persone di 6 anni e più che conoscono almeno una lingua straniera per livello di conoscenza - ripartizione geografica e tipo di comune,REF_AREA,regione,nazionale|ripartizione|regione,12,2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_95,Persone di 25 anni e più che conoscono almeno una lingua straniera per livello di conoscenza - sesso e titolo di studio,REF_AREA,nazionale,nazionale,1,2026-12-18
+60_50_DF_DCCV_CTL_PERSONE_96,Persone di 15 anni e più che conoscono almeno una lingua straniera per livello di conoscenza - condizione professionale,REF_AREA,nazionale,nazionale,1,2026-12-18
 60_50_DF_DCCV_CTL_PERSONE_97,"Persone di 3 anni e più che praticano sport per frequenza, periodo dell’anno, utilizzo di internet e ausilio di un trainer - sesso e classe di età",REF_AREA,nazionale,nazionale,1,2026-12-10
 60_50_DF_DCCV_CTL_PERSONE_98,"Persone di 15 anni e più che praticano sport per frequenza, periodo dell’anno, utilizzo di internet e ausilio di un trainer - sesso e condizione professionale",REF_AREA,nazionale,nazionale,1,2026-12-10
 60_50_DF_DCCV_CTL_PERSONE_99,"Persone di 25 anni e più che praticano sport per frequenza, periodo dell’anno, utilizzo di internet e ausilio di un trainer - sesso, età e titolo di studio",REF_AREA,nazionale,nazionale,1,2026-12-10
