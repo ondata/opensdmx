@@ -93,6 +93,8 @@ APRO_EC_STRPOUL,Structure of hatcheries - poultry other than hens,ok,sdmx,7,108,
 APRO_MK_COLA,Production of main cows' milk products - annual data,ok,sdmx,6,119,0,"",2026-07-16
 APRO_MK_COLM,Production of main cows' milk products - monthly data,ok,sdmx,6,764,0,"",2026-07-16
 APRO_MK_FARM,Production and utilization of milk on the farm - annual data,ok,sdmx,5,142,0,"",2026-07-16
+APRO_MK_FARMORG,Production and use of certified organic milk in agricultural holdings,ok,sdmx,6,58,0,"",2026-12-19
+APRO_MK_FARM_R,Production of cow's milk on farms by NUTS 2 region,ok,sdmx,6,619,0,"",2026-12-19
 APRO_MK_FATPROT,Fat contents and protein contents (cow's milk) - annual data,ok,sdmx,5,116,0,"",2026-07-16
 APRO_MK_POBORG,Milk collection and resulting certified organic products,ok,sdmx,6,70,0,"",2026-10-28
 APRO_MK_POBTA,Milk collection (all milks) and dairy products obtained - annual data,ok,sdmx,5,195,0,"",2026-07-16
@@ -4363,7 +4365,24 @@ INN_CIS13_YREG,"Enterprises by age and innovation status, NACE Rev.2 activity an
 INN_CIS13_YREG_IP,"Enterprises by age and innovation profile, NACE Rev. 2 activity and size class (CIS2022)",ok,sdmx,8,68,0,"",2026-07-28
 INN_CIS14_BAS,"Enterprises, employed persons and turnover by innovation status, NACE Rev. 2 activity and size class (CIS2024)",ok,sdmx,8,42,0,"",2026-07-28
 INN_CIS14_CO,"Enterprises that co-operated on business activities with other entities by innovation status, NACE Rev. 2 activity and size class (CIS2024)",ok,sdmx,8,36,0,"",2026-07-28
+INN_CIS14_COOP,"Innovation-active enterprises that co-operated on innovation activities (incl. R&D) with other entities by type and location of co-operation partner, NACE Rev. 2 activity and size class (CIS2024)",ok,sdmx,9,160,0,"",2026-12-19
+INN_CIS14_ECO,"Enterprises having innovations with environmental benefits within the enterprise by type of environmental benefit, NACE Rev. 2 activity and size class (CIS2024)",ok,sdmx,9,151,0,"",2026-12-19
+INN_CIS14_ENV,"Enterprises having innovations with environmental benefits obtained during the consumption or use of a good or service by the end user by type of environmental benefit, NACE Rev. 2 activity and size class (CIS2024)",ok,sdmx,9,149,0,"",2026-12-19
+INN_CIS14_ENVBEN,Enterprises having innovations with environmental benefits of any kind by NACE Rev. 2 activity and size class (CIS2024),ok,sdmx,9,144,0,"",2026-12-19
 INN_CIS14_EXP,"Innovation active enterprises' expenditure on research and development (R&D) and innovation by type, NACE Rev. 2 activity and size class (CIS2024)",ok,sdmx,7,35,0,"",2026-07-28
+INN_CIS14_FIN,"Enterprises by access to private funding, type of private funding and effect, NACE Rev. 2 activity and size class (CIS2024)",ok,sdmx,9,148,0,"",2026-12-19
+INN_CIS14_FINRD,"Enterprises that obtained private funding by usage for innovation activities (incl. R&D), type of private funding, NACE Rev. 2 activity and size class (CIS2024)",ok,sdmx,8,148,0,"",2026-12-19
+INN_CIS14_INACT,Innovation-active enterprises without implemented innovation by NACE Rev. 2 activity and size class (CIS2024),ok,sdmx,7,144,0,"",2026-12-19
+INN_CIS14_INRD,Innovation-active enterprises with research and development (R&D) activities by NACE Rev. 2 activity and size class (CIS2024),ok,sdmx,8,147,0,"",2026-12-19
+INN_CIS14_PROD,"Enterprises that introduced an innovation by developer, type of innovation, NACE Rev. 2 activity and size class (CIS2024)",ok,sdmx,9,150,0,"",2026-12-19
+INN_CIS14_PRODN,"Enterprises that introduced new or significantly improved products by type of innovation, NACE Rev. 2 activity and size class (CIS2024)",ok,sdmx,8,148,0,"",2026-12-19
+INN_CIS14_PRODT,Turnover from new or significantly improved products by NACE Rev. 2 activity and size class (CIS2024),ok,sdmx,8,145,0,"",2026-12-19
+INN_CIS14_PUB,"Enterprises by access to public funding, type of public funding and effect, NACE Rev. 2 activity and size class (CIS2024)",ok,sdmx,8,154,0,"",2026-12-19
+INN_CIS14_REAS,Enterprises by reason they did not have any (or not more) innovation activities (incl. R&D) by NACE Rev. 2 activity and size class (CIS2024),ok,sdmx,8,146,0,"",2026-12-19
+INN_CIS14_RSK,"Enterprises facing risks to their business activities by relevance, NACE Rev. 2 activity and size class (CIS2024)",ok,sdmx,8,135,0,"",2026-12-19
+INN_CIS14_RSKMT,Enterprises acting to mitigate risks to business activities by NACE Rev. 2 activity and size class (CIS2024),ok,sdmx,7,132,0,"",2026-12-19
+INN_CIS14_SPEC,"Enterprises that introduced new or improved business processes by type of innovation, NACE Rev. 2 activity and size class (CIS2024)",ok,sdmx,8,150,0,"",2026-12-19
+INN_CIS14_YREG,"Enterprises by age and innovation status, NACE Rev. 2 activity and size class (CIS2024)",ok,sdmx,8,148,0,"",2026-12-19
 INN_CIS4_BAS,Basic economic information on the enterprises (2004),ok,sdmx,8,108,0,"",2026-07-28
 INN_CIS4_COOP,Innovation co-operation during 2002-2004 (2004),ok,sdmx,8,118,0,"",2026-07-28
 INN_CIS4_EFF,Highly important effects of innovation during 2002-2004 (2004),ok,sdmx,8,109,0,"",2026-07-28
@@ -4659,12 +4678,100 @@ ISOC_ENV_ICT_AE,Air emissions from the ICT sector by NACE Rev. 2 activity,ok,sdm
 ISOC_ENV_ICT_AEC,Contribution of the ICT sector to the air emissions in the economy by NACE Rev. 2 activity,ok,sdmx,6,73,0,"",2026-07-29
 ISOC_ENV_ICT_AED,Distribution of air emissions from the ICT sector by NACE Rev. 2 activity,ok,sdmx,6,72,0,"",2026-07-29
 ISOC_ENV_ICT_NRG,Data centres' electricity consumption,ok,sdmx,6,51,0,"",2026-07-29
+ISOC_E_AIAN,"Enterprises using AI technologies, by type of acquisition and NACE Rev. 2.1 activity",ok,sdmx,7,92,0,"",2026-12-19
+ISOC_E_AIAS,"Enterprises using AI technologies, by type of acquisition and size class",ok,sdmx,7,50,0,"",2026-12-19
+ISOC_E_AIGN,"Enterprises with regulation and oversight of AI systems, by activity and NACE Rev. 2.1 activity",ok,sdmx,7,71,0,"",2026-12-19
+ISOC_E_AIGS,"Enterprises with regulation and oversight of AI systems, by activity and size class",ok,sdmx,7,29,0,"",2026-12-19
+ISOC_E_AIMN,"Enterprises modifying AI technologies, by NACE Rev. 2.1 activity",ok,sdmx,7,89,0,"",2026-12-19
+ISOC_E_AIMS,"Enterprises modifying AI technologies, by size class",ok,sdmx,7,47,0,"",2026-12-19
+ISOC_E_AIPN,"Enterprises using AI technologies, by purpose and NACE Rev. 2.1 activity",ok,sdmx,7,103,0,"",2026-12-19
+ISOC_E_AIPS,"Enterprises using AI technologies, by purpose and size class",ok,sdmx,7,61,0,"",2026-12-19
+ISOC_E_AIRNUN,"Enterprises that have ever considered using AI, by reason of not using it and by NACE Rev. 2.1 activity",ok,sdmx,7,95,0,"",2026-12-19
+ISOC_E_AIRNUS,"Enterprises that have ever considered using AI, by reason of not using it and size class",ok,sdmx,7,53,0,"",2026-12-19
+ISOC_E_AITN,"Enterprises using AI technologies, by type of AI technology and NACE Rev. 2.1 activity",ok,sdmx,7,105,0,"",2026-12-19
+ISOC_E_AITS,"Enterprises using AI technologies, by type of AI technology and size class",ok,sdmx,7,63,0,"",2026-12-19
+ISOC_E_CCPDN,"Enterprises using paid cloud computing services, by degree of sophistication and NACE Rev. 2.1 activity",ok,sdmx,7,98,0,"",2026-12-19
+ISOC_E_CCPDS,"Enterprises using paid cloud computing services, by degree of sophistication and size class",ok,sdmx,7,56,0,"",2026-12-19
+ISOC_E_CCPMN,"Enterprises using paid cloud computing services, by service model and NACE Rev. 2.1 activity",ok,sdmx,7,96,0,"",2026-12-19
+ISOC_E_CCPMS,"Enterprises using paid cloud computing services, by service model and size class",ok,sdmx,7,54,0,"",2026-12-19
+ISOC_E_CCPN,"Enterprises using paid cloud computing services, by NACE Rev. 2.1 activity",ok,sdmx,7,94,0,"",2026-12-19
+ISOC_E_CCPS,"Enterprises using paid cloud computing services, by size class",ok,sdmx,7,52,0,"",2026-12-19
+ISOC_E_CCPSN,"Enterprises using paid cloud computing services, by type of service and NACE Rev. 2.1 activity",ok,sdmx,7,109,0,"",2026-12-19
+ISOC_E_CCPSS,"Enterprises using paid cloud computing services, by type of service and size class",ok,sdmx,7,67,0,"",2026-12-19
+ISOC_E_CISC_AWN,"Enterprises promoting staff awareness of ICT security, by source of information and NACE Rev. 2.1 activity",ok,sdmx,7,96,0,"",2026-12-19
+ISOC_E_CISC_AWS,"Enterprises promoting staff awareness of ICT security, by source of information and size class",ok,sdmx,7,54,0,"",2026-12-19
+ISOC_E_CISC_ICN,"Enterprises experiencing ICT security related incidents, by consequence and NACE Rev. 2.1 activity",ok,sdmx,7,95,0,"",2026-12-19
+ISOC_E_CISC_ICS,"Enterprises experiencing ICT security related incidents, by consequence and size class",ok,sdmx,7,53,0,"",2026-12-19
+ISOC_E_CISC_MN,"Enterprises applying ICT security measures, by type of measure and NACE Rev. 2.1 activity",ok,sdmx,7,107,0,"",2026-12-19
+ISOC_E_CISC_MS,"Enterprises applying ICT security measures, by type of measure and size class",ok,sdmx,7,65,0,"",2026-12-19
+ISOC_E_CON_ACCN,"Employees with access to the internet for business purposes, by NACE Rev. 2.1 activity",ok,sdmx,6,93,0,"",2026-12-19
+ISOC_E_CON_ACCS,"Employees with access to the internet for business purposes, by size class",ok,sdmx,6,51,0,"",2026-12-19
+ISOC_E_CON_ACEN,"Enterprises with persons employed having access to the internet, by NACE Rev. 2.1 activity",ok,sdmx,7,97,0,"",2026-12-19
+ISOC_E_CON_ACES,"Enterprises with persons employed having access to the internet, by size class",ok,sdmx,7,55,0,"",2026-12-19
+ISOC_E_CON_FXN,"Enterprises with fixed broadband internet connection, by NACE Rev. 2.1 activity",ok,sdmx,7,95,0,"",2026-12-19
+ISOC_E_CON_FXS,"Enterprises with fixed broadband internet connection, by size class",ok,sdmx,7,53,0,"",2026-12-19
+ISOC_E_CON_SDN,"Enterprises with fixed internet connection, by internet speed and NACE Rev. 2.1 activity",ok,sdmx,7,102,0,"",2026-12-19
+ISOC_E_CON_SDS,"Enterprises with fixed internet connection, by internet speed and size class",ok,sdmx,7,60,0,"",2026-12-19
 ISOC_E_CVD,Covid-19 Impact on ICT usage by size class of enterprise,ok,sdmx,7,59,0,"",2026-07-29
 ISOC_E_CVDN2,Covid-19 Impact on ICT usage by NACE Rev. 2 activity,ok,sdmx,7,101,0,"",2026-07-29
 ISOC_E_DII,Digital Intensity by size class of enterprise,ok,sdmx,7,82,0,"",2026-07-29
+ISOC_E_DIILN,Enterprises by digital intensity index level and NACE Rev. 2.1 activity,ok,sdmx,8,99,0,"",2026-12-19
+ISOC_E_DIILS,Enterprises by digital intensity index level and size class,ok,sdmx,8,57,0,"",2026-12-19
 ISOC_E_DIIN2,Digital Intensity by NACE Rev. 2 activity,ok,sdmx,7,122,0,"",2026-07-29
+ISOC_E_DS_PFN,"Enterprises performing data analytics, by performer category and NACE Rev. 2.1 activity",ok,sdmx,7,94,0,"",2026-12-19
+ISOC_E_DS_PFS,"Enterprises performing data analytics, by performer category and size class",ok,sdmx,7,52,0,"",2026-12-19
+ISOC_E_DS_SRN,"Enterprises performing data analytics, by source and NACE Rev. 2.1 activity",ok,sdmx,7,103,0,"",2026-12-19
+ISOC_E_DS_SRS,"Enterprises performing data analytics, by source and size class",ok,sdmx,7,61,0,"",2026-12-19
+ISOC_E_DS_TDN,"Enterprises engaging in data trading, by type of data trading and NACE Rev. 2.1 activity",ok,sdmx,7,79,0,"",2026-12-19
+ISOC_E_DS_TDS,"Enterprises engaging in data trading, by type of data trading and size class",ok,sdmx,7,37,0,"",2026-12-19
+ISOC_E_DS_USEN,"Enterprises using business software and data sharing, by NACE Rev. 2.1 activity",ok,sdmx,7,99,0,"",2026-12-19
+ISOC_E_DS_USES,"Enterprises using business software and data sharing, by size class",ok,sdmx,7,57,0,"",2026-12-19
+ISOC_E_ECBN,"Enterprises with barriers for web sales, by type of barrier and NACE Rev. 2.1 activity",ok,sdmx,7,67,0,"",2026-12-19
+ISOC_E_ECBS,"Enterprises with barriers for web sales, by type of barrier and size class",ok,sdmx,7,56,0,"",2026-12-19
+ISOC_E_ECCN,"Enterprises with web sales, by customer and NACE Rev. 2.1 activity",ok,sdmx,7,96,0,"",2026-12-19
+ISOC_E_ECCS,"Enterprises with web sales, by customer and size class",ok,sdmx,7,54,0,"",2026-12-19
+ISOC_E_ECIN,"Enterprises sending invoices, by type of invoices and NACE Rev. 2.1 activity",ok,sdmx,7,93,0,"",2026-12-19
+ISOC_E_ECIS,"Enterprises sending invoices, by type of invoices and size class",ok,sdmx,7,51,0,"",2026-12-19
+ISOC_E_ECISHN,"Enterprises sending e-invoices, by share of e-invoices and NACE Rev. 2.1 activity",ok,sdmx,7,77,0,"",2026-12-19
+ISOC_E_ECISHS,"Enterprises sending e-invoices, by share of e-invoices and size class",ok,sdmx,7,35,0,"",2026-12-19
+ISOC_E_ECLCN,"Enterprises with web sales, by location of customer and NACE Rev. 2.1 activity",ok,sdmx,7,64,0,"",2026-12-19
+ISOC_E_ECLCS,"Enterprises with web sales, by location of customer and size class",ok,sdmx,7,53,0,"",2026-12-19
+ISOC_E_ECSCN,"Enterprises with web sales, by sales channel and NACE Rev. 2.1 activity",ok,sdmx,7,99,0,"",2026-12-19
+ISOC_E_ECSCS,"Enterprises with web sales, by sales channel and size class",ok,sdmx,7,57,0,"",2026-12-19
+ISOC_E_ECSN,"Enterprises with e-commerce sales, by type of sales and NACE Rev. 2.1 activity",ok,sdmx,7,101,0,"",2026-12-19
+ISOC_E_ECSS,"Enterprises with e-commerce sales, by type of sales and size class",ok,sdmx,7,59,0,"",2026-12-19
+ISOC_E_ECTCN,"Turnover from web sales, by customer and NACE Rev. 2.1 activity",ok,sdmx,7,96,0,"",2026-12-19
+ISOC_E_ECTCS,"Turnover from web sales, by customer and size class",ok,sdmx,7,54,0,"",2026-12-19
+ISOC_E_ECTLCN,"Turnover from web sales, by location of customer and NACE Rev. 2.1 activity",ok,sdmx,7,63,0,"",2026-12-19
+ISOC_E_ECTLCS,"Turnover from web sales, by location of customer and size class",ok,sdmx,7,52,0,"",2026-12-19
+ISOC_E_ECTSCN,"Turnover from web sales, by sales channel and NACE Rev. 2.1 activity",ok,sdmx,7,97,0,"",2026-12-19
+ISOC_E_ECTSCS,"Turnover from web sales, by sales channel and size class",ok,sdmx,7,55,0,"",2026-12-19
+ISOC_E_ECTSN,"Turnover from e-commerce sales, by type of sales and NACE Rev. 2.1 activity",ok,sdmx,7,97,0,"",2026-12-19
+ISOC_E_ECTSS,"Turnover from e-commerce sales, by type of sales and size class",ok,sdmx,7,55,0,"",2026-12-19
 ISOC_E_ENVN2,ICT and environment by NACE Rev. 2 activity,ok,sdmx,7,103,0,"",2026-07-29
 ISOC_E_ENVS,ICT and environment by size class of enterprise,ok,sdmx,7,61,0,"",2026-07-29
+ISOC_E_ENV_PN,"Enterprises using ICT systems for environmental reasons, by purpose and NACE Rev. 2.1 activity",ok,sdmx,7,63,0,"",2026-12-19
+ISOC_E_ENV_PS,"Enterprises using ICT systems for environmental purposes, by purpose and size class",ok,sdmx,7,52,0,"",2026-12-19
+ISOC_E_ENV_WMN,Enterprises by waste management of ICT equipment and by NACE Rev. 2.1 activity,ok,sdmx,7,60,0,"",2026-12-19
+ISOC_E_ENV_WMS,Enterprises by waste management of ICT equipment and by size class,ok,sdmx,7,49,0,"",2026-12-19
+ISOC_E_INP_ADN,"Enterprises paying to advertise on the internet, by type of advertising and NACE Rev. 2.1 activity",ok,sdmx,7,85,0,"",2026-12-19
+ISOC_E_INP_ADS,"Enterprises paying to advertise on the internet, by type of advertising and size class",ok,sdmx,7,43,0,"",2026-12-19
+ISOC_E_INP_DPN,"Enterprises with digital presence on the internet, by type and NACE Rev. 2.1 activity",ok,sdmx,7,95,0,"",2026-12-19
+ISOC_E_INP_DPS,"Enterprises with digital presence on the internet, by type and size class",ok,sdmx,7,53,0,"",2026-12-19
+ISOC_E_INP_WFN,Enterprises by website functionality and NACE Rev. 2.1 activity,ok,sdmx,7,73,0,"",2026-12-19
+ISOC_E_INP_WFS,Enterprises by website functionality and size class,ok,sdmx,7,62,0,"",2026-12-19
+ISOC_E_MTN,"Enterprises using multiple technologies, by type of technologies and NACE Rev. 2.1 activity",ok,sdmx,7,105,0,"",2026-12-19
+ISOC_E_MTS,"Enterprises using multiple technologies, by type of technologies and size class",ok,sdmx,7,63,0,"",2026-12-19
+ISOC_E_SP_DEVN,"Enterprises providing ICT skills development training, by personnel category and NACE Rev. 2.1 activity",ok,sdmx,7,93,0,"",2026-12-19
+ISOC_E_SP_DEVS,"Enterprises providing ICT skills development training, by personnel category and size class",ok,sdmx,7,51,0,"",2026-12-19
+ISOC_E_SP_DIFN,"Enterprises with difficulties recruiting ICT specialists, by barrier and NACE Rev. 2.1 activity",ok,sdmx,7,86,0,"",2026-12-19
+ISOC_E_SP_DIFS,"Enterprises with difficulties recruiting ICT specialists, by barrier and size class",ok,sdmx,7,44,0,"",2026-12-19
+ISOC_E_SP_EMPN,"Enterprises employing ICT specialists, by NACE Rev. 2.1 activity",ok,sdmx,7,98,0,"",2026-12-19
+ISOC_E_SP_EMPS,"Enterprises employing ICT specialists, by size class",ok,sdmx,7,56,0,"",2026-12-19
+ISOC_E_SP_PFN,Enterprises by category of ICT functions performer and NACE Rev. 2.1 activity,ok,sdmx,7,93,0,"",2026-12-19
+ISOC_E_SP_PFS,Enterprises by category of ICT functions performer and size class,ok,sdmx,7,51,0,"",2026-12-19
+ISOC_E_SP_RCN,"Enterprises recruiting ICT specialists, by NACE Rev. 2.1 activity",ok,sdmx,7,94,0,"",2026-12-19
+ISOC_E_SP_RCS,"Enterprises recruiting ICT specialists, by size class",ok,sdmx,7,52,0,"",2026-12-19
 ISOC_IC_BIPER2,R&D personnel in ICT sector as % of total R&D personnel by NACE Rev. 2 activity,ok,sdmx,5,74,0,"",2026-07-29
 ISOC_IIOT_BX,Internet of Things - barriers to use,ok,sdmx,6,187,0,"",2026-07-29
 ISOC_IIOT_USE,Internet of Things - use,ok,sdmx,6,184,0,"",2026-07-29
@@ -4696,6 +4803,16 @@ ISOC_R_EB_ICSN2,"Integration with customers/suppliers, supply chain management b
 ISOC_R_EB_IIPN2,Integration of internal processes by NACE Rev. 2 activity and NUTS 2 region,ok,sdmx,7,202,0,"",2026-07-29
 ISOC_R_EC_ESELN2,E-commerce sales of enterprises by NACE Rev. 2 activity and NUTS 2 region,ok,sdmx,7,200,0,"",2026-07-29
 ISOC_R_EC_EVALN2,Value of e-commerce sales by NACE Rev. 2 activity and NUTS 2 region,ok,sdmx,7,197,0,"",2026-07-29
+ISOC_R_E_AITN,"Enterprises using AI technologies, by type of AI technology, NACE Rev. 2.1 activity and NUTS 2 region",ok,sdmx,7,198,0,"",2026-12-19
+ISOC_R_E_CCPN,"Enterprises using paid cloud computing services, by NACE Rev. 2.1 activity and NUTS 2 region",ok,sdmx,7,187,0,"",2026-12-19
+ISOC_R_E_CON_ACCN,"Employees with access to the internet for business purposes, by NACE Rev. 2.1 activity and NUTS 2 region",ok,sdmx,6,185,0,"",2026-12-19
+ISOC_R_E_CON_ACEN,"Enterprises with persons employed having access to the internet, by NACE Rev. 2.1 activity and NUTS 2 region",ok,sdmx,7,189,0,"",2026-12-19
+ISOC_R_E_CON_FXN,"Enterprises with fixed broadband internet connection, by NACE Rev. 2.1 activity and NUTS 2 region",ok,sdmx,7,187,0,"",2026-12-19
+ISOC_R_E_CON_SDN,"Enterprises with fixed internet connection, by internet speed, NACE Rev. 2.1 activity and NUTS 2 region",ok,sdmx,7,194,0,"",2026-12-19
+ISOC_R_E_DS_PFN,"Enterprises performing data analytics, by performer category, NACE Rev. 2.1 activity and NUTS 2 region",ok,sdmx,7,189,0,"",2026-12-19
+ISOC_R_E_DS_USEN,"Enterprises using business software and data sharing, by NACE Rev. 2.1 activity and NUTS 2 region",ok,sdmx,7,190,0,"",2026-12-19
+ISOC_R_E_ECSN,"Enterprises with web sales by type of sales, NACE Rev. 2.1 activity and NUTS 2 region",ok,sdmx,7,188,0,"",2026-12-19
+ISOC_R_E_ECTSN,"Turnover from web sales, by type of sales, NACE Rev. 2.1 activity and NUTS 2 region",ok,sdmx,7,187,0,"",2026-12-19
 ISOC_R_GOV_I,Individuals who used the internet for interaction with public authorities,ok,sdmx,5,413,0,"",2026-07-29
 ISOC_R_IACC_H,Households with access to the internet at home,ok,sdmx,4,413,0,"",2026-07-29
 ISOC_R_IUMD_I,Individuals who accessed the internet away from home or work (2012-2019),ok,sdmx,4,368,0,"",2026-07-29
