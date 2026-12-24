@@ -41,7 +41,7 @@ This asymmetry matters for any comparison between the two, and is easy to miss:
 | `df_id` | yes | yes |
 | `df_description` (the SDMX `Name`) | yes | yes |
 | `cat_context` (category names) | yes, without the scheme | yes, with the scheme |
-| `parent_title` (ISTAT parent dataflow) | **no**, display only | **no** |
+| `parent_title` (ISTAT parent dataflow) | yes | **no** |
 | `df_prose` (harvested reference metadata) | **no** | **yes** |
 | `df_keywords` (`LAYOUT_DATAFLOW_KEYWORDS`) | **no** | **yes** |
 | `df_notes` (`DATAFLOW_NOTES`) | **no** | **yes** |
@@ -71,6 +71,22 @@ Implemented instead: match against the category names from the local category ca
 The remainder left by #52, measured on the ISTAT catalogue cached on 2026-12-08 (5,066 dataflows). Rows sharing both title and primary category: 688, in 254 groups. With the parent title shown: 216, in 104 groups. Of the 156 groups it separates, 72 differ only by period or regulation and 84 by subject, across 55 parents, so a fix limited to a few families would miss most of them.
 
 The parent title is shown, not searched: results, order and scores do not change. It is skipped when the title or the category already contains it.
+
+### 2026-12-24 - parent title, searched too
+
+Keyword path only, same catalogue, before and after adding the parent title to the matched text:
+
+| test | before | after |
+|---|---|---|
+| ISTAT gold set, 54 queries, MRR | 0.165 | 0.166 |
+| ISTAT gold set, S@10 | 25.9% | 25.9% |
+| 484 ambiguous dataflows, title + 2 parent words, S@10 | 62.4% | 99.4% |
+| 13 real ISTAT searches, total results | 2,074 | 2,420 |
+
+- No gold query got worse. The gold set does not show a gain either: it holds few leaf-titled dataflows.
+- The ambiguous test is an upper bound, since its queries are built from the parent title.
+- The first result did not change in any of the 13 real searches. Broad ones get longer: `popolazione residente` goes from 93 to 200.
+- `matrimoni veneto` goes from 89 loose matches to the one dataflow that has both words. Results matching only one of the words are no longer listed, because the fallback to any word runs only when no dataflow has them all.
 
 ### 2026-08-10 — keyword vs semantic retrieval
 

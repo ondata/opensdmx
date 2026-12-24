@@ -68,13 +68,30 @@ def test_only_istat_declares_the_separator(monkeypatch):
     assert discovery._with_parent_title(CATALOG) is CATALOG
 
 
-def test_parent_is_not_searched(monkeypatch):
-    monkeypatch.setattr(discovery, "get_provider", lambda: PROVIDERS["istat"])
+def _search(monkeypatch, keyword, provider="istat"):
+    monkeypatch.setattr(discovery, "get_provider", lambda: PROVIDERS[provider])
     monkeypatch.setattr(discovery, "all_available", lambda: CATALOG)
     monkeypatch.setattr(discovery, "_with_category_context", lambda df: df)
-    assert set(opensdmx.search_dataset("ricostruita")["df_id"]) == {"164_164", "164_305"}
-    veneto = opensdmx.search_dataset("veneto")
-    assert len(veneto) == 4 and veneto["parent_title"].drop_nulls().len() == 2
+    return opensdmx.search_dataset(keyword)["df_id"].to_list()
+
+
+def test_leaf_title_is_found_through_its_parent(monkeypatch):
+    # every word must match somewhere: only the child has both
+    assert _search(monkeypatch, "ricostruita veneto 2002") == ["164_164_DF_POP_9"]
+
+
+def test_own_title_ranks_above_parent_match(monkeypatch):
+    found = _search(monkeypatch, "ricostruita")
+    assert set(found[:2]) == {"164_164", "164_305"}
+    assert set(found[2:]) == {"164_164_DF_POP_9", "164_305_DF_POP_8"}
+
+
+def test_parent_is_not_searched_when_not_declared(monkeypatch):
+    assert set(_search(monkeypatch, "ricostruita", "unicef")) == {"164_164", "164_305"}
+
+
+def test_punctuation_only_keyword_reads_the_parent_too(monkeypatch):
+    assert "164_164_DF_POP_9" in _search(monkeypatch, "-")
 
 
 @pytest.mark.parametrize("declared", [True, False])
