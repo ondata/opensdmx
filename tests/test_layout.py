@@ -1,6 +1,7 @@
 """Table layout shown when sibling tables would print the same line (#139)."""
 
 import json
+import re
 
 import polars as pl
 import pytest
@@ -100,7 +101,9 @@ def test_search_help_describes_every_json_field(monkeypatch, semantic):
         fields = json.loads(out.stdout)[0]
     else:
         fields = json.loads(_run(monkeypatch, "-o", "json"))[0]
-    help_text = runner.invoke(app, ["search", "--help"], env={"COLUMNS": "120", "NO_COLOR": "1"}).stdout
+    raw_help = runner.invoke(app, ["search", "--help"], env={"COLUMNS": "120"}).stdout
+    # Typer forces colour codes on GitHub Actions.
+    help_text = re.sub(r"\x1b\[[0-9;]*m", "", raw_help)
     described = {line.split()[0] for line in help_text.splitlines() if line.split()}
     assert set(fields) <= described
     for mark in ("[updated 2024]", "[by DIMENSION]", "[file-only]"):
