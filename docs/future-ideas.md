@@ -103,9 +103,9 @@ When enriching a dataset with DSD labels, also return parent code labels (and gr
 
 **Coverage note:** the `sdmx-explorer` skill already addresses this for AI-orchestrated use: it explicitly instructs never to use `opensdmx values` to validate filter codes and routes all constraint checks through `opensdmx constraints`. The remaining gap is purely UX for human users running `values` directly from the terminal.
 
-**13. Custom HTTP headers for authenticated providers** *(medium priority, low effort)*
+**13. Custom HTTP headers for authenticated providers** *(implemented: `--header` in the CLI, `set_extra_headers()` in Python; still missing: a TÜİK API Key `auth` type)*
 
-Some providers (e.g. ABS Australia) require API key in the HTTP header, not the query string. rsdmx #162. opensdmx has no mechanism for this. A `--header "X-Api-Key: ..."` flag or a per-provider `headers:` key in `providers.yaml` would cover the gap.
+Some providers (e.g. ABS Australia) require API key in the HTTP header, not the query string. rsdmx #162. Covered by `--header "X-Api-Key: ..."` (repeatable) and `set_extra_headers()`. These headers go to every provider used in the process: scoping them to one provider is deferred until a consumer needs it (Decision D2 in `docs/design-provider-context.md`).
 
 *TÜİK Data Portal API Key (2026-11-19):* the `auth` field supports only OAuth2 client credentials (TÜİK section 4.3.2, id and secret sent by email). Users with a Turkish mobile number get an API Key from the portal instead, exchanged with `grant_type=password`, `client_id=nsi-ws-consumer`, `api_key=<key>` (section 4.3.1). A second `auth` type (e.g. `oauth2_api_key` with an `api_key_env`) would cover them; it needs a real key to test.
 
