@@ -1,5 +1,13 @@
 # LOG
 
+## 2026-12-24 - v0.36.0 - release: ISTAT parent titles shown and searched
+
+Minor release. Ships what landed on `main` after v0.35.0 (entries below):
+
+- **ISTAT titles you can tell apart** (#58, #137): `search` prints `parent › category › title`, `info` prints a `Parent:` line, JSON and CSV gain `parent`.
+- **Topic plus leaf title works** (#138): `search "matrimoni veneto" -p istat` lists `Matrimoni › Regioni e comuni › Veneto` first. ISTAT result lists get longer.
+- **CSV note**: `search -o csv` has a new `parent` column between `category` and `file_only`, for every provider. Scripts that read columns by position need updating.
+
 ## 2026-12-24 - feat: keyword search matches the ISTAT parent title
 
 - `search "matrimoni veneto" -p istat` lists first the dataflow titled just `Veneto` under `Matrimoni`; before, it was about 16th of 89, tied with six rows with the same title.
