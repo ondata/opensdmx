@@ -52,6 +52,7 @@
     "hub_node_id": "1",
     "hub_dataset_agency": "IT1",
     "hub_timeout": 15.0,
+    "parent_id_separator": "_DF_",
     "annotations": {
       "keywords": { "type": "LAYOUT_DATAFLOW_KEYWORDS", "value": "text" },
       "metadata_url": { "type": "METADATA_URL", "value": "text" },

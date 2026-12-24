@@ -491,6 +491,59 @@ def _with_category_context(datasets: pl.DataFrame) -> pl.DataFrame:
     )
 
 
+def _with_parent_title(datasets: pl.DataFrame) -> pl.DataFrame:
+    """Attach `parent_title`: the title of the dataflow each one derives from.
+
+    ISTAT ids read `{parent}_DF_{dsd}_{n}`, and the parent title often carries
+    what neither the title nor the category says, such as the years covered.
+    For display only: it is not searched.
+
+    Runs only for providers declaring ``parent_id_separator``; the id shape alone
+    proves nothing (UNICEF has `CME_DF_2021_WQ` and no `CME`). Null when the
+    parent is not in the catalogue, or when the title or the primary category
+    already contains its title, ignoring case, punctuation and spacing.
+    """
+    separator = get_provider().get("parent_id_separator")
+    if not separator:
+        return datasets
+
+    def words(column: str) -> pl.Expr:
+        # Padded, so that containment only matches whole words.
+        text = pl.col(column).fill_null("").str.to_lowercase()
+        return pl.lit(" ") + text.str.replace_all(r"[\W_]+", " ").str.strip_chars() + pl.lit(" ")
+
+    parents = datasets.select(
+        pl.col("df_id").alias("_parent_id"),
+        pl.col("df_description").str.strip_chars().alias("parent_title"),
+    )
+    joined = datasets.with_columns(
+        pl.when(pl.col("df_id").str.contains(separator, literal=True))
+        .then(pl.col("df_id").str.split(separator).list.first())
+        .alias("_parent_id")
+    ).join(parents, on="_parent_id", how="left", maintain_order="left")
+    redundant = pl.lit(False)
+    for column in ("df_description", "cat_primary"):
+        if column in joined.columns:
+            redundant = redundant | words(column).str.contains(words("parent_title"), literal=True)
+    return joined.with_columns(
+        pl.when(~redundant).then(pl.col("parent_title")).alias("parent_title")
+    ).drop("_parent_id")
+
+
+def cached_parent_title(df_id: str) -> str:
+    """The `parent_title` of one dataflow, or '' when there is none.
+
+    Reads the local cache only, like the category shown next to it.
+    """
+    if not get_provider().get("parent_id_separator"):
+        return ""
+    cached = _load_cached_dataflows()
+    if cached is None:
+        return ""
+    row = _with_parent_title(_with_category_context(cached)).filter(pl.col("df_id") == df_id)
+    return "" if row.is_empty() else (row["parent_title"][0] or "")
+
+
 def _token_match_expr(token: str, columns: list[str] | None = None) -> pl.Expr:
     """True where a token appears in any of the given columns (case-insensitive).
 
@@ -524,12 +577,13 @@ def search_dataset(keyword: str) -> pl.DataFrame:
     Returns columns: df_id, version, df_description, df_structure_id, score —
     plus cat_context and cat_primary when the category cache exists. Those two
     are conditional: callers must use `.get()` or check `df.columns` rather than
-    assume them. `score` is a float on the BM25 scale, not comparable across
+    assume them. The same goes for parent_title (see :func:`_with_parent_title`),
+    present for providers that declare ``parent_id_separator``. `score` is a float on the BM25 scale, not comparable across
     queries.
     """
     from . import ranking
 
-    datasets = _with_category_context(all_available())
+    datasets = _with_parent_title(_with_category_context(all_available()))
     columns = [*_SEARCH_COLUMNS, "cat_context"] if "cat_context" in datasets.columns else None
 
     if not ranking.tokenize(keyword):

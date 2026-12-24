@@ -41,6 +41,7 @@ This asymmetry matters for any comparison between the two, and is easy to miss:
 | `df_id` | yes | yes |
 | `df_description` (the SDMX `Name`) | yes | yes |
 | `cat_context` (category names) | yes, without the scheme | yes, with the scheme |
+| `parent_title` (ISTAT parent dataflow) | **no**, display only | **no** |
 | `df_prose` (harvested reference metadata) | **no** | **yes** |
 | `df_keywords` (`LAYOUT_DATAFLOW_KEYWORDS`) | **no** | **yes** |
 | `df_notes` (`DATAFLOW_NOTES`) | **no** | **yes** |
@@ -64,6 +65,12 @@ The project's rule on search is to measure before implementing. Twice now, that 
 The proposal was to derive a parent title from the ISTAT id pattern `{parent}_DF_{dsd}_{n}` and add it to the searchable text. Measured first: on the 3,460 ISTAT dataflows having both a parent and a category, the parent title **is** the category name in 51% of cases and is contained in it in a further 4%. An ISTAT-specific id parser would have rebuilt data the catalogue already carries.
 
 Implemented instead: match against the category names from the local category cache (populated by `opensdmx tree`), which is provider-neutral. The 45% where the parent says something genuinely different — typically the vintage — remains uncovered.
+
+### 2026-12-24 - parent title, display only (issue #58)
+
+The remainder left by #52, measured on the ISTAT catalogue cached on 2026-12-08 (5,066 dataflows). Rows sharing both title and primary category: 688, in 254 groups. With the parent title shown: 216, in 104 groups. Of the 156 groups it separates, 72 differ only by period or regulation and 84 by subject, across 55 parents, so a fix limited to a few families would miss most of them.
+
+The parent title is shown, not searched: results, order and scores do not change. It is skipped when the title or the category already contains it.
 
 ### 2026-08-10 — keyword vs semantic retrieval
 

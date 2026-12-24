@@ -280,6 +280,7 @@ Quirks, measured on 2026-11-18:
 | `dataflow_params` | dict | `{}` | Extra query parameters appended to `dataflow/{agency_id}` requests |
 | `dataflow_metadata_annotation` | string | absent | Annotation type (`AnnotationType`) whose `AnnotationURL` is the explanatory-metadata page of a dataflow. `info` fetches that one dataflow at `detail=full` to read it, because a catalogue fetched at `detail=allstubs` carries no annotations; a provider that does not declare it is never fetched for this |
 | `catalog_hidden_id_pattern` | string | absent | Regex on `df_id`: matching catalog entries are hidden from search, tree and counts, but still resolve when the id is given explicitly |
+| `parent_id_separator` | string | absent | Separator between a parent dataflow id and the rest of a child id (ISTAT: `_DF_`). When declared, `search` and `info` show the parent title if the parent is in the catalogue and neither the title nor the category already contains it. The id shape alone is not evidence: UNICEF has `CME_DF_2021_WQ` and no `CME` |
 | `constraint_endpoint` | string | `"availableconstraint"` | Endpoint for fetching available values (`availableconstraint` or `contentconstraint`) |
 | `constraint_bulk_supported` | boolean | `false` | Whether a provider supports catalog-level bulk content constraints |
 | `constraint_params` | dict | absent | Extra query parameters appended to constraint requests |

@@ -8,6 +8,10 @@ The vocabulary of opensdmx: a command-line client that discovers and retrieves s
 A dataset published by a **Provider** and identified by an id, whose observations are normally retrieved through the SDMX data endpoint.
 _Avoid_: table, cube
 
+**Parent dataflow**:
+The **Dataflow** another one derives from, read from its id where the **Provider** declares how (ISTAT: `{parent}_DF_{dsd}_{n}`). Its title tells apart dataflows with the same title and category.
+_Avoid_: container, root dataflow
+
 **File-only dataflow**:
 A **Dataflow** that its **Provider** declares as having no data behind the SDMX data endpoint; its data are published only as **Attached files**. Having an **Attached file** does not by itself make a dataflow file-only.
 _Avoid_: bulk dataflow, ONLY_FILE dataflow
