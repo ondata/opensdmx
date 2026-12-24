@@ -302,3 +302,15 @@ Rows are the union of dimension/code pairs, with one boolean column per dataflow
 
 - Actual constraints vs allowed codelists kept distinct: `constraints` vs `values`.
 - `UNIT_MULT` not applied automatically, free dimensions and series gaps before computing changes: covered as analysis guidance in the sdmx-explorer skill.
+
+## ISTAT Hub Coverage Metadata (2026-11-29)
+
+Found while exploring ISTAT gender-violence dataflows (`--scheme ZZ_FOCUS --category GENDER_VIOL`). The hub bulk endpoint `databrowserhub/api/core/nodes/1/datasets/{id}/columns/partial/values` returns two things opensdmx currently drops: `obsCount` (number of observations) and a `TIME_PERIOD` criterion with declared start and end periods. `hub.py` skips `TIME_PERIOD` and ignores `obsCount`; neither `constraints` nor `info` shows them (only `ai.py` derives a time range, from constraints). As a result, an exploration session fell back to `curl` on the hub to read them.
+
+**1. Show declared time range and observation count in `constraints` (or `info`)** *(medium priority, low effort)*
+One extra line per dataflow, e.g. `Period (declared by hub): 2007 – 2024 · 85,592 obs`. No extra HTTP call: it is in the same bulk response already fetched for ISTAT.
+
+**Caveat — declared is not real.** On 2026-11-29 the hub declared 2007–2024 for `73_230_DF_DCCV_AUTVITTPS_7`, but the data (`opensdmx get` with crime filters) only had values for 2022–2024; in `73_230_DF_DCCV_AUTVITTPS_8` the codes `CP572`/`CP612BIS`/`CP612TER` only have data from 2022 on. The range is per dataflow, not per code. Label it as declared, and point to `get --first-n 1` / `--last-n 1` for the real bounds. Same family of caveat as `REF_AREA`, where the hub may return the full codelist (see `docs/istat/hub-api.md`).
+
+**2. Optional `--real-period` check** *(low priority)*
+A cheap `firstNObservations=1` + `lastNObservations=1` pair on a minimal key, to report the actual first and last period with data. Costs two rate-limited SDMX calls, so opt-in only.
