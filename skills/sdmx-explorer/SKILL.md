@@ -340,6 +340,12 @@ Search for dataflows:
 ISTAT it also matches the title of the **parent dataflow**, so a topic plus a leaf
 title works: `matrimoni veneto` lists `Matrimoni › Regioni e comuni › Veneto` first.
 
+`[updated YYYY]` after a title means another result has the same title and was
+last updated in a different year: usually an old and a new edition of the same
+survey. Prefer the most recent, then check the period actually covered with
+`get --first-n 1` / `--last-n 1`: the year is the update, not the coverage.
+`search -o json` carries it as `last_update`.
+
 The category name matters on ISTAT, where many titles are leaf labels that mean
 nothing alone — `Sesso`, `Età`, `Lazio`, and 1,622 dataflows sharing a title
 with at least one other. Searching `disoccupati mensili` returns the dataflows

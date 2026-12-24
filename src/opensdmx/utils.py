@@ -1,7 +1,9 @@
 """XML parsing helpers and URL key builder."""
 
 import os
+import re
 import traceback
+from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
 from lxml import etree
@@ -143,6 +145,39 @@ def compose_title(description: str | None, category: str | None = None) -> str:
     if title.casefold().startswith(context.casefold()):
         return title
     return f"{context}{TITLE_SEPARATOR}{title}"
+
+
+def last_update_date(raw: str | None) -> str:
+    """A catalogue `df_last_update` as YYYY-MM-DD, or '' when absent or unreadable.
+
+    ISTAT writes it either as ISO 8601 or as `MM/dd/yyyy HH:MM:SS`.
+    """
+    text = (raw or "")[:10]
+    for pattern in ("%Y-%m-%d", "%m/%d/%Y"):
+        try:
+            return datetime.strptime(text, pattern).date().isoformat()
+        except ValueError:
+            continue
+    return ""
+
+
+def years_telling_apart(rows: list[tuple[str, str, str]]) -> dict[str, str]:
+    """`{id: year}` for the rows whose title another row repeats with another year.
+
+    `rows` holds (id, printed title, YYYY-MM-DD or ''). Titles are compared
+    ignoring case, punctuation and spacing, as a reader would.
+    """
+    groups: dict[str, dict[str, str]] = {}
+    for row_id, title, date in rows:
+        key = " ".join(re.findall(r"\w+", title.casefold()))
+        groups.setdefault(key, {})[row_id] = date[:4]
+    return {
+        row_id: year
+        for years in groups.values()
+        if len(set(years.values())) > 1
+        for row_id, year in years.items()
+        if year
+    }
 
 
 def _get_code_label(codelist_id: str | None, code_value: str, agency: str | None = None) -> str:
