@@ -481,9 +481,9 @@ def search(
 ) -> None:
     """Search datasets by keyword in the local cache (or semantically with --semantic).
 
-    Matches the dataset title, ID and category name. Results come from the local
-    cache — fast, no network call. Default provider: eurostat. Use --provider to
-    switch.
+    Matches the dataset title, ID and category name, plus the parent dataflow
+    title on ISTAT. Results come from the local cache — fast, no network call.
+    Default provider: eurostat. Use --provider to switch.
 
     With --semantic only --n and --grep apply; --category, --page and --all
     belong to the keyword path and are rejected.

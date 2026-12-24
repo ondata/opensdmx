@@ -41,7 +41,7 @@ This asymmetry matters for any comparison between the two, and is easy to miss:
 | `df_id` | yes | yes |
 | `df_description` (the SDMX `Name`) | yes | yes |
 | `cat_context` (category names) | yes, without the scheme | yes, with the scheme |
-| `parent_title` (ISTAT parent dataflow) | **no**, display only | **no** |
+| `parent_title` (ISTAT parent dataflow) | yes | **no** |
 | `df_prose` (harvested reference metadata) | **no** | **yes** |
 | `df_keywords` (`LAYOUT_DATAFLOW_KEYWORDS`) | **no** | **yes** |
 | `df_notes` (`DATAFLOW_NOTES`) | **no** | **yes** |
@@ -71,6 +71,21 @@ Implemented instead: match against the category names from the local category ca
 The remainder left by #52, measured on the ISTAT catalogue cached on 2026-12-08 (5,066 dataflows). Rows sharing both title and primary category: 688, in 254 groups. With the parent title shown: 216, in 104 groups. Of the 156 groups it separates, 72 differ only by period or regulation and 84 by subject, across 55 parents, so a fix limited to a few families would miss most of them.
 
 The parent title is shown, not searched: results, order and scores do not change. It is skipped when the title or the category already contains it.
+
+### 2026-12-24 - parent title, searched too
+
+Keyword path only, same catalogue, before and after adding the parent title to the matched text:
+
+| test | before | after |
+|---|---|---|
+| ISTAT gold set, 54 queries, MRR | 0.165 | 0.166 |
+| ISTAT gold set, S@10 | 25.9% | 25.9% |
+| 271 queries: the gold set plus its Italian 2-3 word combinations, right answer in the top 10 | 103 | 103 |
+| 484 ambiguous dataflows, title + 2 parent words, S@10 | 62.4% | 98.8% |
+
+- The ambiguous test is an upper bound, since its queries are built from the parent title. The gold set shows no gain: it holds few leaf-titled dataflows.
+- **The parent does not switch the any-word fallback off.** A first version did, and `cittadini stranieri residenti` lost its right answer (rank 2, then absent): two unrelated dataflows matched every word only because their parent is called "Stranieri residenti e condizioni di vita". Now, when every word matches only with the help of the parent title, partial matches stay in the list and BM25 orders them. No right answer disappears in the 271 queries.
+- The cost is longer lists: `popolazione residente` goes from 93 to 200, `matrimoni veneto` from 89 to 109, with the right dataflow now first.
 
 ### 2026-08-10 — keyword vs semantic retrieval
 

@@ -1,5 +1,12 @@
 # LOG
 
+## 2026-12-24 - feat: keyword search matches the ISTAT parent title
+
+- `search "matrimoni veneto" -p istat` lists first the dataflow titled just `Veneto` under `Matrimoni`; before, it was about 16th of 89, tied with six rows with the same title.
+- Measured (`docs/search.md`): gold set unchanged, 484 ambiguous dataflows from 62% to 99% in the top 10 (upper bound), longer lists.
+- When all the words match only thanks to the parent title, partial matches are kept: without this, `cittadini stranieri residenti` lost its right answer.
+- ISTAT only, through `parent_id_separator`. Other providers, `--grep` and `--semantic` unchanged. Replaces the "display only" choice in the entry below.
+
 ## 2026-12-24 - feat: ISTAT parent title in `search` and `info` (#58)
 
 - 688 ISTAT dataflows share both title and category with another one (e.g. seven `Regioni e comuni › Veneto`). Showing the parent dataflow's title leaves 216 (catalogue cached on 2026-12-08).

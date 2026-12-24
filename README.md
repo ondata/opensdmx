@@ -367,7 +367,7 @@ All commands accept `--provider` (`-p`) to select the provider; the ones that re
 
 | Command | Description |
 |---|---|
-| `opensdmx search <keyword> [--n N] [--grep pattern] [-p provider]` | Keyword search in dataset titles, IDs and category names (default: 50 results per page); optionally filter by regex |
+| `opensdmx search <keyword> [--n N] [--grep pattern] [-p provider]` | Keyword search in dataset titles, IDs and category names, plus parent dataflow titles on ISTAT (default: 50 results per page); optionally filter by regex |
 | `opensdmx search --semantic <query> [--n N] [--grep pattern]` | Semantic search (requires a running Ollama and `opensdmx embed`). Only `--n` and `--grep` apply; `--category`, `--page` and `--all` are rejected |
 | `opensdmx embed [-p provider]` | Build semantic embeddings cache via Ollama |
 | `opensdmx info <id> [-p provider]` | Show dataset metadata and dimensions, plus Eurostat's ESMS metadata link |
@@ -595,7 +595,7 @@ opensdmx tree --scheme t_economy --depth 1
 
 | Mode | How it works | Best for |
 |---|---|---|
-| Keyword (default) | BM25 ranking over title, ID and category name — all tokens must match, falling back to any | When you know the right technical term, in the provider's own language |
+| Keyword (default) | BM25 ranking over title, ID and category name (and the parent dataflow title on ISTAT) — all tokens must match, falling back to any | When you know the right technical term, in the provider's own language |
 | `--semantic` | Embedding similarity via Ollama | When you don't know the exact wording, or want conceptually related datasets |
 
 #### Setup
