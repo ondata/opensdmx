@@ -85,3 +85,23 @@ def test_catalogue_without_the_column_is_rebuilt_once(monkeypatch, tmp_path, pro
     # offline, the old catalogue is still used
     legacy = discovery._load_cached_dataflows(allow_legacy=True)
     assert legacy is not None and legacy["df_layout"].to_list() == [None]
+
+
+@pytest.mark.parametrize("semantic", [False, True])
+def test_search_help_describes_every_json_field(monkeypatch, semantic):
+    """An agent reads the help to know what the output means."""
+    if semantic:
+        hits = pl.DataFrame({"df_id": ["A"], "df_description": ["T"], "score": [0.5]})
+        monkeypatch.setattr("opensdmx.embed.semantic_search", lambda *_a, **_k: hits)
+        monkeypatch.setattr(discovery, "file_only_lookup", dict)
+        args = ["-o", "json", "search", "--semantic", "x"]
+        out = runner.invoke(app, args)
+        assert out.exit_code == 0, out.output
+        fields = json.loads(out.stdout)[0]
+    else:
+        fields = json.loads(_run(monkeypatch, "-o", "json"))[0]
+    help_text = runner.invoke(app, ["search", "--help"], env={"COLUMNS": "120", "NO_COLOR": "1"}).stdout
+    described = {line.split()[0] for line in help_text.splitlines() if line.split()}
+    assert set(fields) <= described
+    for mark in ("[updated 2024]", "[by DIMENSION]", "[file-only]"):
+        assert mark in help_text

@@ -351,6 +351,17 @@ different dimension: `[by PROF_STATUS]` and `[by TYPE_OF_CONTRACT]` hold differe
 data. Pick the one that matches the question; the id is the one to use in filters.
 `search -o json` carries all the row and column dimensions as `layout`.
 
+**These marks are only in the table.** In `opensdmx -o json search` (and CSV) two
+results with the same `df_description`, `category` and `parent` are not the same
+dataset: compare `last_update` first, then `layout`, and tell the user which one
+you picked and why. If both are equal too, check them with `constraints`.
+`opensdmx search --help` describes every output field.
+
+`tree` prints titles without year or breakdown. Editions of a survey appear there
+as the same title twice in one branch: run `search` with that title to see the
+year. Sibling tables usually sit in different branches, and the branch name says
+what changes (`Profilo professionale`, `Tipologia contrattuale`).
+
 The category name matters on ISTAT, where many titles are leaf labels that mean
 nothing alone — `Sesso`, `Età`, `Lazio`, and 1,622 dataflows sharing a title
 with at least one other. Searching `disoccupati mensili` returns the dataflows
