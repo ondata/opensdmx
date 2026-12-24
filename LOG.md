@@ -1,5 +1,14 @@
 # LOG
 
+## 2026-12-24 - v0.38.0 - release: category names and paths in `search`, output described in the help
+
+Minor release. Ships what landed on `main` after v0.37.0 (entries below):
+
+- **Sibling ISTAT tables** (#143): the mark is the category name, `[Tipologia contrattuale]` instead of `[by TYPE_OF_CONTRACT]`, when the categories tell the tables apart.
+- **`category_path`** (#143): new `search` field in JSON and CSV, for every provider with a cached category tree. Last CSV column.
+- **Help** (#142): `search --help` describes every output field and mark.
+- **Fix** (#143): `search --category` without a cached category tree no longer leaves `category` empty.
+
 ## 2026-12-24 - feat: category names tell sibling ISTAT tables apart (#139)
 
 - `search` prints `[Tipologia contrattuale]` instead of `[by TYPE_OF_CONTRACT]`, when each table with the same title sits under a different category. The dimension stays in the `layout` field, and in the mark when the categories do not help. On the ISTAT catalogue of 2026-12-24 it applies to 21 of the 22 marked rows.
