@@ -125,7 +125,7 @@ def test_search_output(monkeypatch, declared):
     as_json = runner.invoke(app, ["--output", "json", "search", "veneto"])
     assert json.loads(as_json.stdout)[0]["parent"] == parent
     as_csv = runner.invoke(app, ["--output", "csv", "search", "veneto"])
-    assert as_csv.stdout.splitlines()[0] == "df_id,df_description,category,parent,file_only,score,last_update"
+    assert as_csv.stdout.splitlines()[0] == "df_id,df_description,category,parent,file_only,score,last_update,layout"
     table = runner.invoke(app, ["search", "veneto"]).stdout
     assert ("Anni 2002-2019 › Regioni › Veneto" in table) is declared
     assert "Regioni › Veneto" in table

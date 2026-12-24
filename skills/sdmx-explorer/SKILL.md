@@ -346,6 +346,11 @@ survey. Prefer the most recent, then check the period actually covered with
 `get --first-n 1` / `--last-n 1`: the year is the update, not the coverage.
 `search -o json` carries it as `last_update`.
 
+`[by DIMENSION]` marks tables with the same title that break the data down by a
+different dimension: `[by PROF_STATUS]` and `[by TYPE_OF_CONTRACT]` hold different
+data. Pick the one that matches the question; the id is the one to use in filters.
+`search -o json` carries all the row and column dimensions as `layout`.
+
 The category name matters on ISTAT, where many titles are leaf labels that mean
 nothing alone — `Sesso`, `Età`, `Lazio`, and 1,622 dataflows sharing a title
 with at least one other. Searching `disoccupati mensili` returns the dataflows

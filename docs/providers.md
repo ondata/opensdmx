@@ -330,6 +330,7 @@ ISTAT's `annotations` block also produces these nullable catalog columns, stored
 | `df_notes` | `DATAFLOW_NOTES` | methodological caveats; folded into embeddings |
 | `df_bulk_files` | `ATTACHED_DATA_FILES` | attached file of the dataflow, format `URL\|LABEL`; `info` shows it as `attached_files` (`url`, `label`, `format`) |
 | `df_file_only` | `DATAFLOW_CATALOG_TYPE` | Boolean: `true` when the title equals `ONLY_FILE` (a **file-only dataflow**: no SDMX data, only the attached file), `false` otherwise; null for providers that do not declare `file_only` |
+| `df_layout` | `LAYOUT_ROW`, `LAYOUT_COLUMN` | dimensions on the rows and columns of the Data Browser table, comma-separated, without `TIME_PERIOD`; `search` uses it to tell sibling tables apart |
 | `df_geo_dim` | `GEO_ID` | the dataflow's territorial dimension when not the default `ITTER107`/`REF_AREA` (e.g. `RESIDENCE_TERR`); feeds the nightly territorial classifier |
 
 An annotation spec is `{type, value}`, where `value` is `text`, `title`, `url` or `presence`. A spec with an extra `equals` makes a Boolean flag: true when the declared field equals it, false when it does not or the annotation is absent. `file_only` uses it, so the code compares the value without knowing it.
