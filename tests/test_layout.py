@@ -134,3 +134,23 @@ def test_search_prefers_the_category_name_to_the_dimension(monkeypatch):
     assert "[Contratto]" not in _run(monkeypatch, df_layout=["SEX", "SEX"], cat_full_path=paths)
     rows = json.loads(_run(monkeypatch, "-o", "json", df_layout=layout, cat_full_path=paths))
     assert [r["category_path"] for r in rows] == paths
+
+
+def test_category_filter_loads_the_tree_before_the_search_reads_it(monkeypatch):
+    """`--category` may download the tree: the first search must already show its paths."""
+    tree: dict[str, str] = {}
+
+    def download_tree(_category: str) -> pl.DataFrame:
+        tree["A"] = "Lavoro › Sesso"
+        return pl.DataFrame({"df_id": ["A"]})
+
+    def read_tree(_keyword: str) -> pl.DataFrame:
+        return pl.DataFrame(
+            {"df_id": ["A"], "df_description": ["T"], "cat_full_path": [tree.get("A", "")], "score": [1.0]}
+        )
+
+    monkeypatch.setattr("opensdmx.categories.filter_by_category", download_tree)
+    monkeypatch.setattr(opensdmx, "search_dataset", read_tree)
+    out = runner.invoke(app, ["-o", "json", "search", "x", "--category", "SEX"])
+    assert out.exit_code == 0, out.output
+    assert json.loads(out.stdout)[0]["category_path"] == "Lavoro › Sesso"

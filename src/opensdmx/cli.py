@@ -619,18 +619,10 @@ def search(
         console.print(table)
         return
 
-    from . import search_dataset
-    try:
-        with _status_ctx("[dim]Searching...[/dim]"):
-            df = search_dataset(keyword)
-    except Exception as e:
-        err_console.print(f"[red]Error:[/red] {rich.markup.escape(str(e))}")
-        print_debug_traceback(err_console)
-        raise typer.Exit(1)
-
+    in_category: set[str] | None = None
     if category:
-        import polars as pl
-
+        # Before the search: this may download or refresh the category tree, which
+        # the search then reads for the category names and paths.
         from .categories import CategoriesNotSupported, filter_by_category
         try:
             cat_df = filter_by_category(category)
@@ -640,7 +632,21 @@ def search(
         if cat_df.is_empty():
             err_console.print(f"[yellow]No dataflow found for category:[/yellow] {category}")
             raise typer.Exit(0)
-        df = df.filter(pl.col("df_id").is_in(cat_df["df_id"].unique()))
+        in_category = set(cat_df["df_id"])
+
+    from . import search_dataset
+    try:
+        with _status_ctx("[dim]Searching...[/dim]"):
+            df = search_dataset(keyword)
+    except Exception as e:
+        err_console.print(f"[red]Error:[/red] {rich.markup.escape(str(e))}")
+        print_debug_traceback(err_console)
+        raise typer.Exit(1)
+
+    if in_category is not None:
+        import polars as pl
+
+        df = df.filter(pl.col("df_id").is_in(list(in_category)))
 
     if grep:
         df = _filter_by_grep(df, grep, ["df_id", "df_description"])
