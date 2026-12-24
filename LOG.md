@@ -1,5 +1,10 @@
 # LOG
 
+## 2026-12-24 - docs: `search --help` describes the output
+
+- `search --help` lists every JSON/CSV field and the marks of the table; `info --help` explains `parent`. A test checks that each JSON field is in the help.
+- Skill `sdmx-explorer`: the marks are only in the table, so in JSON compare `last_update` and `layout`; use `search` when `tree` repeats a title in one branch.
+
 ## 2026-12-24 - v0.37.0 - release: ISTAT datasets with the same title, told apart in `search`
 
 Minor release. Ships what landed on `main` after v0.36.0 (entries below):

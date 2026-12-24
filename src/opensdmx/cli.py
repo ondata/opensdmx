@@ -501,6 +501,33 @@ def search(
     --n to change page size, or --all to retrieve every match at once.
     The title always shows the current range and total, e.g. '51-100 of 114'.
 
+    OUTPUT: a table by default; `opensdmx -o json search ...` (or -o csv) gives
+    one record per dataset, with these fields:
+
+      df_id           dataset id, to pass to info, constraints and get
+      df_description  title
+      category        category name, empty if none is cached
+      parent          title of the dataflow it derives from (ISTAT), empty if
+                      absent or already said by the title or the category
+      file_only       true: no SDMX data, only files to download (see info);
+                      null: the provider does not say
+      score           relevance, comparable only within the same search
+      last_update     YYYY-MM-DD, when the provider last updated the dataset,
+                      not the period covered (ISTAT); empty if not declared
+      layout          row and column dimensions of the published table,
+                      comma-separated, without time (ISTAT); empty if not declared
+
+    With --semantic only df_id, df_description, file_only and score.
+
+    The table prints 'parent › category › title', plus these marks:
+
+      \\[updated 2024]    same title as another result, updated in another year
+      \\[by DIMENSION]    same title as another result, different breakdown
+      \\[file-only]       see file_only
+
+    JSON and CSV have no marks: when titles repeat, compare parent, last_update
+    and layout.
+
     Tip: semantic search matches meaning, not exact words. Try synonyms
     or related terms for better results (e.g. "jobless" instead of "unemployment").
 
@@ -737,6 +764,9 @@ def info(
     """Show metadata and dimensions for a dataset.
 
     Default provider: eurostat. Use --provider to switch.
+
+    On ISTAT, `Parent` (`parent` in JSON) is the title of the dataflow this one
+    derives from. It is shown only when it adds to the title and the category.
 
     Examples:
 
