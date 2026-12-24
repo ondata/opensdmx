@@ -20,7 +20,7 @@ from .base import (
     sdmx_request_xml,
 )
 from .cache_config import CATEGORIES_CACHE_TTL
-from .utils import xml_attr_safe, xml_parse
+from .utils import TITLE_SEPARATOR, xml_attr_safe, xml_parse
 
 logger = logging.getLogger(__name__)
 
@@ -499,14 +499,35 @@ def filter_by_category(cat_id_or_path: str) -> pl.DataFrame:
     return dataflows.join(matched, on="df_id", how="inner")
 
 
+def _full_paths(categories: pl.DataFrame) -> list[str]:
+    """Names from the top category down to each row's own, in row order."""
+    nodes = {
+        (scheme, path): (parent, (name or "").strip())
+        for scheme, path, parent, name in categories.select(
+            "scheme_id", "cat_path", "parent_path", "cat_name"
+        ).iter_rows()
+    }
+    result = []
+    for scheme, path in categories.select("scheme_id", "cat_path").iter_rows():
+        names: list[str] = []
+        seen = set()
+        while (scheme, path) in nodes and path not in seen:
+            seen.add(path)
+            path, name = nodes[(scheme, path)]
+            names.append(name)
+        result.append(TITLE_SEPARATOR.join(reversed([n for n in names if n])))
+    return result
+
+
 def category_context(*, include_scheme: bool = True) -> pl.DataFrame:
     """Aggregate the category names a dataflow belongs to, one row per df_id.
 
-    Returns columns: df_id, cat_context, cat_primary. A dataflow can sit in
+    Returns columns: df_id, cat_context, cat_primary, cat_full_path. A dataflow can sit in
     several categories: `cat_context` concatenates them all, for matching, while
     `cat_primary` holds one — the first alphabetically, so the choice is stable
     across runs — for display, where a concatenation would be unreadable.
     Measured: 96% of ISTAT dataflows have a single category, Eurostat up to 5.
+    `cat_full_path` is the same category with the ones above it, top first.
 
     Only reads the local cache — never triggers a live fetch. When the cache is
     absent (provider without categories, or `opensdmx tree` never run) the
@@ -519,8 +540,12 @@ def category_context(*, include_scheme: bool = True) -> pl.DataFrame:
             match nearly everything under it.
     """
     empty = pl.DataFrame(
-        {"df_id": [], "cat_context": [], "cat_primary": []},
-        schema={"df_id": pl.Utf8, "cat_context": pl.Utf8, "cat_primary": pl.Utf8},
+        schema={
+            "df_id": pl.Utf8,
+            "cat_context": pl.Utf8,
+            "cat_primary": pl.Utf8,
+            "cat_full_path": pl.Utf8,
+        },
     )
 
     cats_path = _categories_cache_path()
@@ -537,7 +562,9 @@ def category_context(*, include_scheme: bool = True) -> pl.DataFrame:
     parts = ["scheme_name", "cat_name"] if include_scheme else ["cat_name"]
     return (
         categorisation_df.join(
-            categories_df.select(["scheme_id", "scheme_name", "cat_path", "cat_name"]),
+            categories_df.select(["scheme_id", "scheme_name", "cat_path", "cat_name"]).with_columns(
+                pl.Series("full_path", _full_paths(categories_df), dtype=pl.Utf8)
+            ),
             on=["scheme_id", "cat_path"],
             how="left",
         )
@@ -552,5 +579,6 @@ def category_context(*, include_scheme: bool = True) -> pl.DataFrame:
         .agg(
             pl.col("ctx").str.join(" ").alias("cat_context"),
             pl.col("cat_only").sort().first().alias("cat_primary"),
+            pl.col("full_path").sort_by("cat_only", "full_path").first().fill_null("").alias("cat_full_path"),
         )
     )

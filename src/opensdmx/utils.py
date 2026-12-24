@@ -168,7 +168,7 @@ def years_telling_apart(rows: list[tuple[str, str, str]]) -> dict[str, str]:
     """
     return {
         row_id: date[:4]
-        for dates in _by_printed_title(rows)
+        for _, dates in _groups_by_title(rows)
         if len({date[:4] for date in dates.values()}) > 1
         for row_id, date in dates.items()
         if date
@@ -183,7 +183,7 @@ def layouts_telling_apart(rows: list[tuple[str, str, str]]) -> dict[str, list[st
     sibling table.
     """
     result: dict[str, list[str]] = {}
-    for layouts in _by_printed_title(rows):
+    for _, layouts in _groups_by_title(rows):
         dims = {row_id: layout.split(",") for row_id, layout in layouts.items() if layout}
         if len(layouts) < 2 or len(dims) < len(layouts):
             continue
@@ -194,13 +194,42 @@ def layouts_telling_apart(rows: list[tuple[str, str, str]]) -> dict[str, list[st
     return result
 
 
-def _by_printed_title(rows: list[tuple[str, str, str]]) -> list[dict[str, str]]:
-    """Group (id, title, value) by title, ignoring case, punctuation and spacing."""
+def branches_telling_apart(rows: list[tuple[str, str, str]]) -> dict[str, str]:
+    """`{id: category}` when each row with the same title sits under a different one.
+
+    `rows` holds (id, printed title, full category path or ''). The category is the
+    closest one above the row's own that the title does not already say. A group
+    where one row has none, or two share it, is skipped.
+    """
+    result: dict[str, str] = {}
+    for title, paths in _groups_by_title(rows):
+        above = {
+            row_id: next(
+                (
+                    name
+                    for name in reversed(path.split(TITLE_SEPARATOR)[:-1])
+                    if f" {_words(name)} " not in f" {title} "
+                ),
+                "",
+            )
+            for row_id, path in paths.items()
+        }
+        if len(above) > 1 and all(above.values()) and len(set(above.values())) == len(above):
+            result.update(above)
+    return result
+
+
+def _words(text: str) -> str:
+    """Text without case, punctuation and extra spacing, to compare titles as a reader would."""
+    return " ".join(re.findall(r"\w+", text.casefold()))
+
+
+def _groups_by_title(rows: list[tuple[str, str, str]]) -> list[tuple[str, dict[str, str]]]:
+    """Group (id, title, value) by title: `[(normalised title, {id: value})]`."""
     groups: dict[str, dict[str, str]] = {}
     for row_id, title, value in rows:
-        key = " ".join(re.findall(r"\w+", title.casefold()))
-        groups.setdefault(key, {})[row_id] = value
-    return list(groups.values())
+        groups.setdefault(_words(title), {})[row_id] = value
+    return list(groups.items())
 
 
 def _get_code_label(codelist_id: str | None, code_value: str, agency: str | None = None) -> str:

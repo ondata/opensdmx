@@ -346,15 +346,17 @@ survey. Prefer the most recent, then check the period actually covered with
 `get --first-n 1` / `--last-n 1`: the year is the update, not the coverage.
 `search -o json` carries it as `last_update`.
 
-`[by DIMENSION]` marks tables with the same title that break the data down by a
-different dimension: `[by PROF_STATUS]` and `[by TYPE_OF_CONTRACT]` hold different
-data. Pick the one that matches the question; the id is the one to use in filters.
-`search -o json` carries all the row and column dimensions as `layout`.
+A category or a dimension in brackets marks tables with the same title that break
+the data down differently: `[Profilo professionale]` and `[Tipologia contrattuale]`,
+or `[by DIMENSION]` when the categories do not name it. They hold different data:
+pick the one that matches the question. `search -o json` carries the whole
+`category_path`, and the row and column dimensions as `layout`: those are the ids
+to use in filters.
 
 **These marks are only in the table.** In `opensdmx -o json search` (and CSV) two
 results with the same `df_description`, `category` and `parent` are not the same
-dataset: compare `last_update` first, then `layout`, and tell the user which one
-you picked and why. If both are equal too, check them with `constraints`.
+dataset: compare `last_update` first, then `category_path` and `layout`, and tell the user which one
+you picked and why. If they are equal too, check them with `constraints`.
 `opensdmx search --help` describes every output field.
 
 `tree` prints titles without year or breakdown. Editions of a survey appear there

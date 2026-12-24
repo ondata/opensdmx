@@ -1,5 +1,12 @@
 # LOG
 
+## 2026-12-24 - feat: category names tell sibling ISTAT tables apart (#139)
+
+- `search` prints `[Tipologia contrattuale]` instead of `[by TYPE_OF_CONTRACT]`, when each table with the same title sits under a different category. The dimension stays in the `layout` field, and in the mark when the categories do not help. On the ISTAT catalogue of 2026-12-24 it applies to 21 of the 22 marked rows.
+- `search -o json|csv` gains `category_path`, the category with the ones above it (`Struttura › Imprese - lavoratori dipendenti › Tipologia contrattuale › …`), for every provider with a cached category tree. Last CSV column.
+- Fix: `search --category` loads the category tree before searching. With no cached tree, the first search left `category` empty.
+- Not done, on measurement: always printing the path (median line from 89 to 118 characters) and searching it (gold set MRR from 0.166 to 0.159). It does not help with the 92 lines still alike: what it adds there is a generic theme on the container only.
+
 ## 2026-12-24 - docs: `search --help` describes the output
 
 - `search --help` lists every JSON/CSV field and the marks of the table; `info --help` explains `parent`. A test checks that each JSON field is in the help.
