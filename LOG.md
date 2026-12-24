@@ -1,5 +1,13 @@
 # LOG
 
+## 2026-12-24 - feat: ISTAT parent title in `search` and `info` (#58)
+
+- 688 ISTAT dataflows share both title and category with another one (e.g. seven `Regioni e comuni › Veneto`). Showing the parent dataflow's title leaves 216 (catalogue cached on 2026-12-08).
+- New key `parent_id_separator` in `portals.json`, declared by `istat` only. The parent must exist in the catalogue; its title is skipped when the title or the category already contains it.
+- `search` prints `parent › category › title`; JSON/CSV rows and `info -o json` gain `parent` (empty string when there is none). In CSV the column sits between `category` and `file_only`. `info` prints a `Parent:` line.
+- Display only: results, order and scores unchanged. `--grep` and `--semantic` unchanged.
+- Found, not fixed: `test_cached_dataflows_backfills_df_keywords` depends on test order; it also fails on `main` when only part of the suite runs before it.
+
 ## 2026-12-08 - v0.35.0 - feat: file-only dataflows and attached files (#127, #134)
 
 Minor release. For users: ISTAT datasets published only as downloadable files (often the only municipality-level source) are now recognised and point straight to the file, instead of failing with a bare 404. Cache note: the first ISTAT command after upgrading rebuilds the cached catalogue once (about 30 s).

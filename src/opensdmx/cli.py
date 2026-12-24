@@ -58,6 +58,17 @@ def _category_of(df_id: str) -> str:
         return ""
 
 
+def _parent_of(df_id: str) -> str:
+    """Parent dataflow title, or '' when absent or already in title or category."""
+    from .discovery import RECOVERABLE_ERRORS, cached_parent_title
+
+    try:
+        return cached_parent_title(df_id)
+    except RECOVERABLE_ERRORS:
+        # A damaged cache: no label, as without a cache.
+        return ""
+
+
 def _parse_header(value: str) -> tuple[str, str]:
     """Parse 'Name: Value' into (name, value). Raises BadParameter if no colon."""
     if ":" not in value:
@@ -638,22 +649,26 @@ def search(
                 "df_id": r["df_id"],
                 "df_description": r["df_description"] or "",
                 "category": r.get("cat_primary") or "",
+                "parent": r.get("parent_title") or "",
                 "file_only": _file_only.get(r["df_id"]),
                 "score": round(float(r.get("score", 0.0)), 2),
             }
             for r in page_df.iter_rows(named=True)
         ]
         # Keep the typed frame for CSV: falling back to `rows` would stringify
-        # score. The category column is materialised even without a cache, so
-        # the schema does not depend on whether `opensdmx tree` has been run.
+        # score. The category and parent columns are materialised even when
+        # absent, so the schema does not depend on the provider or on whether
+        # `opensdmx tree` has been run.
         csv_df = page_df
-        if "cat_primary" not in csv_df.columns:
-            csv_df = csv_df.with_columns(pl.lit("").alias("cat_primary"))
+        for column in ("cat_primary", "parent_title"):
+            if column not in csv_df.columns:
+                csv_df = csv_df.with_columns(pl.lit("").alias(column))
         csv_df = csv_df.select(
             [
                 "df_id",
                 "df_description",
                 pl.col("cat_primary").fill_null("").alias("category"),
+                pl.col("parent_title").fill_null("").alias("parent"),
                 pl.col("df_id")
                 .replace_strict(_file_only, default=None, return_dtype=pl.Boolean)
                 .alias("file_only"),
@@ -671,7 +686,10 @@ def search(
     for row in page_df.iter_rows(named=True):
         table.add_row(
             row["df_id"],
-            compose_title(row["df_description"], row.get("cat_primary"))
+            compose_title(
+                compose_title(row["df_description"], row.get("cat_primary")),
+                row.get("parent_title"),
+            )
             + _FILE_ONLY_MARK * bool(_file_only.get(row["df_id"])),
             f"{float(row['score']):.2f}" if row.get("score") is not None else "",
         )
@@ -743,6 +761,7 @@ def info(
             "version": ds["version"],
             "df_description": ds["df_description"],
             "category": _category_of(ds["df_id"]),
+            "parent": _parent_of(ds["df_id"]),
             "df_structure_id": ds["df_structure_id"],
             "file_only": ds.get("file_only"),
             "attached_files": ds.get("attached_files") or [],
@@ -765,6 +784,9 @@ def info(
     _cat = _category_of(ds["df_id"])
     if _cat:
         meta += f"Category:    {_cat}\n"
+    _parent = _parent_of(ds["df_id"])
+    if _parent:
+        meta += f"Parent:      {_parent}\n"
     meta += (
         f"Structure:   {ds['df_structure_id']}"
     )
