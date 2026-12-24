@@ -597,17 +597,23 @@ def search_dataset(keyword: str) -> pl.DataFrame:
     # when that is empty. BM25 alone would score any document sharing one token, so
     # "tasso di disoccupazione" would report 2405 matches on ISTAT instead of a few
     # hundred: correct at the top, useless as a total. Only the ordering changes here.
+    #
+    # A full match that needs the parent title does not switch the fallback off: the
+    # parent may hold the words by chance, and hide the dataflow that is about them.
     tokens = [re.escape(token) for token in keyword.lower().split()]
-    and_expr = pl.lit(True)
-    for token in tokens:
-        and_expr = and_expr & _token_match_expr(token, columns)
-    results = datasets.filter(and_expr)
 
-    if results.is_empty() and len(tokens) > 1:
-        or_expr = pl.lit(False)
-        for token in tokens:
-            or_expr = or_expr | _token_match_expr(token, columns)
-        results = datasets.filter(or_expr)
+    def matching_all(searched: list[str]) -> pl.DataFrame:
+        return datasets.filter(
+            pl.all_horizontal([_token_match_expr(token, searched) for token in tokens])
+        )
+
+    own_columns = [c for c in columns if c != "parent_title"]
+    if len(tokens) > 1 and matching_all(own_columns).is_empty():
+        results = datasets.filter(
+            pl.any_horizontal([_token_match_expr(token, columns) for token in tokens])
+        )
+    else:
+        results = matching_all(columns)
 
     return ranking.rank(datasets, results, keyword, text_columns=columns)
 

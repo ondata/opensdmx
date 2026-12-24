@@ -338,7 +338,7 @@ Search for dataflows:
 
 `search` matches the dataset **title, ID and category name**, by substring. On
 ISTAT it also matches the title of the **parent dataflow**, so a topic plus a leaf
-title works: `matrimoni veneto` returns `Matrimoni › Regioni e comuni › Veneto`.
+title works: `matrimoni veneto` lists `Matrimoni › Regioni e comuni › Veneto` first.
 
 The category name matters on ISTAT, where many titles are leaf labels that mean
 nothing alone — `Sesso`, `Età`, `Lazio`, and 1,622 dataflows sharing a title

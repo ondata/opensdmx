@@ -76,8 +76,27 @@ def _search(monkeypatch, keyword, provider="istat"):
 
 
 def test_leaf_title_is_found_through_its_parent(monkeypatch):
-    # every word must match somewhere: only the child has both
-    assert _search(monkeypatch, "ricostruita veneto 2002") == ["164_164_DF_POP_9"]
+    assert _search(monkeypatch, "ricostruita veneto 2002")[0] == "164_164_DF_POP_9"
+
+
+def test_full_match_through_the_parent_keeps_partial_matches(monkeypatch):
+    # "cittadini" + a parent named "Stranieri residenti..." matched every word by
+    # chance and hid the dataflow actually about resident foreigners.
+    catalog = pl.DataFrame(
+        {
+            "df_id": ["1", "1_DF_A", "2"],
+            "df_description": [
+                "Stranieri residenti e condizioni di vita",
+                "Soddisfazione dei cittadini in coppia",
+                "Stranieri residenti - Bilancio",
+            ],
+        }
+    )
+    monkeypatch.setattr(discovery, "get_provider", lambda: PROVIDERS["istat"])
+    monkeypatch.setattr(discovery, "all_available", lambda: catalog)
+    monkeypatch.setattr(discovery, "_with_category_context", lambda df: df)
+    found = opensdmx.search_dataset("cittadini stranieri residenti")["df_id"].to_list()
+    assert set(found) == {"1", "1_DF_A", "2"}
 
 
 def test_own_title_ranks_above_parent_match(monkeypatch):

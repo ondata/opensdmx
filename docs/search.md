@@ -80,13 +80,12 @@ Keyword path only, same catalogue, before and after adding the parent title to t
 |---|---|---|
 | ISTAT gold set, 54 queries, MRR | 0.165 | 0.166 |
 | ISTAT gold set, S@10 | 25.9% | 25.9% |
-| 484 ambiguous dataflows, title + 2 parent words, S@10 | 62.4% | 99.4% |
-| 13 real ISTAT searches, total results | 2,074 | 2,420 |
+| 271 queries: the gold set plus its Italian 2-3 word combinations, right answer in the top 10 | 103 | 103 |
+| 484 ambiguous dataflows, title + 2 parent words, S@10 | 62.4% | 98.8% |
 
-- No gold query got worse. The gold set does not show a gain either: it holds few leaf-titled dataflows.
-- The ambiguous test is an upper bound, since its queries are built from the parent title.
-- The first result did not change in any of the 13 real searches. Broad ones get longer: `popolazione residente` goes from 93 to 200.
-- `matrimoni veneto` goes from 89 loose matches to the one dataflow that has both words. Results matching only one of the words are no longer listed, because the fallback to any word runs only when no dataflow has them all.
+- The ambiguous test is an upper bound, since its queries are built from the parent title. The gold set shows no gain: it holds few leaf-titled dataflows.
+- **The parent does not switch the any-word fallback off.** A first version did, and `cittadini stranieri residenti` lost its right answer (rank 2, then absent): two unrelated dataflows matched every word only because their parent is called "Stranieri residenti e condizioni di vita". Now, when every word matches only with the help of the parent title, partial matches stay in the list and BM25 orders them. No right answer disappears in the 271 queries.
+- The cost is longer lists: `popolazione residente` goes from 93 to 200, `matrimoni veneto` from 89 to 109, with the right dataflow now first.
 
 ### 2026-08-10 — keyword vs semantic retrieval
 
