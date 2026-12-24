@@ -1,5 +1,12 @@
 # LOG
 
+## 2026-12-24 - feat: last update in `search`, to tell editions of the same dataset apart (#139)
+
+- ISTAT keeps old and new editions of a survey with the same title, category and parent. When two results print the same line and were updated in different years, `search` adds the year: `… ampiezza della famiglia [updated 2024]` and `[updated 2026]`. Lines printed twice or more on the ISTAT catalogue of 2026-12-24: from 228 to 115.
+- `search -o json|csv` gains `last_update` (`YYYY-MM-DD`, empty when the provider does not declare it). In CSV it is the last column, so reading by position keeps working.
+- No extra request: the date is already in the cached catalogue. It is when ISTAT last touched the dataset, not the period covered.
+- Still open in #139: containers with a single table, and sibling tables.
+
 ## 2026-12-24 - v0.36.0 - release: ISTAT parent titles shown and searched
 
 Minor release. Ships what landed on `main` after v0.35.0 (entries below):

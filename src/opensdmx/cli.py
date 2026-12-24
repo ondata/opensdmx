@@ -34,7 +34,12 @@ from .base import (
     set_wait_reporter,
 )
 from .discovery import FileOnlyDataflowError
-from .utils import compose_title, print_debug_traceback
+from .utils import (
+    compose_title,
+    last_update_date,
+    print_debug_traceback,
+    years_telling_apart,
+)
 
 def _category_of(df_id: str) -> str:
     """Primary category name for one dataflow, or '' when unavailable.
@@ -652,6 +657,7 @@ def search(
                 "parent": r.get("parent_title") or "",
                 "file_only": _file_only.get(r["df_id"]),
                 "score": round(float(r.get("score", 0.0)), 2),
+                "last_update": last_update_date(r.get("df_last_update")),
             }
             for r in page_df.iter_rows(named=True)
         ]
@@ -673,6 +679,7 @@ def search(
                 .replace_strict(_file_only, default=None, return_dtype=pl.Boolean)
                 .alias("file_only"),
                 pl.col("score").round(2),
+                pl.Series("last_update", [r["last_update"] for r in rows], dtype=pl.Utf8),
             ]
         )
         _emit(rows, df=csv_df)
@@ -683,13 +690,24 @@ def search(
     table.add_column("df_description")
     table.add_column("score", style="dim")
 
+    def full_title(row: dict[str, Any]) -> str:
+        return compose_title(
+            compose_title(row["df_description"], row.get("cat_primary")), row.get("parent_title")
+        )
+
+    # Over all the results, not the page: the twin may be on another one.
+    years = years_telling_apart(
+        [
+            (r["df_id"], full_title(r), last_update_date(r.get("df_last_update")))
+            for r in df.iter_rows(named=True)
+        ]
+    )
     for row in page_df.iter_rows(named=True):
+        year = years.get(row["df_id"])
         table.add_row(
             row["df_id"],
-            compose_title(
-                compose_title(row["df_description"], row.get("cat_primary")),
-                row.get("parent_title"),
-            )
+            full_title(row)
+            + (f" \\[updated {year}]" if year else "")
             + _FILE_ONLY_MARK * bool(_file_only.get(row["df_id"])),
             f"{float(row['score']):.2f}" if row.get("score") is not None else "",
         )
