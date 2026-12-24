@@ -651,3 +651,24 @@ def test_categories_agency_overrides_the_catalog_agency():
         assert categories._catalog_agency() == "ALL"
     finally:
         set_provider("eurostat")
+
+
+def test_category_context_full_path(monkeypatch, tmp_path):
+    """The path belongs to the primary category, names only, top first."""
+    pl.DataFrame(
+        {
+            "scheme_id": ["S"] * 4,
+            "scheme_name": ["Scheme"] * 4,
+            "cat_path": ["A", "A.1", "A.1.x", "Z"],
+            "parent_path": ["", "A", "A.1", None],
+            "cat_name": ["Lavoro", " Contratto ", "Sesso", "Zeta"],
+        }
+    ).write_parquet(tmp_path / "c.parquet")
+    pl.DataFrame(
+        {"df_id": ["D", "D", "E", "F"], "scheme_id": ["S"] * 4, "cat_path": ["Z", "A.1.x", "A", "gone"]}
+    ).write_parquet(tmp_path / "z.parquet")
+    monkeypatch.setattr(categories, "_categories_cache_path", lambda: tmp_path / "c.parquet")
+    monkeypatch.setattr(categories, "_categorisation_cache_path", lambda: tmp_path / "z.parquet")
+    context = categories.category_context(include_scheme=False)
+    rows = {r["df_id"]: (r["cat_primary"], r["cat_full_path"]) for r in context.iter_rows(named=True)}
+    assert rows == {"D": ("Sesso", "Lavoro › Contratto › Sesso"), "E": ("Lavoro", "Lavoro"), "F": ("", "")}

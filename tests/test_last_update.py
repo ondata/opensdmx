@@ -76,6 +76,6 @@ def test_json_and_csv_carry_the_date(monkeypatch):
     assert [r["last_update"] for r in rows] == ["2024-02-26", "2026-10-30"]
     lines = _run(monkeypatch, DATES, "--output", "csv").splitlines()
     # after score, so scripts reading by position keep working
-    assert lines[0] == "df_id,df_description,category,parent,file_only,score,last_update,layout"
+    assert lines[0] == "df_id,df_description,category,parent,file_only,score,last_update,layout,category_path"
     assert ",2024-02-26," in lines[1]
     assert json.loads(_run(monkeypatch, None, "--output", "json"))[0]["last_update"] == ""

@@ -12,7 +12,7 @@ from opensdmx import discovery
 from opensdmx.base import PROVIDERS
 from opensdmx.cli import app
 from opensdmx.discovery import Annotation, _layout_dims
-from opensdmx.utils import layouts_telling_apart
+from opensdmx.utils import branches_telling_apart, layouts_telling_apart
 
 runner = CliRunner()
 ISTAT = PROVIDERS["istat"]["annotations"]
@@ -72,7 +72,7 @@ def test_json_and_csv_carry_the_whole_layout(monkeypatch):
     layout = ["SIZE,PROF_STATUS", None]
     assert [r["layout"] for r in json.loads(_run(monkeypatch, "-o", "json", df_layout=layout))] == [layout[0], ""]
     lines = _run(monkeypatch, "-o", "csv", df_layout=layout).splitlines()
-    assert lines[0].endswith("score,last_update,layout") and lines[1].endswith('"SIZE,PROF_STATUS"')
+    assert lines[0].endswith("score,last_update,layout,category_path") and '"SIZE,PROF_STATUS"' in lines[1]
     assert json.loads(_run(monkeypatch, "-o", "json"))[0]["layout"] == ""
 
 
@@ -108,3 +108,29 @@ def test_search_help_describes_every_json_field(monkeypatch, semantic):
     assert set(fields) <= described
     for mark in ("[updated 2024]", "[by DIMENSION]", "[file-only]"):
         assert mark in help_text
+
+
+@pytest.mark.parametrize(
+    "paths,expected",
+    [
+        (["Lavoro › Contratto › Sesso", "Lavoro › Orario › Sesso"], {"A": "Contratto", "B": "Orario"}),
+        # the closest category that adds something: "Classe" is already the title
+        (["Contratto › Classe › Sesso", "Orario › Classe › Sesso"], {"A": "Contratto", "B": "Orario"}),
+        (["Lavoro › Sesso", "Lavoro › Sesso"], {}),
+        (["Lavoro › Sesso", "Sesso"], {}),  # nothing above
+        (["Lavoro › Sesso", ""], {}),  # no category
+    ],
+)
+def test_branches_telling_apart(paths, expected):
+    assert branches_telling_apart([("A", "Classe", paths[0]), ("B", "classe", paths[1])]) == expected
+
+
+def test_search_prefers_the_category_name_to_the_dimension(monkeypatch):
+    layout = ["PROF_STATUS", "TYPE_OF_CONTRACT"]
+    paths = ["Lavoro › Profilo [a] › Sesso", "Lavoro › Contratto › Sesso"]
+    out = _run(monkeypatch, df_layout=layout, cat_full_path=paths)
+    assert "Classe [Profilo [a]]" in out and "Classe [Contratto]" in out and "[by" not in out
+    # without a layout difference the category is not a breakdown
+    assert "[Contratto]" not in _run(monkeypatch, df_layout=["SEX", "SEX"], cat_full_path=paths)
+    rows = json.loads(_run(monkeypatch, "-o", "json", df_layout=layout, cat_full_path=paths))
+    assert [r["category_path"] for r in rows] == paths

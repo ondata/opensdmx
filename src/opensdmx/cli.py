@@ -35,6 +35,7 @@ from .base import (
 )
 from .discovery import FileOnlyDataflowError
 from .utils import (
+    branches_telling_apart,
     compose_title,
     last_update_date,
     layouts_telling_apart,
@@ -516,17 +517,20 @@ def search(
                       not the period covered (ISTAT); empty if not declared
       layout          row and column dimensions of the published table,
                       comma-separated, without time (ISTAT); empty if not declared
+      category_path   category with the ones above it, from the top, separated
+                      by ' › '; it often says what a repeated title leaves out
 
     With --semantic only df_id, df_description, file_only and score.
 
     The table prints 'parent › category › title', plus these marks:
 
       \\[updated 2024]    same title as another result, updated in another year
-      \\[by DIMENSION]    same title as another result, different breakdown
+      \\[Category] or     same title as another result, different breakdown:
+      \\[by DIMENSION]    the category above that names it, or the dimension
       \\[file-only]       see file_only
 
-    JSON and CSV have no marks: when titles repeat, compare parent, last_update
-    and layout.
+    JSON and CSV have no marks: when titles repeat, compare parent, last_update,
+    category_path and layout.
 
     Tip: semantic search matches meaning, not exact words. Try synonyms
     or related terms for better results (e.g. "jobless" instead of "unemployment").
@@ -687,6 +691,7 @@ def search(
                 "score": round(float(r.get("score", 0.0)), 2),
                 "last_update": last_update_date(r.get("df_last_update")),
                 "layout": r.get("df_layout") or "",
+                "category_path": r.get("cat_full_path") or "",
             }
             for r in page_df.iter_rows(named=True)
         ]
@@ -710,6 +715,7 @@ def search(
                 pl.col("score").round(2),
                 pl.Series("last_update", [r["last_update"] for r in rows], dtype=pl.Utf8),
                 pl.Series("layout", [r["layout"] for r in rows], dtype=pl.Utf8),
+                pl.Series("category_path", [r["category_path"] for r in rows], dtype=pl.Utf8),
             ]
         )
         _emit(rows, df=csv_df)
@@ -733,20 +739,23 @@ def search(
         ]
     )
     # Only for the rows the year leaves alike.
-    layouts = layouts_telling_apart(
-        [
-            (r["df_id"], f"{full_title(r)} {years.get(r['df_id'], '')}", r.get("df_layout") or "")
-            for r in df.iter_rows(named=True)
-        ]
+    alike = [
+        (f"{full_title(r)} {years.get(r['df_id'], '')}", r) for r in df.iter_rows(named=True)
+    ]
+    layouts = layouts_telling_apart([(r["df_id"], t, r.get("df_layout") or "") for t, r in alike])
+    # Where the layout differs, the category above often names the breakdown.
+    branches = branches_telling_apart(
+        [(r["df_id"], t, r.get("cat_full_path") or "") for t, r in alike if r["df_id"] in layouts]
     )
     for row in page_df.iter_rows(named=True):
         year = years.get(row["df_id"])
         layout = layouts.get(row["df_id"])
+        breakdown = branches.get(row["df_id"]) or (f"by {', '.join(layout)}" if layout else "")
         table.add_row(
             row["df_id"],
             full_title(row)
             + (f" \\[updated {year}]" if year else "")
-            + (f" \\[by {', '.join(layout)}]" if layout else "")
+            + (rich.markup.escape(f" [{breakdown}]") if breakdown else "")
             + _FILE_ONLY_MARK * bool(_file_only.get(row["df_id"])),
             f"{float(row['score']):.2f}" if row.get("score") is not None else "",
         )
