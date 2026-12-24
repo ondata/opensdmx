@@ -60,6 +60,8 @@
       "notes": { "type": "DATAFLOW_NOTES", "value": "text" },
       "bulk_files": { "type": "ATTACHED_DATA_FILES", "value": "text" },
       "file_only": { "type": "DATAFLOW_CATALOG_TYPE", "value": "title", "equals": "ONLY_FILE" },
+      "layout_row": { "type": "LAYOUT_ROW", "value": "title" },
+      "layout_column": { "type": "LAYOUT_COLUMN", "value": "title" },
       "geo_dim": { "type": "GEO_ID", "value": "title" }
     },
     "metadata_api_path": "/api/getMetadata",

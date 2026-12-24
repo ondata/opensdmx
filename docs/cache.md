@@ -58,9 +58,10 @@ Columns:
 | `df_bulk_files` | String/null | Attached-file information from a configured dataflow annotation |
 | `df_geo_dim` | String/null | Territorial dimension from a configured dataflow annotation |
 | `df_file_only` | Boolean/null | `true` for a file-only dataflow (no SDMX data, only attached files), from a configured dataflow annotation; null when the provider does not declare it |
+| `df_layout` | String/null | Dimensions the provider lays out as rows and columns of the table, comma-separated, time excluded; null when not declared |
 | `df_sdmx_description` | String/null | Optional SDMX `Description` text |
 
-When the bulk probe also returns codes, they are saved in SQLite `available_constraints`. Older catalog files missing optional columns are read with those columns set to null, with two exceptions that trigger a rebuild instead: a catalog without `df_structure_agency`, and one without `df_file_only` when the provider declares `file_only` (null would hide every file-only dataflow until the TTL expires).
+When the bulk probe also returns codes, they are saved in SQLite `available_constraints`. Older catalog files missing optional columns are read with those columns set to null, with exceptions that trigger a rebuild instead: a catalog without `df_layout` when the provider declares `layout_column`, a catalog without `df_structure_agency`, and one without `df_file_only` when the provider declares `file_only` (null would hide every file-only dataflow until the TTL expires).
 
 ### `categories.parquet` and `categorisation.parquet`
 

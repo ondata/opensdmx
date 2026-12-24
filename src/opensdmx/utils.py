@@ -164,20 +164,43 @@ def last_update_date(raw: str | None) -> str:
 def years_telling_apart(rows: list[tuple[str, str, str]]) -> dict[str, str]:
     """`{id: year}` for the rows whose title another row repeats with another year.
 
-    `rows` holds (id, printed title, YYYY-MM-DD or ''). Titles are compared
-    ignoring case, punctuation and spacing, as a reader would.
+    `rows` holds (id, printed title, YYYY-MM-DD or '').
     """
-    groups: dict[str, dict[str, str]] = {}
-    for row_id, title, date in rows:
-        key = " ".join(re.findall(r"\w+", title.casefold()))
-        groups.setdefault(key, {})[row_id] = date[:4]
     return {
-        row_id: year
-        for years in groups.values()
-        if len(set(years.values())) > 1
-        for row_id, year in years.items()
-        if year
+        row_id: date[:4]
+        for dates in _by_printed_title(rows)
+        if len({date[:4] for date in dates.values()}) > 1
+        for row_id, date in dates.items()
+        if date
     }
+
+
+def layouts_telling_apart(rows: list[tuple[str, str, str]]) -> dict[str, list[str]]:
+    """`{id: dimensions}` that only that row lays out, among rows with the same title.
+
+    `rows` holds (id, printed title, comma-separated dimensions or ''). A group
+    where one row declares no layout is skipped: that row is a container, not a
+    sibling table.
+    """
+    result: dict[str, list[str]] = {}
+    for layouts in _by_printed_title(rows):
+        dims = {row_id: layout.split(",") for row_id, layout in layouts.items() if layout}
+        if len(layouts) < 2 or len(dims) < len(layouts):
+            continue
+        shared = set.intersection(*(set(d) for d in dims.values()))
+        for row_id, own in dims.items():
+            if extra := [dim for dim in own if dim not in shared]:
+                result[row_id] = extra
+    return result
+
+
+def _by_printed_title(rows: list[tuple[str, str, str]]) -> list[dict[str, str]]:
+    """Group (id, title, value) by title, ignoring case, punctuation and spacing."""
+    groups: dict[str, dict[str, str]] = {}
+    for row_id, title, value in rows:
+        key = " ".join(re.findall(r"\w+", title.casefold()))
+        groups.setdefault(key, {})[row_id] = value
+    return list(groups.values())
 
 
 def _get_code_label(codelist_id: str | None, code_value: str, agency: str | None = None) -> str:

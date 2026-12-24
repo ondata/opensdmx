@@ -10,6 +10,9 @@ Evidence date: 2026-07-25. The annotation census was run against the live ISTAT 
 >
 > **Status 2026-12-08** (#127). `DATAFLOW_CATALOG_TYPE` is consumed too (`df_file_only`), and `ATTACHED_DATA_FILES` is now shown by `info`. Live count on 5,066 dataflows: 368 `ONLY_FILE`, all with attached files; one dataflow has an attached file without `ONLY_FILE` (`DF_DCSE_NC8_A_M_CONJ_2_EXP1`, a link to the COEWEB portal). The inference below is now confirmed: `get` on an `ONLY_FILE` dataflow returned HTTP 404 ("doesn't contain a mapping set") until opensdmx stopped requesting them.
 
+>
+> **Status 2026-12-24** (#139). `LAYOUT_ROW` and `LAYOUT_COLUMN` are consumed too (`df_layout`, 4,127 of 5,099 dataflows). That they tell sibling tables apart is our reading, not something ISTAT documents: it was checked against `data/constraints/istat.parquet`, where each of the 22 dimensions shown has more than one code.
+
 ---
 
 ## Platform identification — a correction

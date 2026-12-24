@@ -44,6 +44,7 @@ class _DataflowRecord(TypedDict):
     df_bulk_files: str | None
     df_geo_dim: str | None
     df_file_only: bool | None
+    df_layout: str | None
     df_sdmx_description: str | None
 
 import httpx
@@ -139,6 +140,7 @@ _OPTIONAL_CATALOG_COLUMNS: dict[str, Any] = {
     "df_bulk_files": pl.Utf8,
     "df_geo_dim": pl.Utf8,
     "df_file_only": pl.Boolean,
+    "df_layout": pl.Utf8,
     "df_sdmx_description": pl.Utf8,
 }
 
@@ -167,13 +169,14 @@ def _load_cached_dataflows(allow_legacy: bool = False) -> pl.DataFrame | None:
             # of backfilling null. Every catalog written now carries the column.
             if "df_structure_agency" not in df.columns and not allow_legacy:
                 return None
-            # Same for a catalog written before df_file_only, when the provider
-            # declares it: backfilled null would hide every file-only dataflow
-            # until the TTL expires.
+            # Same for a catalog written before df_file_only or df_layout, when the
+            # provider declares them: backfilled null would hide every file-only
+            # dataflow, and leave sibling tables alike, until the TTL expires.
             ann_config = get_provider().get("annotations") or {}
-            declares_file_only = isinstance(ann_config, dict) and "file_only" in ann_config
-            if declares_file_only and "df_file_only" not in df.columns and not allow_legacy:
-                return None
+            if isinstance(ann_config, dict) and not allow_legacy:
+                for key, column in (("file_only", "df_file_only"), ("layout_column", "df_layout")):
+                    if key in ann_config and column not in df.columns:
+                        return None
             return _ensure_catalog_columns(df)
     return None
 
@@ -252,7 +255,7 @@ def all_available(*, _include_hidden: bool = False) -> pl.DataFrame:
     Returns a Polars DataFrame with columns:
         df_id, version, df_description, df_structure_id, has_constraint,
         and the optional dataflow-annotation columns df_keywords,
-        df_last_update, df_notes, df_bulk_files, df_geo_dim, df_file_only, plus
+        df_last_update, df_notes, df_bulk_files, df_geo_dim, df_file_only, df_layout, plus
         df_sdmx_description (the dataflow's own ``<common:Description>``).
 
     The annotation columns are populated only for providers that declare the
@@ -355,6 +358,7 @@ def _fetch_catalog(_include_hidden: bool) -> pl.DataFrame:
             "df_bulk_files": _annotation_value(anns, ann_config, "bulk_files"),
             "df_geo_dim": _annotation_value(anns, ann_config, "geo_dim"),
             "df_file_only": _annotation_flag(anns, ann_config, "file_only"),
+            "df_layout": _layout_dims(anns, ann_config),
             "df_sdmx_description": df_sdmx_description,
         })
 
@@ -405,6 +409,7 @@ def _fetch_catalog(_include_hidden: bool) -> pl.DataFrame:
         "df_bulk_files": pl.Utf8,
         "df_geo_dim": pl.Utf8,
         "df_file_only": pl.Boolean,
+        "df_layout": pl.Utf8,
         "df_sdmx_description": pl.Utf8,
     }).with_columns(pl.Series("has_constraint", has_constraint_col, dtype=pl.Boolean))
     try:
@@ -1155,6 +1160,18 @@ def _annotation_value(
         return None
     value: str | None = getattr(ann, field)
     return value
+
+
+def _layout_dims(anns: dict[str, "Annotation"], ann_config: dict[str, Any]) -> str | None:
+    """Dimensions the provider lays out as rows and columns of the table, comma-separated.
+
+    Time is left out: nearly every table has it. None when nothing is declared.
+    """
+    declared = [
+        _annotation_value(anns, ann_config, key) or "" for key in ("layout_row", "layout_column")
+    ]
+    dims = [dim.strip() for value in declared for dim in value.split(",")]
+    return ",".join(dim for dim in dims if dim and dim != "TIME_PERIOD") or None
 
 
 def _annotation_flag(

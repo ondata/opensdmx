@@ -1,0 +1,87 @@
+"""Table layout shown when sibling tables would print the same line (#139)."""
+
+import json
+
+import polars as pl
+import pytest
+from typer.testing import CliRunner
+
+import opensdmx
+from opensdmx import discovery
+from opensdmx.base import PROVIDERS
+from opensdmx.cli import app
+from opensdmx.discovery import Annotation, _layout_dims
+from opensdmx.utils import layouts_telling_apart
+
+runner = CliRunner()
+ISTAT = PROVIDERS["istat"]["annotations"]
+
+
+def _ann(title: str) -> Annotation:
+    return Annotation(title=title, text=None, url=None)
+
+
+def test_layout_joins_rows_and_columns_without_time():
+    anns = {"LAYOUT_ROW": _ann("SIZE"), "LAYOUT_COLUMN": _ann("TIME_PERIOD, PROF_STATUS")}
+    assert _layout_dims(anns, ISTAT) == "SIZE,PROF_STATUS"
+    assert _layout_dims({}, ISTAT) is None
+    assert _layout_dims(anns, {}) is None
+
+
+@pytest.mark.parametrize(
+    "rows,expected",
+    [
+        # what the siblings share is left out
+        ([("A", "T", "SIZE,PROF"), ("B", "t", "SIZE,CONTRACT")], {"A": ["PROF"], "B": ["CONTRACT"]}),
+        # nothing of its own: only the other one is marked
+        ([("A", "T", "AREA,TRIP"), ("B", "T", "AREA")], {"A": ["TRIP"]}),
+        ([("A", "T", "SIZE"), ("B", "T", "SIZE")], {}),
+        ([("A", "T", "SIZE"), ("B", "Other", "SEX")], {}),
+        # a container declares no layout: that is not a sibling
+        ([("A", "T", ""), ("B", "T", "SEX")], {}),
+    ],
+)
+def test_layouts_telling_apart(rows, expected):
+    assert layouts_telling_apart(rows) == expected
+
+
+def _run(monkeypatch, *args, **columns):
+    frame = pl.DataFrame(
+        {"df_id": ["A", "B"], "df_description": ["Classe", "Classe"], "score": [2.0, 1.0], **columns}
+    )
+    monkeypatch.setattr(opensdmx, "search_dataset", lambda _kw: frame)
+    result = runner.invoke(app, [*args, "search", "x"], env={"COLUMNS": "200"})
+    assert result.exit_code == 0, result.output
+    return result.stdout
+
+
+def test_search_marks_siblings(monkeypatch):
+    out = _run(monkeypatch, df_layout=["SIZE,PROF_STATUS", "SIZE,TYPE_OF_CONTRACT"])
+    assert "Classe [by PROF_STATUS]" in out and "Classe [by TYPE_OF_CONTRACT]" in out
+
+
+def test_year_is_enough_when_it_differs(monkeypatch):
+    out = _run(
+        monkeypatch, df_layout=["SEX", "AGE"], df_last_update=["2024-01-01T00:00:00Z", "2026-01-01T00:00:00Z"]
+    )
+    assert "[updated 2024]" in out and "[by" not in out
+
+
+def test_json_and_csv_carry_the_whole_layout(monkeypatch):
+    layout = ["SIZE,PROF_STATUS", None]
+    assert [r["layout"] for r in json.loads(_run(monkeypatch, "-o", "json", df_layout=layout))] == [layout[0], ""]
+    lines = _run(monkeypatch, "-o", "csv", df_layout=layout).splitlines()
+    assert lines[0].endswith("score,last_update,layout") and lines[1].endswith('"SIZE,PROF_STATUS"')
+    assert json.loads(_run(monkeypatch, "-o", "json"))[0]["layout"] == ""
+
+
+@pytest.mark.parametrize("provider,rebuilt", [("istat", True), ("unicef", False)])
+def test_catalogue_without_the_column_is_rebuilt_once(monkeypatch, tmp_path, provider, rebuilt):
+    path = tmp_path / "dataflows.parquet"
+    pl.DataFrame({"df_id": ["A"], "df_structure_agency": ["X"], "df_file_only": [False]}).write_parquet(path)
+    monkeypatch.setattr(discovery, "_dataflow_cache_path", lambda: path)
+    monkeypatch.setattr(discovery, "get_provider", lambda: PROVIDERS[provider])
+    assert (discovery._load_cached_dataflows() is None) is rebuilt
+    # offline, the old catalogue is still used
+    legacy = discovery._load_cached_dataflows(allow_legacy=True)
+    assert legacy is not None and legacy["df_layout"].to_list() == [None]

@@ -37,6 +37,7 @@ from .discovery import FileOnlyDataflowError
 from .utils import (
     compose_title,
     last_update_date,
+    layouts_telling_apart,
     print_debug_traceback,
     years_telling_apart,
 )
@@ -658,6 +659,7 @@ def search(
                 "file_only": _file_only.get(r["df_id"]),
                 "score": round(float(r.get("score", 0.0)), 2),
                 "last_update": last_update_date(r.get("df_last_update")),
+                "layout": r.get("df_layout") or "",
             }
             for r in page_df.iter_rows(named=True)
         ]
@@ -680,6 +682,7 @@ def search(
                 .alias("file_only"),
                 pl.col("score").round(2),
                 pl.Series("last_update", [r["last_update"] for r in rows], dtype=pl.Utf8),
+                pl.Series("layout", [r["layout"] for r in rows], dtype=pl.Utf8),
             ]
         )
         _emit(rows, df=csv_df)
@@ -702,12 +705,21 @@ def search(
             for r in df.iter_rows(named=True)
         ]
     )
+    # Only for the rows the year leaves alike.
+    layouts = layouts_telling_apart(
+        [
+            (r["df_id"], f"{full_title(r)} {years.get(r['df_id'], '')}", r.get("df_layout") or "")
+            for r in df.iter_rows(named=True)
+        ]
+    )
     for row in page_df.iter_rows(named=True):
         year = years.get(row["df_id"])
+        layout = layouts.get(row["df_id"])
         table.add_row(
             row["df_id"],
             full_title(row)
             + (f" \\[updated {year}]" if year else "")
+            + (f" \\[by {', '.join(layout)}]" if layout else "")
             + _FILE_ONLY_MARK * bool(_file_only.get(row["df_id"])),
             f"{float(row['score']):.2f}" if row.get("score") is not None else "",
         )
