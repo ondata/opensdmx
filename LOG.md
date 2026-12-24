@@ -1,12 +1,21 @@
 # LOG
 
+## 2026-12-24 - v0.37.0 - release: ISTAT datasets with the same title, told apart in `search`
+
+Minor release. Ships what landed on `main` after v0.36.0 (entries below):
+
+- **Old and new editions** (#140): `[updated 2024]` / `[updated 2026]` when two results print the same title and were updated in different years.
+- **Sibling tables** (#141): `[by PROF_STATUS]` / `[by TYPE_OF_CONTRACT]` when they break the data down by a different dimension.
+- **JSON and CSV**: `search` gains `last_update` and `layout`, the last two CSV columns.
+- **Cache note**: the first ISTAT command after upgrading rebuilds the cached catalogue once (about two minutes on 2026-12-24, nearly all spent waiting for ISTAT).
+
 ## 2026-12-24 - feat: `search` tells sibling ISTAT tables apart (#139)
 
 - Tables with the same title and parent can break the data down by a different dimension. `search` adds it when nothing else differs: `… classe di addetti [by PROF_STATUS]`, `[by TYPE_OF_CONTRACT]`, `[by FULL_PART_TIME]`.
 - Source: the `LAYOUT_ROW` and `LAYOUT_COLUMN` annotations, already in the catalogue response. New catalogue column `df_layout`, new `layout` field, last in `search -o json|csv`.
 - Measured on the fresh ISTAT catalogue (5,099 dataflows): titles printed more than once from 115 to 92, 22 rows marked. In the constraints archive all 22 dimensions have more than one code.
 - Not covered: 7 groups with the same layout, 39 groups with a container.
-- **Cache note**: the first ISTAT command after upgrading rebuilds the cached catalogue once.
+- **Cache note**: the first ISTAT command after upgrading rebuilds the cached catalogue once (about two minutes on 2026-12-24, nearly all spent waiting for ISTAT).
 
 ## 2026-12-24 - feat: last update in `search`, to tell editions of the same dataset apart (#139)
 
