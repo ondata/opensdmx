@@ -2564,3 +2564,6 @@
 {"ts": "2026-12-24T18:05:51Z", "provider": "istat", "dataset": "41_269_DF_DCIS_INCIDENTISTR1_1", "call": "info", "duration_s": 1.551, "status": "ok", "http_code": 200, "n_rows": null, "error": null}
 {"ts": "2026-12-24T18:06:07Z", "provider": "eurostat", "dataset": "TRAN_SF_ROADNU", "call": "info", "duration_s": 0.543, "status": "ok", "http_code": 200, "n_rows": null, "error": null}
 {"ts": "2026-12-24T18:06:23Z", "provider": "eurostat", "dataset": "TRAN_SF_ROADNU", "call": "get", "duration_s": 0.493, "status": "ok", "http_code": 200, "n_rows": 4, "error": null}
+{"ts": "2026-12-25T06:08:08Z", "provider": "istat", "dataset": "41_269_DF_DCIS_INCIDENTISTR1_1", "call": "info", "duration_s": 0.982, "status": "ok", "http_code": 200, "n_rows": null, "error": null}
+{"ts": "2026-12-25T06:08:24Z", "provider": "eurostat", "dataset": "TRAN_SF_ROADNU", "call": "info", "duration_s": 0.405, "status": "ok", "http_code": 200, "n_rows": null, "error": null}
+{"ts": "2026-12-25T06:08:39Z", "provider": "eurostat", "dataset": "TRAN_SF_ROADNU", "call": "get", "duration_s": 0.322, "status": "ok", "http_code": 200, "n_rows": 4, "error": null}
