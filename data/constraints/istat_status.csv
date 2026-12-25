@@ -2830,6 +2830,8 @@ df_id,df_description,status,source,n_dims,n_codes,error_count,last_error,checked
 60_50_DF_DCCV_CTL_PERSONE_58,Persone di 14 anni e più per fonti utilizzate per tenersi aggiornati - ripartizione geografica,ok,hub,4,19,0,"",2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_59,Persone di 25 anni e più per fonti utilizzate per tenersi aggiornati - sesso e titolo di studio,ok,hub,6,19,0,"",2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_6,"Persone di 3 anni e più per modalità di fruizione di programmi e contenuti televisivi - ripartizione geografica, regione e tipo di comune",ok,hub,4,43,0,"",2026-11-30
+60_50_DF_DCCV_CTL_PERSONE_60,Persone di 6 anni e più per tempo dedicato alle attività quotidiane in un giorno medio feriale e festivo - sesso e classe di età,empty,hub,0,0,0,"",2026-12-25
+60_50_DF_DCCV_CTL_PERSONE_61,"Persone di 6 anni e più per tempo dedicato alle attività quotidiane in un giorno medio feriale e festivo - ripartizione geografica, regione e tipo di comune",empty,hub,0,0,0,"",2026-12-25
 60_50_DF_DCCV_CTL_PERSONE_7,Persone di 15 anni e più per modalità di fruizione di programmi e contenuti televisivi - sesso e condizione professionale,ok,hub,6,24,0,"",2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_8,Persone di 25 anni e più per modalità di fruizione di programmi e contenuti televisivi - sesso e titolo di studio,ok,hub,6,15,0,"",2026-11-30
 60_50_DF_DCCV_CTL_PERSONE_84,Persone di 6 anni e più per la lingua e dialetto abitualmente usati in diversi contesti relazionali - sesso e classe di età,ok,hub,6,26,0,"",2026-12-18
