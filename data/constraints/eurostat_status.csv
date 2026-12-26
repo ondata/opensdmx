@@ -6739,8 +6739,10 @@ RAIL_EQ_PA_CTY,Seat capacity of passenger railway vehicles by type of vehicles,o
 RAIL_EQ_PA_NCA,Passenger railway vehicles by category of vehicle (until 2012),ok,sdmx,5,81,0,"",2026-08-04
 RAIL_EQ_PA_NTY,"Passenger railway vehicles, by type of vehicle",ok,sdmx,5,80,0,"",2026-08-04
 RAIL_EQ_TRSET,Trainsets and capacity by type of speed,ok,sdmx,5,53,0,"",2026-08-04
+RAIL_EQ_TRST_H,Capacity of trainsets by type of speed (2008-2024),ok,sdmx,5,54,0,"",2026-12-26
 RAIL_EQ_VANS,Railway transport vans,ok,sdmx,4,93,0,"",2026-08-04
 RAIL_EQ_WAGON,Wagons and their load capacity by type of wagons,ok,sdmx,5,102,0,"",2026-08-04
+RAIL_EQ_WAG_H,Load capacity of wagons by type of wagons (1970-2024),ok,sdmx,5,101,0,"",2026-12-26
 RAIL_GO_CONSGMT,Goods transported by type of consignment,ok,sdmx,5,48,0,"",2026-08-04
 RAIL_GO_CONTNBR,Volume of containers transported,ok,sdmx,7,67,0,"",2026-08-04
 RAIL_GO_CONTOLD,Transport of containers or road vehicles (1982-2002),ok,sdmx,6,48,0,"",2026-08-04
