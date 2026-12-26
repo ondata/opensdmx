@@ -231,6 +231,32 @@ def test_info_table(istat_file_only: None) -> None:
     assert "No dimensions found" not in result.stdout
 
 
+def test_info_without_attached_files(istat_file_only: None, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setitem(FILE_ONLY_DS, "attached_files", [])
+    result = runner.invoke(app, ["info", FILE_ONLY_DS["df_id"]])
+    assert result.exit_code == 0, result.output
+    assert "no attached file" in result.stdout
+    assert "use the attached files" not in result.stdout
+
+
+@pytest.mark.parametrize("command", [["get"], ["constraints"], ["values", "REF_AREA"]])
+def test_file_only_without_download(command: list[str], istat_file_only: None, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setitem(FILE_ONLY_DS, "attached_files", [])
+    result = runner.invoke(app, [command[0], FILE_ONLY_DS["df_id"], *command[1:]])
+    assert result.exit_code == 1
+    assert "is a file-only dataflow" in result.stderr
+    assert "The provider publishes no attached file" in result.stderr
+    assert result.stdout == ""
+
+
+def test_values_points_to_the_attached_files(istat_file_only: None) -> None:
+    result = runner.invoke(app, ["values", FILE_ONLY_DS["df_id"], "REF_AREA"])
+    assert result.exit_code == 1
+    assert ZIP_URL in result.stderr
+    assert "not found" not in result.stderr
+    assert result.stdout == ""
+
+
 def test_get_points_to_the_attached_files(istat_file_only: None, tmp_path: Any) -> None:
     out = tmp_path / "x.csv"
     result = runner.invoke(app, ["get", "DF_BULK_DCSC_OCCUPCOLLE", "--REF_AREA", "085004", "--out", str(out)])
