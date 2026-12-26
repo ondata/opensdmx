@@ -1247,6 +1247,10 @@ def _load_codelist_records(dataset: dict[str, Any], dimension_id: str) -> list[d
     otherwise fetches and parses the codelist and caches it. Returns None when
     the dimension has no codelist.
     """
+    if dataset.get("file_only"):
+        # No dimensions either: "not found" would list none as available.
+        raise FileOnlyDataflowError(dataset)
+
     dim_upper = {k.upper(): k for k in dataset["dimensions"]}
     actual = dim_upper.get(dimension_id.upper())
     if actual is None:

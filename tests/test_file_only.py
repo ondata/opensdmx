@@ -276,6 +276,14 @@ def test_get_available_values_raises_before_any_request(monkeypatch: pytest.Monk
         discovery.get_available_values(dict(FILE_ONLY_DS))
 
 
+@pytest.mark.parametrize("function", [opensdmx.get_dimension_values, opensdmx.get_codelist_hierarchy])
+def test_codelist_functions_explain_file_only(function: Any) -> None:
+    """The library functions too, not only the `values` command."""
+    with pytest.raises(FileOnlyDataflowError) as exc:
+        function(dict(FILE_ONLY_DS), "REF_AREA")
+    assert ZIP_URL in str(exc.value)
+
+
 def test_constraints_points_to_the_attached_files(istat_file_only: None) -> None:
     result = runner.invoke(app, ["constraints", "DF_BULK_DCSC_OCCUPCOLLE"])
     assert result.exit_code == 1

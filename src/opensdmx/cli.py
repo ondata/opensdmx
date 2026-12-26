@@ -943,8 +943,6 @@ def values(
     try:
         with _status_ctx("[dim]Loading...[/dim]"):
             ds = load_dataset(dataset_id)
-            if ds.get("file_only"):
-                raise FileOnlyDataflowError(ds)
             val_df = get_dimension_values(ds, dim)
     except FileOnlyDataflowError as e:
         _print_file_only(e)
