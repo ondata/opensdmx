@@ -431,9 +431,10 @@ spreadsheets or CSV, often the only source at municipality level. `search` and
 `tree` mark them with `[file-only]` (`file_only: true` in `search -o json`);
 `info` prints `Data: file-only…` and one `Files:` line per file (`file_only` and
 `attached_files: [{url, label, format}]` in JSON) and skips the dimensions, since
-there are none. `get`, `run`, `plot` and `constraints` stop before any request and list the
-files (exit 1). Do not discard these candidates: give the user the URL, and if
-they want the figures, download it with `curl` into the project's `tmp/` and read
+there are none. `get`, `run`, `plot`, `constraints` and `values` stop before any data request and
+list the files (exit 1). If the provider publishes no attached file, they and `info` say so:
+there is nothing to download, so look for another dataflow. Otherwise, do not
+discard these candidates: give the user the URL, and if they want the figures, download it with `curl` into the project's `tmp/` and read
 it with DuckDB (`format` tells data files apart from `pdf`/`doc` and portal pages,
 which have `format: null`). Other dataflows can carry `attached_files` too: they
 have SDMX data, the files are extras. `file_only: null` means the provider does

@@ -1,5 +1,11 @@
 # LOG
 
+## 2026-12-26 - fix: clearer messages for file-only dataflows (#136, PR #145 by @AndreLBGit)
+
+- `values` on a file-only dataflow prints the attached files (exit 1), like `get`, instead of "Dimension not found". The check is in the codelist lookup, so `get_dimension_values()` and `get_codelist_hierarchy()` raise `FileOnlyDataflowError` too.
+- When the provider publishes no attached file, `info`, `get`, `run`, `plot`, `constraints` and `values` say so. On ISTAT it is one dataflow, `DF_BULK_CEN2011_DICA_N08C`.
+- Skill `sdmx-explorer` updated for both cases.
+
 ## 2026-12-25 - docs: prose and ISTAT keywords in keyword search, measured and not adopted
 
 - Adding the harvested descriptions or `LAYOUT_DATAFLOW_KEYWORDS` to `search` does not improve the ISTAT gold set (MRR 0.166; variants from 0.128 to 0.167). Details in `docs/search.md`. No code change.
