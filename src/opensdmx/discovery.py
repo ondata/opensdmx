@@ -910,6 +910,8 @@ class FileOnlyDataflowError(ValueError):
         if files:
             lines.append("Attached files:")
             lines += [f"  {format_attached_file(f)}" for f in files]
+        else:
+            lines.append("The provider publishes no attached file for it.")
         super().__init__("\n".join(lines))
         self.dataset = dataset
 

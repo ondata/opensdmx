@@ -872,7 +872,11 @@ def info(
     for note in ds.get("notes") or []:
         meta += f"\nNote:        {note}"
     if ds.get("file_only"):
-        meta += "\nData:        file-only, no SDMX data: use the attached files"
+        meta += "\nData:        file-only, no SDMX data"
+        if ds.get("attached_files"):
+            meta += ": use the attached files"
+        else:
+            meta += "\nFiles:       The provider publishes no attached file."
     from .discovery import format_attached_file
     for f in ds.get("attached_files") or []:
         meta += f"\nFiles:       {rich.markup.escape(format_attached_file(f))}"
@@ -939,7 +943,12 @@ def values(
     try:
         with _status_ctx("[dim]Loading...[/dim]"):
             ds = load_dataset(dataset_id)
+            if ds.get("file_only"):
+                raise FileOnlyDataflowError(ds)
             val_df = get_dimension_values(ds, dim)
+    except FileOnlyDataflowError as e:
+        _print_file_only(e)
+        raise typer.Exit(1)
     except Exception as e:
         err_console.print(f"[red]Error:[/red] {rich.markup.escape(str(e))}")
         print_debug_traceback(err_console)
