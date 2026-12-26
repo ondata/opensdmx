@@ -1,5 +1,9 @@
 # LOG
 
+## 2026-12-25 - docs: prose and ISTAT keywords in keyword search, measured and not adopted
+
+- Adding the harvested descriptions or `LAYOUT_DATAFLOW_KEYWORDS` to `search` does not improve the ISTAT gold set (MRR 0.166; variants from 0.128 to 0.167). Details in `docs/search.md`. No code change.
+
 ## 2026-12-24 - v0.38.0 - release: category names and paths in `search`, output described in the help
 
 Minor release. Ships what landed on `main` after v0.37.0 (entries below):

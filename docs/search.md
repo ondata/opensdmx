@@ -87,6 +87,24 @@ Keyword path only, same catalogue, before and after adding the parent title to t
 - **The parent does not switch the any-word fallback off.** A first version did, and `cittadini stranieri residenti` lost its right answer (rank 2, then absent): two unrelated dataflows matched every word only because their parent is called "Stranieri residenti e condizioni di vita". Now, when every word matches only with the help of the parent title, partial matches stay in the list and BM25 orders them. No right answer disappears in the 271 queries.
 - The cost is longer lists: `popolazione residente` goes from 93 to 200, `matrimoni veneto` from 89 to 109, with the right dataflow now first.
 
+### 2026-12-25 - harvested prose and ISTAT keywords in the keyword path: not adopted
+
+Both texts are read by the semantic path only. Measured offline on the ISTAT catalogue of 2026-12-24 (5,099 dataflows, 4,116 with prose, 144 with `LAYOUT_DATAFLOW_KEYWORDS`), gold set of 54 queries over 27 needs. The interval is a 95% bootstrap by need, on the MRR difference.
+
+| variant | MRR | S@10 | interval |
+|---|---|---|---|
+| current | 0.166 | 25.9% | |
+| keywords added to the text | 0.157 | 25.9% | -0.028 to +0.001 |
+| prose added to the text | 0.138 | 24.1% | -0.107 to +0.049 |
+| prose scored apart, weight 0.1 | 0.167 | 25.9% | -0.000 to +0.004 |
+| prose scored apart, weight 0.25 | 0.136 | 24.1% | -0.078 to +0.005 |
+| prose scored apart, weight 0.5 | 0.131 | 22.2% | -0.090 to +0.004 |
+| prose only when fewer than 1, 10 or 30 results | 0.166 | 25.9% | no change |
+
+- No variant gives a gain worth shipping, although the gold set was compiled by matching the prose too, which favours it.
+- Prose helps some queries (`quanto si spende per la sanità`, rank 24 to 5 at weight 0.25) and hurts others (`quanti reati vengono denunciati`, 1 to 21).
+- **The fallback was not really tested**: no gold query returns fewer than 30 results. The median list is 2,324 rows, because sentence-like queries fall back to any-word matching.
+
 ### 2026-08-10 — keyword vs semantic retrieval
 
 A retrieval-only eval, with no agent and no LLM judge: 27 information needs written blind in two physically separate passes (queries first with `gold: null`, saved to disk; gold filled in afterwards), each in Italian and English, 54 queries, gold as a *family* of df_ids, single deep cutoff of 50 for every arm.
