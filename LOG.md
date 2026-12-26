@@ -1,6 +1,6 @@
 # LOG
 
-## 2026-12-26 - fix: clearer messages for file-only dataflows (#136, PR #145 by @AndreLBGit)
+## 2026-12-26 - v0.38.1 - fix: clearer messages for file-only dataflows (#136, PR #145 by @AndreLBGit)
 
 - `values` on a file-only dataflow prints the attached files (exit 1), like `get`, instead of "Dimension not found". The check is in the codelist lookup, so `get_dimension_values()` and `get_codelist_hierarchy()` raise `FileOnlyDataflowError` too.
 - When the provider publishes no attached file, `info`, `get`, `run`, `plot`, `constraints` and `values` say so. On ISTAT it is one dataflow, `DF_BULK_CEN2011_DICA_N08C`.
