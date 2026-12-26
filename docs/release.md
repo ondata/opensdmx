@@ -48,7 +48,7 @@ twine upload dist/opensdmx-X.Y.Z*
 
 # 8. Verify the published artifact (see step 9 of the full procedure — a green
 #    test suite does not prove the package is installable)
-uvx --refresh --from opensdmx==X.Y.Z opensdmx --version
+uvx --isolated --refresh --from opensdmx==X.Y.Z opensdmx --version
 
 # 9. Refresh the local CLI install
 uv tool install --editable .
@@ -103,8 +103,10 @@ twine upload dist/opensdmx-X.Y.Z*
 #    imports but never declares (it only arrived transitively) installs fine
 #    locally and breaks for everyone else. `--refresh` skips a stale index
 #    cache — right after upload the version may not resolve on the first try.
-uvx --refresh --from opensdmx==X.Y.Z opensdmx --version
-uvx --from opensdmx==X.Y.Z opensdmx providers   # a real command, not just --version
+#    `--isolated` is needed: without it uvx may run the editable install of
+#    step 10 when its version matches, and the check proves nothing.
+uvx --isolated --refresh --from opensdmx==X.Y.Z opensdmx --version
+uvx --isolated --from opensdmx==X.Y.Z opensdmx providers   # a real command, not just --version
 
 # 10. Update local CLI
 uv tool install --editable .
@@ -126,5 +128,5 @@ Every release MUST complete all steps in order:
 - [ ] Pushed to GitHub with tags (`git push origin main --tags`)
 - [ ] GitHub release created with notes (`gh release create`)
 - [ ] Published to PyPI (`twine upload`)
-- [ ] Published artifact resolved from PyPI and run (`uvx --refresh --from opensdmx==X.Y.Z opensdmx --version`, plus one real command)
+- [ ] Published artifact resolved from PyPI and run (`uvx --isolated --refresh --from opensdmx==X.Y.Z opensdmx --version`, plus one real command)
 - [ ] Local CLI updated (`uv tool install --editable .`)
