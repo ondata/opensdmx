@@ -1,10 +1,12 @@
 # LOG
 
-## 2027-01-01 - fix: function words no longer drive the order of `search`
+## 2027-01-01 - v0.38.2 - fix: function words no longer drive the order of `search`
 
 - On Eurostat every search starting with "how" listed `ISOC_SK_HOW_I` first: the word is in that id only, so it had the highest weight of the query. The ranking now ignores a short list of Italian and English function words. Same results, different order.
 - Measured on the gold sets (`docs/search.md`): ISTAT MRR from 0.170 to 0.229, Eurostat unchanged at 0.158. The Snowball stopword lists confirm the gain.
 - For every provider. `--grep`, `--semantic` and searches by id are unchanged.
+- The order of results changes: scripts that take the first row may get a different dataflow.
+- ISTAT descriptions shipped in the package refreshed (archive of 2027-01-01). They are used by `--semantic` after `opensdmx embed`.
 
 ## 2026-12-26 - v0.38.1 - fix: clearer messages for file-only dataflows (#136, PR #145 by @AndreLBGit)
 
