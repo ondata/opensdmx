@@ -54,6 +54,8 @@ Tokens are combined with AND; if that returns nothing, it falls back to OR so a 
 
 The scorer it replaced awarded, per token, `+3` in `df_id`, `+2` in the first 60 characters of the title, `+1` **per occurrence**, `+1` in the category context. It had two defects that set a hard ceiling on the keyword path: **all words weighed the same** (a match on "per" counted like a match on "consumi"), and **occurrences were summed with no length denominator**, so the score grew with document length rather than with relevance. BM25 fixes both by construction — `idf` down-weights common terms, `b` normalises for length. The field boosts survive, rescaled to the BM25 unit.
 
+Function words ("how", "quanto", "per") take no part in the ranking: see the 2027-01-01 measurement below.
+
 Two details worth recording. Tokenisation deliberately splits on the underscore: `\w` would swallow it and turn `UNE_RT_M` into a single term, so no query could ever match an id exactly. And a query token with no exact match in the vocabulary expands to the terms it *prefixes*, at half weight — without that, BM25 would silently kill prefix search (`search comun` on ISTAT: 605 results before, 0 with whole-token BM25 alone).
 
 ## What has been measured
@@ -104,6 +106,27 @@ Both texts are read by the semantic path only. Measured offline on the ISTAT cat
 - No variant gives a gain worth shipping, although the gold set was compiled by matching the prose too, which favours it.
 - Prose helps some queries (`quanto si spende per la sanità`, rank 24 to 5 at weight 0.25) and hurts others (`quanti reati vengono denunciati`, 1 to 21).
 - **The fallback was not really tested**: no gold query returns fewer than 30 results. The median list is 2,324 rows, because sentence-like queries fall back to any-word matching.
+
+### 2027-01-01 - function words ignored in the ranking
+
+`idf` was expected to take care of stopwords. It does so only when they are common in the corpus, and titles are noun phrases: on Eurostat "how" occurs in one dataflow out of 7,771, inside the id `ISOC_SK_HOW_I`, so it had the highest weight of the query and put that dataflow first on every "how much ..." search. Removing the id boost is not enough. The ranking now ignores a short list of Italian and English articles, prepositions, auxiliaries and question words (`FUNCTION_WORDS` in `ranking.py`).
+
+Keyword path, same candidates, only the order changes. The interval is a 95% bootstrap by need on the MRR difference.
+
+| variant | ISTAT MRR | interval | Eurostat MRR | interval |
+|---|---|---|---|---|
+| before | 0.170 | | 0.158 | |
+| no id boost | 0.173 | 0.000 to +0.010 | 0.158 | no change |
+| **short list, 114 words (shipped)** | **0.229** | +0.012 to +0.118 | **0.158** | -0.001 to +0.002 |
+| Snowball lists, 424 words | 0.245 | +0.018 to +0.138 | 0.159 | -0.001 to +0.004 |
+| stopwords-iso lists, 1,805 words | 0.245 | +0.018 to +0.138 | 0.134 | -0.058 to -0.001 |
+
+- The short list was written after seeing some of the queries. The Snowball lists were not written for this project and confirm the gain. Their margin over the short list on ISTAT is one query, `giovani che non studiano e non lavorano` (8 to 1).
+- The longest list also drops topic words such as "work", hence the loss on Eurostat.
+- On ISTAT 9 queries improve and 2 get worse: `quanto si spende per la sanità` goes from 24 to 1, `road accident fatalities in Italy` from 33 to outside the top 50.
+- On Eurostat the noise is gone from the top, but the right answer does not rise: the words of a naive question are not in the titles.
+- A word with an underscore is an id, so the "A" of `UNE_RT_A` is kept. A query made only of function words is ranked on all of them.
+- Queries in other languages are unchanged, except for words that are spelled the same.
 
 ### 2026-08-10 — keyword vs semantic retrieval
 

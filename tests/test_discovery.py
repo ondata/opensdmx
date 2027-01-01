@@ -1030,6 +1030,37 @@ def test_field_boost_uses_the_same_matching_as_scoring():
     assert scores[1] > scores[0]
 
 
+def test_function_words_do_not_drive_the_ranking():
+    """ "how" occurs in one Eurostat document only, the id ISOC_SK_HOW_I: the
+    highest idf of the query put it first on every "how much ..." search."""
+    from opensdmx.ranking import BM25Index
+
+    docs = ["ISOC_SK_HOW_I Way of obtaining ICT skills", "PRC_X Consumer prices"]
+    index = BM25Index(docs + ["Consumer spending"] * 20, ["ISOC_SK_HOW_I", "PRC_X"] + ["Z"] * 20)
+    scores = index.scores("how much are prices going up")
+
+    assert scores[1] > 0
+    assert scores[0] == 0
+
+
+def test_query_of_function_words_only_is_still_scored():
+    from opensdmx.ranking import BM25Index
+
+    index = BM25Index(["ISOC_SK_HOW_I skills", "prices"], ["ISOC_SK_HOW_I", "P"])
+
+    assert index.scores("how")[0] > 0
+
+
+def test_id_parts_are_not_taken_for_function_words():
+    """The "A" of UNE_RT_A is a code, not an article."""
+    from opensdmx.ranking import BM25Index
+
+    ids = ["UNE_RT_M", "UNE_RT_A"]
+    scores = BM25Index(ids, ids).scores("UNE_RT_A")
+
+    assert scores[1] > scores[0]
+
+
 # ── hidden catalog entries (Eurostat $DV_ bookmarks) ──────────────────
 
 def _catalog_with_bookmark() -> pl.DataFrame:
