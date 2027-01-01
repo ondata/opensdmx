@@ -20,6 +20,11 @@ with no exact match in the vocabulary expands to the terms it *prefixes*
 (`comun` reaches `comuni` and `comunali`, not `incomunicabile`), and those
 expanded terms contribute at half weight so an exact hit always outranks a
 prefix hit.
+
+**Function words.** `idf` only tames a stopword that is common in the corpus.
+Titles are noun phrases, so a word like "how" is almost absent from them: on
+Eurostat it occurs once, inside the id ISOC_SK_HOW_I, and got the highest idf of
+the query. Question-like queries therefore ignore the words in `FUNCTION_WORDS`.
 """
 
 from __future__ import annotations
@@ -53,9 +58,44 @@ PREFIX_WEIGHT = 0.5
 # ids are underscore-separated across every provider (LFSI_NEET_A, 151_914_DF_DCCV_...).
 _WORD = re.compile(r"[^\W_]+")
 
+# Articles, prepositions, conjunctions, auxiliaries and question words, in the two
+# languages queries are mostly written in. Kept short on purpose: a general-purpose
+# list (1,800 words) also drops topic words such as "work", and lowered the Eurostat
+# MRR from 0.158 to 0.134. Left out because they are also codes or names: "it", "no",
+# "us", "who".
+FUNCTION_WORDS = frozenset(
+    """
+    a an the and or of in on at by for from to with as than
+    is are was were be been do does did has have had
+    how what when where which why much many there their
+    il lo la i gli le l un uno una e ed o
+    di a da in con su per tra fra d
+    del dello della dei degli delle dell al allo alla ai agli alle all
+    dal dallo dalla dai dagli dalle dall nel nello nella nei negli nelle nell
+    sul sullo sulla sui sugli sulle sull
+    è sono era erano ha hanno si che chi cui come dove quando perché
+    quale quali quanto quanta quanti quante
+    """.split()
+)
+
 
 def tokenize(text: str) -> list[str]:
     return _WORD.findall(text.lower())
+
+
+def _query_tokens(query: str) -> list[str]:
+    """Query tokens without the function words, or all of them if nothing is left.
+
+    A word with an underscore is an id: its parts are kept, or the "a" of
+    UNE_RT_A would be taken for an article.
+    """
+    content = [
+        token
+        for word in query.split()
+        for token in tokenize(word)
+        if "_" in word or token not in FUNCTION_WORDS
+    ]
+    return content or tokenize(query)
 
 
 class BM25Index:
@@ -101,7 +141,7 @@ class BM25Index:
 
     def scores(self, query: str) -> np.ndarray:
         scores = np.zeros(len(self.ids), dtype=np.float32)
-        query_tokens = tokenize(query)
+        query_tokens = _query_tokens(query)
         if not query_tokens:
             return scores
 
